@@ -173,6 +173,29 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 .badge-novo{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:3px 8px; border-radius:6px; background:var(--lime); color:var(--bg2); margin-left:8px; vertical-align:middle;}
 table.reps td,table.reps th{font-size:13px;}
 .ok-t{color:var(--green); font-weight:600;} .no-t{color:#ff8a70; font-weight:600;}
+.res td.l{white-space:normal;}
+.mail{background:#F1F4F5; border-radius:14px; padding:12px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); min-width:0;}
+.mail .in{background:#fff; border-radius:10px; overflow:hidden; color:#0F2A30;}
+.mail .hd{background:#00272C; padding:14px 16px;}
+.mail .hd small{display:block; font-size:10px; font-weight:700; letter-spacing:.1em; color:#E9FF4A; text-transform:uppercase;}
+.mail .hd b{display:block; font-size:15px; color:#fff; margin-top:4px; line-height:1.3;}
+.mail .bd{padding:12px 16px; font-size:12.5px; line-height:1.5;}
+.mail .al{background:#FFF4E5; border-left:3px solid #E8890C; border-radius:5px; padding:8px 10px; font-weight:700; color:#7A4504; margin:8px 0;}
+.mail .ln{display:grid; grid-template-columns:110px 1fr; gap:8px; padding:5px 0; border-bottom:1px solid #E6ECEE;}
+.mail .ln span{color:#5B7076;} .mail .ln b{font-size:12.5px;}
+.mail .bt{display:inline-block; margin-top:10px; background:#00272C; color:#fff; font-weight:700; font-size:12px; padding:8px 12px; border-radius:6px;}
+.campo{display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; background:var(--bg2); border:1px solid var(--border); color:var(--lime2); padding:2px 8px; border-radius:6px;}
+table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:normal; min-width:130px;}
+.q{font-style:normal; color:#d9e7ea; background:rgba(255,255,255,.04); border-left:2px solid var(--lime2); padding:2px 8px; display:inline-block; border-radius:4px;}
+.slide-inner{min-width:0;}
+@media (max-width:760px){
+  table.ficha,table.res{display:block;} table.ficha tbody,table.res tbody{display:block;}
+  table.ficha tr,table.res tr{display:block; padding:12px 0; border-bottom:1px solid var(--border-white);}
+  table.ficha tr:first-child,table.res tr:first-child{display:none;}
+  table.ficha td,table.res td{display:block; border:0; padding:3px 0;}
+  table.ficha td.l,table.res td.l{font-size:14px; padding-bottom:6px;}
+  .q{display:block;}
+}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
 @media (min-width:761px) and (max-height:820px){
   .slide{padding:24px 48px 16px;}
@@ -221,8 +244,8 @@ table.reps td,table.reps th{font-size:13px;}
       <div>
         <p class="label">Middleware RD Vendas + Protheus · versão 2.0</p>
         <h1 class="titulo">Do produto no negócio<br>à proposta com <em>todas as parcelas</em>.</h1>
-        <p class="lede">Guia da equipe comercial da Delav: o que o vendedor faz em cada etapa do RD Vendas e o que o sistema faz sozinho, do preço da tabela do Protheus à simulação de financiamento.</p>
-        <div class="meta"><span>Cliente: <strong>Delav</strong></span><span>Preparado por: <strong>AUTZ</strong></span><span>Atualizado em: <strong>24 de novembro de 2026</strong></span></div>
+        <p class="lede">Guia da equipe comercial da Delav: o que o vendedor faz em cada etapa do RD Vendas e o que o sistema faz sozinho, do cadastro da empresa pelo CNPJ e da conferência da carteira no Protheus ao preço da tabela e à simulação de financiamento.</p>
+        <div class="meta"><span>Cliente: <strong>Delav</strong></span><span>Preparado por: <strong>AUTZ</strong></span><span>Atualizado em: <strong>30 de novembro de 2026</strong></span></div>
         <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
       </div>
       <div class="capa-vis" aria-hidden="true">
@@ -255,7 +278,7 @@ table.reps td,table.reps th{font-size:13px;}
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Visão geral</p>
     <h2 class="titulo">Quatro passos, dois do vendedor e dois automáticos</h2>
-    <p class="lede">Funciona nos funis de <strong>Máquinas</strong>, <strong>Consumíveis</strong> e <strong>Peças/Serviços</strong>. Cada ação automática acontece em até 1 minuto depois da mudança no negócio.</p>
+    <p class="lede">Funciona nos funis de <strong>Máquinas</strong>, <strong>Consumíveis</strong> e <strong>Peças/Serviços</strong>. Cada ação automática acontece em até 1 minuto depois da mudança no negócio. Antes disso, o sistema completa o cadastro da empresa pelo CNPJ e confere no Protheus se o cliente é da carteira do vendedor.</p>
     <div class="etapas">
       <div class="etp"><div class="bola">1</div><h3>Anexar produtos</h3><p>Escolhe os produtos do catálogo, no padrão "SKU | Nome".</p><span class="quem">Vendedor</span></div>
       <div class="etp auto"><div class="bola">2</div><h3>Proposta</h3><p>Preço da tabela, código da proposta e anotação com todas as parcelas.</p><span class="quem">Automático</span></div>
@@ -360,6 +383,143 @@ table.reps td,table.reps th{font-size:13px;}
     <p class="nota">A base é sempre o preço à vista do Protheus. Simular de novo não soma juros sobre juros: cada simulação parte da tabela à vista. Na proposta para o cliente aparece só o preço final de cada produto e a condição de pagamento (entrada e parcelas), sem destacar juros.</p>
   </div>
 </section>
+<section class="slide" data-titulo="Cadastro pelo CNPJ">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">Cadastro da empresa <span class="badge-novo">NOVO</span></p>
+    <h2 class="titulo">Digite o CNPJ, <em>o resto do cadastro vem da Receita</em></h2>
+    <p class="lede">O CNPJ é obrigatório no cadastro da empresa. Ao salvar, o sistema consulta a Receita Federal pelo Protheus e completa os dados em até 2 minutos.</p>
+    <div class="grid-2">
+      <div class="card lime"><h3>Campos preenchidos sozinhos</h3><ul class="lista"><li>Nome fantasia, telefone, e-mail e endereço</li><li>Situação cadastral, atividade principal e porte</li><li>Inscrição Estadual e Contribuinte ICMS</li></ul><p style="margin-top:10px;">Só preenche o que está vazio: o que o vendedor digitou nunca é sobrescrito.</p></div>
+      <div class="card"><h3>Onde ver o resultado</h3><p>O campo <span class="campo">Retorno da consulta CNPJ</span> mostra a data, a hora e o que aconteceu: quais campos foram preenchidos ou por que a consulta não deu certo.</p><p style="margin-top:10px;">O campo <span class="campo">CNPJ consultado na Receita</span> fica "Sim" depois da consulta.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="card amb"><h3>CNPJ errado ou inexistente</h3><p>O retorno avisa "CNPJ inválido" ou "não encontrado na Receita". Corrigindo o número, a consulta roda de novo sozinha.</p></div>
+      <div class="card"><h3>Quer consultar de novo?</h3><p>Mude <span class="campo">CNPJ consultado na Receita</span> para "Não". O sistema consulta outra vez e completa os campos que estiverem vazios.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-titulo="Trava de carteira">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">Trava de carteira <span class="badge-novo">NOVO</span></p>
+    <h2 class="titulo">Cada negócio é conferido com a <em>carteira do Protheus</em></h2>
+    <p class="lede">Quando um negócio é criado ou alterado, o sistema pergunta ao Protheus de quem é o cliente, usando o CNPJ da empresa (ou o CPF do contato) e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
+    <div class="table-scroll"><table class="res">
+      <tr><th>O que o Protheus responde</th><th>O que acontece no negócio</th><th>Campo "Carteira conferida"</th></tr>
+      <tr><td class="l">Cliente é de outro representante</td><td><span class="no-t">Negócio marcado como perdido</span>, anotação e e-mail ao gestor</td><td>Bloqueado</td></tr>
+      <tr><td class="l">Cliente é do próprio vendedor</td><td><span class="ok-t">Segue normal</span>. Se a empresa estiver sem "Vendedor - Delav", o nome do vendedor é gravado nela</td><td>Cliente do representante</td></tr>
+      <tr><td class="l">Cliente ainda não está no Protheus</td><td><span class="ok-t">Segue normal</span>, é um cliente novo</td><td>Cliente livre</td></tr>
+      <tr><td class="l">Vendedor sem código no Protheus</td><td>Segue normal, com anotação pedindo o cadastro do vendedor</td><td>Não conferido</td></tr>
+      <tr><td class="l">Empresa sem CNPJ e contato sem CPF</td><td>Segue normal, com anotação pedindo o documento</td><td>Sem documento</td></tr>
+    </table></div>
+    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela só roda de novo se mudar o CNPJ/CPF ou o responsável do negócio. <strong>Testado em 30/11/2026 com 5 clientes reais e 8 negócios: os 8 foram travados.</strong></p>
+  </div>
+</section>
+<section class="slide" data-titulo="Negócio travado">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">Trava de carteira · Negócio travado</p>
+    <h2 class="titulo">Cliente de outro representante: <em>o negócio para na hora</em></h2>
+    <div class="lado">
+      <div class="leitura">
+        <div class="item"><span class="num">1</span><div><h3>Marcado como perdido</h3><p>Motivo "Cliente de outro representante", na mesma etapa em que estava.</p></div></div>
+        <div class="item"><span class="num">2</span><div><h3>Anotação no negócio</h3><p>"Cliente vinculado com outro representante, consulte a equipe Delav."</p></div></div>
+        <div class="item"><span class="num">3</span><div><h3>E-mail ao gestor</h3><p>O Alexandre recebe o aviso com negócio, empresa, CNPJ, vendedor e o link para abrir no RD Vendas.</p></div></div>
+        <div class="item"><span class="num">4</span><div><h3>Se o negócio precisar seguir</h3><p>Reabrir no RD Vendas e transferir para o representante dono do cliente. A conferência roda de novo e libera.</p></div></div>
+      </div>
+      <div class="mail" aria-label="Exemplo do e-mail ao gestor">
+        <div class="in">
+          <div class="hd"><small>RD Vendas Delav · Trava de carteira</small><b>Negociação travada: cliente de outro representante</b></div>
+          <div class="bd">
+            <p>Olá, Alexandre.</p>
+            <div class="al">Cliente vinculado com outro representante, consulte a equipe Delav.</div>
+            <div class="ln"><span>Negociação</span><b>Lavadora industrial 60 kg</b></div>
+            <div class="ln"><span>Empresa</span><b>CARPEDIEM HOMES TURISMO LTDA</b></div>
+            <div class="ln"><span>CNPJ</span><b>17.616.839/0001-51</b></div>
+            <div class="ln"><span>Responsável no RD</span><b>Ariane</b></div>
+            <div class="ln"><span>Quando</span><b>30/11/2026 16:26</b></div>
+            <span class="bt">Abrir negociação no RD Vendas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="nota">Exemplo ilustrativo do e-mail. O Protheus não informa quem é o dono do cliente, só que não é o vendedor que consultou. Por isso a orientação é consultar a equipe Delav.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="Ficha · Cadastro pelo CNPJ">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">Ficha técnica · Cadastro pelo CNPJ</p>
+    <h2 class="titulo">Quando roda, o que grava e o que aparece</h2>
+    <p class="lede"><strong>Gatilho:</strong> empresa criada ou alterada no RD Vendas com um CNPJ que ainda não foi consultado, ou com <span class="campo">CNPJ consultado na Receita</span> = "Não". Tudo é gravado na própria empresa (o RD Vendas não tem anotação em empresa).</p>
+    <div class="table-scroll"><table class="ficha">
+      <tr><th>Resultado da consulta</th><th>Campos atualizados na empresa</th><th>Texto no campo "Retorno da consulta CNPJ"</th></tr>
+      <tr><td class="l">CNPJ encontrado</td><td>Campos vazios entre Nome fantasia, Telefone, E-mail, Endereço, Situação cadastral, Atividade principal, Porte, Inscrição Estadual e Contribuinte ICMS. "CNPJ consultado na Receita" = Sim</td><td><span class="q">30/11/2026 16:25 - Consulta do CNPJ 17.616.839/0001-51 na Receita concluída: CARPEDIEM HOMES TURISMO LTDA, situação Ativa. Campos preenchidos: Nome fantasia, Telefone, ...</span></td></tr>
+      <tr><td class="l">CNPJ não existe na Receita</td><td>Só "CNPJ consultado na Receita" = Sim e o retorno</td><td><span class="q">... CNPJ não encontrado na Receita Federal. Confira o número no cadastro da empresa; ao corrigir, a consulta roda de novo sozinha.</span></td></tr>
+      <tr><td class="l">CNPJ com dígito errado</td><td>Só "CNPJ consultado na Receita" = Sim e o retorno</td><td><span class="q">... CNPJ inválido (dígito verificador não confere). Corrija o número no cadastro da empresa; ...</span></td></tr>
+      <tr><td class="l">Limite de consultas ou Protheus fora</td><td>Nada. A empresa volta para a fila e tenta de novo, até 5 vezes</td><td>Fica vazio até dar certo. Na 5ª falha a AUTZ recebe alerta por e-mail</td></tr>
+      <tr><td class="l">Token do Protheus inválido</td><td>Nada</td><td>Fica vazio. A AUTZ recebe alerta por e-mail na hora</td></tr>
+    </table></div>
+    <p class="nota">Toda consulta, com sucesso ou erro, fica registrada num log da AUTZ com data, empresa, CNPJ, resultado, tentativa e campos preenchidos.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="Ficha · Trava de carteira">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">Ficha técnica · Trava de carteira</p>
+    <h2 class="titulo">O que muda no negócio em cada resposta do Protheus</h2>
+    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa. Negócio ganho, perdido ou pausado não é conferido. <strong>Consulta:</strong> CNPJ da empresa do negócio (se não tiver, CPF do 1º contato) + e-mail do responsável no RD Vendas.</p>
+    <div class="table-scroll"><table class="ficha">
+      <tr><th>Resposta</th><th>Status e motivo</th><th>Campo "Carteira conferida"</th><th>Anotação criada no negócio</th></tr>
+      <tr><td class="l">Cliente de outro representante</td><td><span class="no-t">Perdido</span>, motivo "Cliente de outro representante", na etapa onde estava</td><td>Bloqueado | CNPJ ... | e-mail | data</td><td><span class="q">Cliente vinculado com outro representante, consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
+      <tr><td class="l">Cliente do próprio vendedor</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente do representante | ...</td><td>Nenhuma. Grava o nome do vendedor em "Vendedor - Delav" da empresa, se estiver vazio</td></tr>
+      <tr><td class="l">Cliente não está no Protheus</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente livre | ...</td><td>Nenhuma</td></tr>
+      <tr><td class="l">Vendedor não cadastrado ou sem código</td><td>Segue em andamento</td><td>Não conferido | ...</td><td><span class="q">Carteira não conferida no Protheus: (motivo). Confira se o e-mail do responsável (...) está cadastrado como representante no Protheus e se o CNPJ está correto.</span></td></tr>
+      <tr><td class="l">Sem CNPJ e sem CPF</td><td>Segue em andamento</td><td>Sem documento</td><td><span class="q">Carteira não conferida: preencha o CNPJ da empresa ou o CPF do contato para a integração conferir no Protheus se o cliente é da sua carteira.</span></td></tr>
+      <tr><td class="l">Protheus fora do ar ou limite</td><td>Segue em andamento</td><td>Erro técnico HTTP ...</td><td><span class="q">Carteira não conferida: falha técnica ao consultar o Protheus (HTTP ...). A AUTZ foi avisada.</span> + alerta à AUTZ</td></tr>
+    </table></div>
+    <p class="nota">O campo "Carteira conferida" guarda o documento e o e-mail conferidos. A conferência só roda de novo quando muda o CNPJ/CPF ou o responsável. Por isso, reabrir um negócio bloqueado e transferir para o dono do cliente libera o negócio.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="E-mails enviados">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">E-mails automáticos</p>
+    <h2 class="titulo">Quem recebe cada aviso</h2>
+    <div class="table-scroll"><table class="ficha">
+      <tr><th>Quando</th><th>De</th><th>Para</th><th>Assunto</th></tr>
+      <tr><td class="l">Negócio travado pela carteira</td><td>RD Vendas Delav &lt;noreply@autz.com.br&gt;</td><td>alexandre@delav.com.br</td><td><span class="q">Negociação travada: cliente de outro representante (nome do negócio)</span></td></tr>
+      <tr><td class="l">Falha técnica na trava</td><td>Integração Delav &lt;noreply@autz.com.br&gt;</td><td>AUTZ</td><td><span class="q">Delav: falha na trava de carteira (nome do negócio)</span></td></tr>
+      <tr><td class="l">Falha na consulta de CNPJ</td><td>Integração Delav &lt;noreply@autz.com.br&gt;</td><td>AUTZ</td><td><span class="q">Delav: falha ao consultar CNPJ (número)</span></td></tr>
+      <tr><td class="l">Protheus ou RD fora do ar na proposta</td><td>Alerta automático da integração</td><td>AUTZ</td><td>Alerta de conexão, no máximo 1 a cada 30 minutos por tipo</td></tr>
+    </table></div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="card"><h3>O e-mail do gestor traz</h3><ul class="lista"><li>Aviso "Cliente vinculado com outro representante, consulte a equipe Delav."</li><li>Negociação, empresa, CNPJ ou CPF, responsável no RD e horário</li><li>Botão "Abrir negociação no RD Vendas"</li></ul></div>
+      <div class="card amb"><h3>Trocar ou incluir destinatários</h3><p>Hoje o aviso de trava vai só para o Alexandre. Para incluir outro gestor ou mudar o e-mail, basta pedir para a AUTZ.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-titulo="Limites e tempos">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
+    <p class="label">Limites e tempos</p>
+    <h2 class="titulo">Uma fila controla o ritmo para <em>nenhum limite estourar</em></h2>
+    <p class="lede">Cadastro e trava não consultam na hora: entram numa fila que processa em ordem, a cada minuto, respeitando os limites do Protheus e da RD.</p>
+    <div class="table-scroll"><table class="ficha">
+      <tr><th>Item</th><th>Limite</th><th>Como o sistema respeita</th></tr>
+      <tr><td class="l">Consulta de CNPJ (Receita, via Protheus)</td><td>5 consultas por minuto, informado pela Delav</td><td>A fila faz no máximo 4 consultas de CNPJ por minuto. Se mesmo assim vier "limite", a empresa volta para a fila e tenta de novo (até 5 vezes)</td></tr>
+      <tr><td class="l">Fila de cadastro e carteira</td><td>Até 8 itens por minuto</td><td>O que passar disso espera o minuto seguinte. A mesma empresa ou negócio repetido na fila é processado uma vez só</td></tr>
+      <tr><td class="l">API do RD Vendas</td><td>120 chamadas por minuto por conta</td><td>Se a RD responder "limite", espera 15 segundos e tenta de novo, até 3 vezes</td></tr>
+      <tr><td class="l">Conferência repetida</td><td>1 por documento e responsável</td><td>O campo "Carteira conferida" evita consultar de novo o mesmo negócio a cada alteração</td></tr>
+    </table></div>
+    <div class="grid-3" style="margin-top:14px;">
+      <div class="card"><div class="rotina"><span class="rel">1-3<small>min</small></span><div><h3>Tempo normal</h3><p>Do salvar no RD até o resultado. O aviso da RD leva de 1 a 2 minutos para chegar.</p></div></div></div>
+      <div class="card"><div class="rotina"><span class="rel">+1<small>min</small></span><div><h3>Por volume</h3><p>Muitos cadastros ao mesmo tempo esperam a vez: cada lote de 8 leva mais 1 minuto.</p></div></div></div>
+      <div class="card"><div class="rotina"><span class="rel">1x<small>CNPJ</small></span><div><h3>Sem consulta repetida</h3><p>Cada CNPJ é consultado uma vez. Só consulta de novo se o número mudar ou se marcar "Não".</p></div></div></div>
+    </div>
+  </div>
+</section>
 <section class="slide" data-titulo="Regras">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
@@ -386,6 +546,11 @@ table.reps td,table.reps th{font-size:13px;}
       <tr><td class="l">Produto novo não aparece no funil</td><td>Produto não é encontrado ao adicionar no negócio</td><td>Em Configurações, Produtos e serviços, marcar "Exibir no funil" nos três funis</td><td>Admin do RD Vendas</td></tr>
       <tr><td class="l">Entrada abaixo do mínimo</td><td>"A entrada mínima exigida é R$ ..."</td><td>Ajustar a entrada e marcar "Sim" de novo</td><td>Vendedor</td></tr>
       <tr><td class="l">Parcelas acima do máximo</td><td>"O financiamento vai de 1x até Nx"</td><td>Escolher uma opção da tabela</td><td>Vendedor</td></tr>
+      <tr><td class="l">CNPJ inválido ou não encontrado</td><td>Campo "Retorno da consulta CNPJ" explica</td><td>Corrigir o CNPJ da empresa; a consulta roda de novo</td><td>Vendedor</td></tr>
+      <tr><td class="l">Negócio travado pela carteira</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Consultar a equipe Delav; se for seguir, reabrir e transferir para o dono do cliente</td><td>Gestor Delav</td></tr>
+      <tr><td class="l">Vendedor sem código no Protheus</td><td>"Carteira não conferida" na anotação</td><td>Vincular o código de vendedor do Protheus ao e-mail de login do RD Vendas</td><td>TI Delav</td></tr>
+      <tr><td class="l">Sem CNPJ e sem CPF</td><td>"Preencha o CNPJ da empresa ou o CPF do contato"</td><td>Preencher o documento no cadastro</td><td>Vendedor</td></tr>
+      <tr><td class="l">Limite de consultas de CNPJ</td><td>Nada para o vendedor; a consulta tenta de novo sozinha</td><td>Aguardar; na 5ª falha a AUTZ é avisada</td><td>AUTZ</td></tr>
       <tr><td class="l">Protheus ou RD fora do ar</td><td>Alerta por e-mail</td><td>Acompanhar e reprocessar</td><td>AUTZ e TI Delav</td></tr>
     </table></div>
   </div>
@@ -395,9 +560,10 @@ table.reps td,table.reps th{font-size:13px;}
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Rotinas automáticas</p>
     <h2 class="titulo">O que roda nos bastidores</h2>
-    <div class="grid-3">
+    <div class="grid-2">
       <div class="card"><div class="rotina"><span class="rel pulso">1<small>min</small></span><div><h3>Verificador de propostas</h3><p>Procura negócios alterados em Proposta e Simular financiamento e processa na hora.</p></div></div></div>
       <div class="card"><div class="rotina"><span class="rel">3h<small>diário</small></span><div><h3>Catálogo de produtos</h3><p>Deixa o catálogo do RD Vendas igual ao do Protheus: cria, renomeia, reexibe e oculta. Entra no catálogo o produto com preço nas tabelas "RS RD Station" e "Nacional RD Station".</p></div></div></div>
+      <div class="card"><div class="rotina"><span class="rel pulso">2<small>min</small></span><div><h3>Cadastro e carteira</h3><p>Completa a empresa pelo CNPJ e confere a carteira de cada negócio criado ou alterado, em fila, respeitando o limite de consultas do Protheus.</p></div></div></div>
       <div class="card"><div class="rotina"><span class="rel">24h<small>alerta</small></span><div><h3>Alerta de erro</h3><p>E-mail quando a conexão com a RD ou com o Protheus falha, 24 horas por dia, no máximo 1 a cada 30 minutos por tipo.</p></div></div></div>
     </div>
   </div>
@@ -406,12 +572,14 @@ table.reps td,table.reps th{font-size:13px;}
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Como testar</p>
-    <h2 class="titulo">Roteiro de 5 minutos para validar</h2>
+    <h2 class="titulo">Roteiro de 10 minutos para validar</h2>
     <div class="leitura">
       <div class="item"><span class="num">1</span><div><h3>Crie um negócio de teste</h3><p>Em Máquinas, Consumíveis ou Peças/Serviços, com um vendedor real como dono.</p></div></div>
       <div class="item"><span class="num">2</span><div><h3>Anexe dois produtos e mova para Proposta</h3><p>Em até 1 minuto: preços nos produtos, código da proposta e a anotação com entrada mínima e todas as parcelas.</p></div></div>
       <div class="item"><span class="num">3</span><div><h3>Simule uma opção da tabela</h3><p>Mova para Simular Financiamento, preencha entrada e parcelas e marque "Sim". Confira os preços com juros e o campo voltando para "Não".</p></div></div>
       <div class="item"><span class="num">4</span><div><h3>Mude um produto</h3><p>Inclua ou tire um item: a versão sobe para -02 e chega uma nova anotação com as parcelas do novo valor.</p></div></div>
+      <div class="item"><span class="num">5</span><div><h3>Cadastre uma empresa só com o CNPJ</h3><p>Em até 2 minutos os dados da Receita aparecem e o campo "Retorno da consulta CNPJ" mostra o que foi preenchido.</p></div></div>
+      <div class="item"><span class="num">6</span><div><h3>Teste a trava com um cliente de outro vendedor</h3><p>Crie um negócio nessa empresa com um vendedor que não é o dono: ele vira perdido, com anotação, e o gestor recebe o e-mail.</p></div></div>
     </div>
   </div>
 </section>
