@@ -262,8 +262,8 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
       <div>
         <p class="label">Roadmap da integração</p>
         <h1 class="titulo">RD Vendas e Omie,<br><em>como funciona hoje.</em></h1>
-        <p class="lede">A integração etapa por etapa do funil, as rotinas automáticas, como ela se protege das instabilidades da Omie e do RD, o que já foi testado e o que ainda está em aberto.</p>
-        <div class="meta"><span>Cliente: <strong>Oximag</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Data: <strong>25 de novembro de 2026</strong></span><span>Versão: <strong>5.0</strong></span></div>
+        <p class="lede">A integração etapa por etapa do funil, o de-para do que vai e do que vem entre RD Vendas e Omie, as rotinas automáticas, como ela se protege das instabilidades da Omie e do RD, o que já foi testado e o que ainda está em aberto.</p>
+        <div class="meta"><span>Cliente: <strong>Oximag</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Data: <strong>30 de novembro de 2026</strong></span><span>Versão: <strong>6.0</strong></span></div>
         <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
       </div>
       <div class="capa-vis" aria-hidden="true">
@@ -274,19 +274,19 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     </div>
   </div>
 </section>
-<section class="slide" data-titulo="O que mudou desde a v4.0">
+<section class="slide" data-titulo="O que mudou desde a v5.0">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Integração RD Vendas e Omie</span></div>
 
     <p class="label">Contexto</p>
-    <h2 class="titulo">O que mudou<br><em>desde a v4.0, de 3 de novembro.</em></h2>
-    <p class="lede">Esta versão substitui a v4.0. O funcionamento das etapas é o mesmo. As mudanças deixam a integração mais segura e mais fácil de acompanhar.</p>
+    <h2 class="titulo">O que mudou<br><em>desde a v5.0, de 25 de novembro.</em></h2>
+    <p class="lede">Esta versão substitui a v5.0. A novidade é o caminho de volta: pedido lançado direto na Omie agora também vira negociação no RD Vendas.</p>
     <div class="grid-2">
       <div class="card ok"><h3>Para o time comercial</h3>
-        <ul class="lista"><li>Pedido criado gera uma anotação na negociação, com o número e o código do pedido na Omie</li><li>Guia do funil para vendedores e representantes publicado</li><li>Produto RD CRM passa a se chamar RD Vendas, novo nome da RD Station</li></ul>
+        <ul class="lista"><li>Pedido lançado direto na Omie, inclusive Tray e marketplaces, aparece no RD em Pedido ERP, na empresa certa e com o vendedor do pedido</li><li>Recompra feita direto na Omie entra no RD como nova negociação da mesma empresa</li><li>E-mail de negociações paradas mais enxuto: uma linha por negociação com nome, valor, responsável e dias em aberto</li><li>Pedido lançado direto na Omie não gera tarefa de pós-venda nem alerta</li></ul>
       </div>
       <div class="card ok"><h3>Na integração</h3>
-        <ul class="lista"><li>Varredura de segurança a cada 2 minutos, para quando o aviso do RD atrasa ou não chega</li><li>Avisos atrasados de negociações que já saíram de Pedido ERP são ignorados</li><li>Estoque com nova tentativa automática quando a Omie está instável</li><li>Todo erro fica registrado em uma tabela de log, além do alerta por e-mail</li><li>Rotinas antigas da migração do Smark desligadas</li><li>Estoque também às 18h e produtos novos fora do horário comercial</li><li>Pedido para cliente pessoa física pelo campo CPF do Cliente</li></ul>
+        <ul class="lista"><li>Nova rotina de pedidos lançados na Omie, a cada 1 minuto em horário comercial</li><li>Empresa encontrada pelo CNPJ. Mesmo nome com outro CNPJ vira empresa separada "Nome - CNPJ"</li><li>Pessoa física encontrada pelo CPF ou pelo e-mail</li><li>Produto que ainda não existe no RD é cadastrado a partir da Omie</li><li>Trava contra execuções simultâneas e novas tentativas quando a Omie responde "consumo redundante"</li><li>Até 11/12, todo erro dessa rotina gera e-mail para a Autz</li></ul>
       </div>
     </div>
   </div>
@@ -316,6 +316,47 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     <p class="nota">Vale para os dois funis, Comercial e E-commerce, que têm as mesmas etapas na mesma ordem. A integração usa o código de cada etapa, então renomear uma etapa não afeta nada.</p>
   </div>
 </section>
+
+<section class="slide" data-titulo="De-para · RD Vendas para Omie">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Integração RD Vendas e Omie</span></div>
+
+    <p class="label">De-para · ida</p>
+    <h2 class="titulo">O que vai<br><em>do RD Vendas para a Omie.</em></h2>
+    <table class="tab-etapas"><tr><th>O que</th><th>Quando</th><th>Regra</th></tr><tr><td class="l">Dados da empresa pela Receita Federal<small style="display:block;opacity:.7;font-weight:400;">razão social, endereço, CNAE, contato</small></td><td>Na hora em que a negociação entra em Qualificação</td><td>Preenche só campos vazios no RD. Na Omie atualiza o cliente com o mesmo CNPJ</td></tr><tr><td class="l">Pedido de venda<small style="display:block;opacity:.7;font-weight:400;">cliente, itens, frete, vendedor</small></td><td>Na hora em que a negociação entra em Pedido ERP. Se o aviso do RD atrasar, a varredura envia em até 2 min</td><td>Um pedido por negociação, nunca dois. Precisa do cliente cadastrado na Omie e de produtos com código. Se faltar algo, a negociação volta para Ganho - Inserir Produto com o motivo</td></tr><tr><td class="l">Cliente pessoa física</td><td>Pedido ERP em negociação sem empresa e com o campo CPF do Cliente</td><td>O pedido vai pelo CPF, como consumidor final</td></tr><tr><td class="l">Vendedor do pedido</td><td>Junto com o pedido</td><td>Responsável no RD vira o vendedor na Omie. Sem cadastro de vendedor na Omie, vai o vendedor padrão do cliente</td></tr><tr><td class="l">Etapa inicial e fiscal</td><td>Junto com o pedido</td><td>Pedido de Venda, categoria 1.01.01. Condição de pagamento ajustada pela equipe na Omie</td></tr></table>
+    <p class="nota">Nada vai para a Omie nas outras etapas do funil. Prospecção, Proposta, Negociação e Negócio Fechado são só do time comercial.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="De-para · Omie para RD Vendas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Integração RD Vendas e Omie</span></div>
+
+    <p class="label">De-para · volta</p>
+    <h2 class="titulo">O que vem<br><em>da Omie para o RD Vendas.</em></h2>
+    <table class="tab-etapas"><tr><th>O que</th><th>Quando</th><th>Regra</th></tr><tr><td class="l">Número do pedido, nome e anotação</td><td>Logo depois que o pedido é criado</td><td>Negociação passa a se chamar "032195 - Empresa" e recebe a anotação com número e código</td></tr><tr><td class="l">Data da Última Compra</td><td>Logo depois que o pedido é criado</td><td>Gravada na empresa</td></tr><tr><td class="l">Etapa do Pedido Omie</td><td>A cada 5 min em horário comercial, a cada 15 min fora</td><td>Pedido de Venda, Aguardando Projeto, Separar Estoque, Programado, Faturar, Faturado</td></tr><tr><td class="l">Pedido faturado</td><td>Mesma rotina do status</td><td>Negociação vai para Pedido Faturado. Pedido que saiu do RD gera a tarefa de pós-venda de 20 dias</td></tr><tr><td class="l">Pedido cancelado</td><td>Mesma rotina do status</td><td>Negociação vai para Pedido Cancelado e fica perdida com o motivo "Pedido Cancelado na Omie"</td></tr><tr><td class="l">Pedido lançado direto na Omie</td><td>A cada 1 min em horário comercial, a cada 15 min fora</td><td>Vira negociação em Pedido ERP. Regras no próximo slide</td></tr><tr><td class="l">Produtos novos</td><td>A cada 1 min em horário comercial e 15 min fora, quando há negociação em Ganho</td><td>Produtos Acabados e serviços (SER) novos entram no catálogo</td></tr><tr><td class="l">Estoque</td><td>Todo dia às 6h, 12h e 18h</td><td>Atualiza o campo Estoque dos produtos que mudaram</td></tr></table>
+    <p class="nota">Horário comercial: segunda a sexta, das 7h às 19h.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Pedido lançado direto na Omie">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Integração RD Vendas e Omie</span></div>
+
+    <p class="label">De-para · pedido lançado na Omie</p>
+    <h2 class="titulo">Pedido feito na Omie<br><em>também aparece no RD Vendas.</em></h2>
+    <p class="lede">Vale para todo pedido incluído na Omie desde 27 de novembro que não saiu do RD: lançado pela equipe, recompra, Tray e marketplaces. Pedido cancelado antes de entrar no RD é ignorado.</p>
+    <div class="grid-2">
+      <div class="card lime"><h3>Quem é o cliente</h3>
+        <ul class="lista"><li>Mesmo CNPJ no RD: a negociação entra nessa empresa</li><li>Mesmo nome e empresa sem CNPJ: usa essa empresa e preenche o CNPJ</li><li>Mesmo nome com outro CNPJ: cria a empresa "Nome - CNPJ"</li><li>Nenhuma encontrada: cria a empresa com os dados da Omie</li><li>Pessoa física: procura o contato pelo CPF e depois pelo e-mail. Não achando, cria o contato com CPF, e-mail e telefone</li></ul>
+      </div>
+      <div class="card ok"><h3>Como a negociação nasce</h3>
+        <ul class="lista"><li>Etapa Pedido ERP, com número do pedido, Etapa do Pedido Omie e anotação com o resumo</li><li>Responsável: o vendedor do pedido na Omie</li><li>Loja OXIMAG, Tray, marketplaces e vendedor sem usuário no RD ficam com o Miquéias</li><li>Venda de canal e Tray vai para o Funil E-commerce. As demais, para o Funil Comercial</li><li>Produtos com quantidade e preço. Produto que não existe no RD é cadastrado na hora</li><li>Não cria outro pedido na Omie, não gera tarefa de pós-venda nem alerta. Faturado e cancelado acompanham normalmente</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-titulo="Etapa 2 · Qualificação">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Integração RD Vendas e Omie</span></div>
@@ -412,7 +453,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
       <div class="passo" style="border-color:rgba(233,255,74,.45);"><div class="t">Faturado</div><p>Pedido Faturado</p></div>
     </div>
     <div class="grid-2">
-      <div class="card ok"><h3>Quando o pedido é faturado</h3><ul class="lista"><li>A negociação vai sozinha para Pedido Faturado</li><li>O responsável recebe a tarefa "Pós-venda: pedido 032195 faturado", com prazo de 20 dias</li><li>A tarefa é criada uma única vez por pedido</li></ul></div>
+      <div class="card ok"><h3>Quando o pedido é faturado</h3><ul class="lista"><li>A negociação vai sozinha para Pedido Faturado</li><li>O responsável recebe a tarefa "Pós-venda: pedido 032195 faturado", com prazo de 20 dias</li><li>A tarefa é criada uma única vez por pedido</li><li>Pedido lançado direto na Omie não gera essa tarefa</li></ul></div>
       <div class="card red"><h3>Quando o pedido é cancelado</h3><ul class="lista"><li>A negociação vai sozinha para Pedido Cancelado, no mesmo funil</li><li>É marcada como perdida com o motivo "Pedido Cancelado na Omie"</li><li>Se estava como ganha, é reaberta e marcada como perdida</li></ul></div>
     </div>
   </div>
@@ -439,7 +480,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 
     <p class="label">Resumo</p>
     <h2 class="titulo">Rotinas automáticas<br><em>e quando cada uma roda.</em></h2>
-    <table class="tab-etapas"><tr><th>Rotina</th><th>Quando roda</th><th>O que faz</th></tr><tr><td class="l">Enriquecimento</td><td>Na hora, ao entrar em Qualificação</td><td>Receita Federal completa a empresa no RD e o cliente na Omie</td></tr><tr><td class="l">Pedido de venda</td><td>Na hora, ao entrar em Pedido ERP</td><td>Cria o pedido ou devolve para Ganho - Inserir Produto com o motivo</td></tr><tr><td class="l">Varredura de segurança</td><td>A cada 2 min em horário comercial, a cada 10 min fora</td><td>Reprocessa negociações em Qualificação ou Pedido ERP cujo aviso do RD não chegou</td></tr><tr><td class="l">Status do pedido</td><td>A cada 5 min em horário comercial, a cada 15 min fora</td><td>Etapa do Pedido Omie, Pedido Faturado com pós-venda e Pedido Cancelado</td></tr><tr><td class="l">Produtos novos</td><td>A cada 1 min em horário comercial e a cada 15 min fora dele, se houver negociação em Ganho</td><td>Traz Produtos Acabados novos da Omie para o catálogo</td></tr><tr><td class="l">Estoque</td><td>Todo dia às 6h, 12h e 18h</td><td>Atualiza o campo Estoque dos produtos que mudaram</td></tr><tr><td class="l">Impacto periódico</td><td>Todo dia às 8h30</td><td>Cria negociação de contato para empresas com Curva: A a cada 30 dias, B a cada 90, C e D a cada 180</td></tr></table>
+    <table class="tab-etapas"><tr><th>Rotina</th><th>Quando roda</th><th>O que faz</th></tr><tr><td class="l">Enriquecimento</td><td>Na hora, ao entrar em Qualificação</td><td>Receita Federal completa a empresa no RD e o cliente na Omie</td></tr><tr><td class="l">Pedido de venda</td><td>Na hora, ao entrar em Pedido ERP</td><td>Cria o pedido ou devolve para Ganho - Inserir Produto com o motivo</td></tr><tr><td class="l">Varredura de segurança</td><td>A cada 2 min em horário comercial, a cada 10 min fora</td><td>Reprocessa negociações em Qualificação ou Pedido ERP cujo aviso do RD não chegou</td></tr><tr><td class="l">Status do pedido</td><td>A cada 5 min em horário comercial, a cada 15 min fora</td><td>Etapa do Pedido Omie, Pedido Faturado com pós-venda e Pedido Cancelado</td></tr><tr><td class="l">Pedidos lançados na Omie</td><td>A cada 1 min em horário comercial, a cada 15 min fora</td><td>Cria a negociação em Pedido ERP na empresa ou no contato certo, com vendedor e produtos</td></tr><tr><td class="l">Produtos novos</td><td>A cada 1 min em horário comercial e a cada 15 min fora dele, se houver negociação em Ganho</td><td>Traz Produtos Acabados novos da Omie para o catálogo</td></tr><tr><td class="l">Estoque</td><td>Todo dia às 6h, 12h e 18h</td><td>Atualiza o campo Estoque dos produtos que mudaram</td></tr><tr><td class="l">Alertas comerciais</td><td>Dias úteis às 8h</td><td>E-mail ao gestor e a cada vendedor com negociações paradas: acima de R$ 10 mil há 30 dias e propostas acima de R$ 1 mil há 72h</td></tr><tr><td class="l">Índice de empresas e contatos</td><td>Todo dia às 3h</td><td>Atualiza a lista de CNPJ e CPF do RD usada para achar o cliente dos pedidos lançados na Omie</td></tr><tr><td class="l">Impacto periódico</td><td>Todo dia às 8h30</td><td>Cria negociação de contato para empresas com Curva: A a cada 30 dias, B a cada 90, C e D a cada 180</td></tr></table>
     <p class="nota">Horário comercial: segunda a sexta, das 7h às 19h.</p>
   </div>
 </section>
@@ -505,7 +546,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 
     <p class="label">Validação de 25 de novembro</p>
     <h2 class="titulo">Pontos levantados<br><em>na apresentação do guia.</em></h2>
-    <table class="tab-etapas"><tr><th>Ponto</th><th>Status</th><th>Resposta</th></tr><tr><td class="l">Estoque às 18h</td><td><span class="pill ok">Feito</span></td><td>O estoque agora é atualizado às 6h, 12h e 18h</td></tr><tr><td class="l">Produto cadastrado à noite</td><td><span class="pill ok">Feito</span></td><td>Fora do horário comercial o catálogo é conferido a cada 15 minutos</td></tr><tr><td class="l">Recompra igual</td><td><span class="pill amb">Em análise</span></td><td>O RD não duplica negociação. Hoje: nova negociação com os mesmos produtos. Em análise: trazer para o RD o pedido duplicado direto na Omie</td></tr><tr><td class="l">Cliente que já existe na Omie</td><td><span class="pill ok">Respondido</span></td><td>A integração encontra o cliente pelo CNPJ e não cria outro na Omie. No RD o CNPJ é único</td></tr><tr><td class="l">Cliente pessoa física (CPF)</td><td><span class="pill ok">Feito</span></td><td>Negociação sem empresa com o campo CPF do Cliente preenchido gera o pedido na Omie pelo CPF. Sem consulta à Receita, porque o CPF não é público</td></tr><tr><td class="l">Travas: número do pedido e perdido com pedido</td><td><span class="pill amb">Em análise</span></td><td>A automação devolve a negociação e avisa o gestor</td></tr><tr><td class="l">Relatórios gerenciais</td><td><span class="pill amb">Em alinhamento</span></td><td>Estruturar no RD Vendas os relatórios usados no Smark</td></tr><tr><td class="l">Treinamento das equipes</td><td><span class="pill lime">26 e 27/11</span></td><td>Duas turmas, às 14h</td></tr></table>
+    <table class="tab-etapas"><tr><th>Ponto</th><th>Status</th><th>Resposta</th></tr><tr><td class="l">Estoque às 18h</td><td><span class="pill ok">Feito</span></td><td>O estoque agora é atualizado às 6h, 12h e 18h</td></tr><tr><td class="l">Produto cadastrado à noite</td><td><span class="pill ok">Feito</span></td><td>Fora do horário comercial o catálogo é conferido a cada 15 minutos</td></tr><tr><td class="l">Recompra igual</td><td><span class="pill ok">Feito</span></td><td>Pedido duplicado ou lançado direto na Omie vira negociação no RD, na mesma empresa, em Pedido ERP</td></tr><tr><td class="l">Cliente que já existe na Omie</td><td><span class="pill ok">Respondido</span></td><td>A integração encontra o cliente pelo CNPJ e não cria outro na Omie. No RD o CNPJ é único</td></tr><tr><td class="l">Cliente pessoa física (CPF)</td><td><span class="pill ok">Feito</span></td><td>Negociação sem empresa com o campo CPF do Cliente preenchido gera o pedido na Omie pelo CPF. Sem consulta à Receita, porque o CPF não é público</td></tr><tr><td class="l">Travas: número do pedido e perdido com pedido</td><td><span class="pill amb">Em análise</span></td><td>A automação devolve a negociação e avisa o gestor</td></tr><tr><td class="l">Relatórios gerenciais</td><td><span class="pill amb">Em alinhamento</span></td><td>Estruturar no RD Vendas os relatórios usados no Smark</td></tr><tr><td class="l">Treinamento das equipes</td><td><span class="pill lime">26 e 27/11</span></td><td>Duas turmas, às 14h</td></tr></table>
   </div>
 </section>
 <section class="slide" data-titulo="Pontos em aberto">
@@ -516,10 +557,10 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     <h2 class="titulo">O que falta<br><em>acompanhar e decidir.</em></h2>
     <div class="grid-2">
       <div class="card amb"><h3>Depende da operação</h3>
-        <ul class="lista"><li>Faturamento: confirmar no primeiro pedido real faturado a ida para Pedido Faturado e a tarefa de pós-venda</li><li>Curva A, B, C e D: nenhuma empresa classificada, então o impacto periódico ainda não cria negociações</li><li>Limpeza das negociações, empresas e tarefas de teste</li></ul>
+        <ul class="lista"><li>Pedidos lançados na Omie: acompanhamento com alerta a cada erro até 11/12</li><li>Tatiana Gonçalves lança pedidos na Omie e não tem usuário no RD. Hoje as negociações dela ficam com o Miquéias</li><li>Curva A, B, C e D: nenhuma empresa classificada, então o impacto periódico ainda não cria negociações</li><li>Limpeza das negociações, empresas e tarefas de teste</li></ul>
       </div>
       <div class="card"><h3>Decisões</h3>
-        <ul class="lista"><li>Alertas comerciais por e-mail: propostas e negociações de alto valor paradas, para o gestor e cada vendedor</li><li>Condição de pagamento: continua ajustada na Omie (mais de 300 opções)</li><li>Funil de pós-venda: hoje o faturamento gera uma tarefa</li><li>Tipo de Frete obrigatório na tela, a partir de Ganho - Inserir Produto</li></ul>
+        <ul class="lista"><li>Travas: impedir perdido em negociação com pedido e edição do número do pedido</li><li>Relatórios gerenciais do Smark no RD Vendas</li><li>Condição de pagamento: continua ajustada na Omie (mais de 300 opções)</li><li>Tipo de Frete obrigatório na tela, a partir de Ganho - Inserir Produto</li></ul>
       </div>
     </div>
   </div>
@@ -530,7 +571,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 
     <p class="label">Cronograma</p>
     <h2 class="titulo">Fases concluídas<br><em>e próximos passos.</em></h2>
-    <table class="tab-etapas"><tr><th>Fase</th><th>Status</th><th>Entrega</th></tr><tr><td class="l">Diagnóstico e arquitetura</td><td><span class="pill ok">Concluído</span></td><td>Conexão com a Omie, reuniões de 28/09 e 21/10</td></tr><tr><td class="l">Receita Federal e pedido de venda</td><td><span class="pill ok">Concluído</span></td><td>Enriquecimento, pedido único em Pedido ERP e devolução automática</td></tr><tr><td class="l">Status, cancelamento e faturado</td><td><span class="pill ok">Concluído</span></td><td>Etapa do pedido, Pedido Cancelado e Pedido Faturado com pós-venda</td></tr><tr><td class="l">Catálogo e estoque</td><td><span class="pill ok">Concluído</span></td><td>5.813 produtos, produtos novos e estoque às 6h, 12h e 18h</td></tr><tr><td class="l">Proteções e monitoramento</td><td><span class="pill ok">Concluído</span></td><td>Varredura, log de erros, alertas e proteção contra duplicidade</td></tr><tr><td class="l">Guia do funil</td><td><span class="pill ok">Concluído</span></td><td>Material para vendedores e representantes</td></tr><tr><td class="l">Operação real</td><td><span class="pill amb">Em andamento</span></td><td>Primeiros pedidos reais e confirmação do faturamento</td></tr><tr><td class="l">Limpeza e treinamento</td><td><span class="pill lime">Próximo</span></td><td>Remover testes e treinar as equipes no funil</td></tr></table>
+    <table class="tab-etapas"><tr><th>Fase</th><th>Status</th><th>Entrega</th></tr><tr><td class="l">Diagnóstico e arquitetura</td><td><span class="pill ok">Concluído</span></td><td>Conexão com a Omie, reuniões de 28/09 e 21/10</td></tr><tr><td class="l">Receita Federal e pedido de venda</td><td><span class="pill ok">Concluído</span></td><td>Enriquecimento, pedido único em Pedido ERP e devolução automática</td></tr><tr><td class="l">Status, cancelamento e faturado</td><td><span class="pill ok">Concluído</span></td><td>Etapa do pedido, Pedido Cancelado e Pedido Faturado com pós-venda</td></tr><tr><td class="l">Catálogo e estoque</td><td><span class="pill ok">Concluído</span></td><td>5.813 produtos, produtos novos e estoque às 6h, 12h e 18h</td></tr><tr><td class="l">Proteções e monitoramento</td><td><span class="pill ok">Concluído</span></td><td>Varredura, log de erros, alertas e proteção contra duplicidade</td></tr><tr><td class="l">Pedidos lançados na Omie</td><td><span class="pill ok">Concluído</span></td><td>Pedido feito na Omie vira negociação no RD. 47 pedidos importados entre 27 e 30/11</td></tr><tr><td class="l">Guia do funil</td><td><span class="pill ok">Concluído</span></td><td>Material para vendedores e representantes</td></tr><tr><td class="l">Operação real</td><td><span class="pill amb">Em andamento</span></td><td>Pedidos reais faturados e cancelados já refletem no RD. Acompanhamento até 11/12</td></tr><tr><td class="l">Limpeza e treinamento</td><td><span class="pill lime">Próximo</span></td><td>Remover testes e treinar as equipes no funil</td></tr></table>
     <p class="nota" style="margin-top:18px;">© 2026 Autz Soluções Digitais Integradas · CNPJ 54.489.785/0001-37</p>
   </div>
 </section>
