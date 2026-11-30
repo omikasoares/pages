@@ -245,7 +245,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
         <p class="label">Middleware RD Vendas + Protheus · versão 2.0</p>
         <h1 class="titulo">Do produto no negócio<br>à proposta com <em>todas as parcelas</em>.</h1>
         <p class="lede">Guia da equipe comercial da Delav: o que o vendedor faz em cada etapa do RD Vendas e o que o sistema faz sozinho, do cadastro da empresa pelo CNPJ e da conferência da carteira no Protheus ao preço da tabela e à simulação de financiamento.</p>
-        <div class="meta"><span>Cliente: <strong>Delav</strong></span><span>Preparado por: <strong>AUTZ</strong></span><span>Atualizado em: <strong>30 de novembro de 2026</strong></span></div>
+        <div class="meta"><span>Cliente: <strong>Delav</strong></span><span>Preparado por: <strong>AUTZ</strong></span><span>Atualizado em: <strong>30 de novembro de 2026, 17h</strong></span></div>
         <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
       </div>
       <div class="capa-vis" aria-hidden="true">
@@ -404,22 +404,23 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Trava de carteira <span class="badge-novo">NOVO</span></p>
     <h2 class="titulo">Cada negócio é conferido com a <em>carteira do Protheus</em></h2>
-    <p class="lede">Quando um negócio é criado ou alterado, o sistema pergunta ao Protheus de quem é o cliente, usando o CNPJ da empresa (ou o CPF do contato) e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
+    <p class="lede">Quando um negócio é criado ou alterado, o sistema primeiro confere se o CNPJ da empresa está ativo na Receita e depois pergunta ao Protheus de quem é o cliente, usando o CNPJ da empresa (ou o CPF do contato) e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
     <div class="table-scroll"><table class="res">
       <tr><th>O que o Protheus responde</th><th>O que acontece no negócio</th><th>Campo "Carteira conferida"</th></tr>
+      <tr><td class="l">CNPJ inativo na Receita (baixado, inapto, suspenso ou nulo)</td><td><span class="no-t">Negócio marcado como perdido</span>, motivo "CNPJ inativo na Receita", anotação e e-mail ao gestor. É conferido antes da carteira</td><td>CNPJ inativo (situação)</td></tr>
       <tr><td class="l">Cliente é de outro representante</td><td><span class="no-t">Negócio marcado como perdido</span>, anotação e e-mail ao gestor</td><td>Bloqueado</td></tr>
       <tr><td class="l">Cliente é do próprio vendedor</td><td><span class="ok-t">Segue normal</span>. Se a empresa estiver sem "Vendedor - Delav", o nome do vendedor é gravado nela</td><td>Cliente do representante</td></tr>
       <tr><td class="l">Cliente ainda não está no Protheus</td><td><span class="ok-t">Segue normal</span>, é um cliente novo</td><td>Cliente livre</td></tr>
       <tr><td class="l">Vendedor sem código no Protheus</td><td>Segue normal, com anotação pedindo o cadastro do vendedor</td><td>Não conferido</td></tr>
       <tr><td class="l">Empresa sem CNPJ e contato sem CPF</td><td>Segue normal, com anotação pedindo o documento</td><td>Sem documento</td></tr>
     </table></div>
-    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela só roda de novo se mudar o CNPJ/CPF ou o responsável do negócio. <strong>Testado em 30/11/2026 com 5 clientes reais e 8 negócios: os 8 foram travados.</strong></p>
+    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela só roda de novo se mudar o CNPJ/CPF ou o responsável do negócio. <strong>Testado em 30/11/2026: 8 de 8 negócios com representante errado travados, e 2 de 2 negócios com CNPJ baixado encerrados.</strong> Se o negócio for criado antes de a consulta do CNPJ terminar, ele é conferido de novo assim que a Receita devolver a situação.</p>
   </div>
 </section>
 <section class="slide" data-titulo="Negócio travado">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
-    <p class="label">Trava de carteira · Negócio travado</p>
+    <p class="label">Trava · Negócio travado</p>
     <h2 class="titulo">Cliente de outro representante: <em>o negócio para na hora</em></h2>
     <div class="lado">
       <div class="leitura">
@@ -427,6 +428,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
         <div class="item"><span class="num">2</span><div><h3>Anotação no negócio</h3><p>"Cliente vinculado com outro representante, consulte a equipe Delav."</p></div></div>
         <div class="item"><span class="num">3</span><div><h3>E-mail ao gestor</h3><p>O Alexandre recebe o aviso com negócio, empresa, CNPJ, vendedor e o link para abrir no RD Vendas.</p></div></div>
         <div class="item"><span class="num">4</span><div><h3>Se o negócio precisar seguir</h3><p>Reabrir no RD Vendas e transferir para o representante dono do cliente. A conferência roda de novo e libera.</p></div></div>
+        <div class="item"><span class="num">5</span><div><h3>CNPJ inativo segue o mesmo caminho</h3><p>Perdido com o motivo "CNPJ inativo na Receita", anotação com a situação e e-mail ao gestor. Se o CNPJ estava errado, corrija na empresa e reabra o negócio.</p></div></div>
       </div>
       <div class="mail" aria-label="Exemplo do e-mail ao gestor">
         <div class="in">
@@ -469,9 +471,10 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Ficha técnica · Trava de carteira</p>
     <h2 class="titulo">O que muda no negócio em cada resposta do Protheus</h2>
-    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa. Negócio ganho, perdido ou pausado não é conferido. <strong>Consulta:</strong> CNPJ da empresa do negócio (se não tiver, CPF do 1º contato) + e-mail do responsável no RD Vendas.</p>
+    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa, e também quando a consulta do CNPJ mostra a empresa inativa (todos os negócios em andamento dela são conferidos de novo). Negócio ganho, perdido ou pausado não é conferido. <strong>Ordem:</strong> 1º situação na Receita, 2º carteira. <strong>Consulta:</strong> CNPJ da empresa do negócio (se não tiver, CPF do 1º contato) + e-mail do responsável no RD Vendas.</p>
     <div class="table-scroll"><table class="ficha">
       <tr><th>Resposta</th><th>Status e motivo</th><th>Campo "Carteira conferida"</th><th>Anotação criada no negócio</th></tr>
+      <tr><td class="l">CNPJ inativo na Receita</td><td><span class="no-t">Perdido</span>, motivo "CNPJ inativo na Receita", na etapa onde estava</td><td>CNPJ inativo (Baixada) | CNPJ ... | e-mail | data</td><td><span class="q">Negociação encerrada: o CNPJ 33.700.394/0001-40 está com situação cadastral "Baixada" na Receita Federal. Confira o CNPJ da empresa ou consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
       <tr><td class="l">Cliente de outro representante</td><td><span class="no-t">Perdido</span>, motivo "Cliente de outro representante", na etapa onde estava</td><td>Bloqueado | CNPJ ... | e-mail | data</td><td><span class="q">Cliente vinculado com outro representante, consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
       <tr><td class="l">Cliente do próprio vendedor</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente do representante | ...</td><td>Nenhuma. Grava o nome do vendedor em "Vendedor - Delav" da empresa, se estiver vazio</td></tr>
       <tr><td class="l">Cliente não está no Protheus</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente livre | ...</td><td>Nenhuma</td></tr>
@@ -490,13 +493,14 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="table-scroll"><table class="ficha">
       <tr><th>Quando</th><th>De</th><th>Para</th><th>Assunto</th></tr>
       <tr><td class="l">Negócio travado pela carteira</td><td>RD Vendas Delav &lt;noreply@autz.com.br&gt;</td><td>alexandre@delav.com.br</td><td><span class="q">Negociação travada: cliente de outro representante (nome do negócio)</span></td></tr>
+      <tr><td class="l">Negócio encerrado por CNPJ inativo</td><td>RD Vendas Delav &lt;noreply@autz.com.br&gt;</td><td>alexandre@delav.com.br</td><td><span class="q">Negociação travada: CNPJ inativo na Receita (nome do negócio)</span></td></tr>
       <tr><td class="l">Falha técnica na trava</td><td>Integração Delav &lt;noreply@autz.com.br&gt;</td><td>AUTZ</td><td><span class="q">Delav: falha na trava de carteira (nome do negócio)</span></td></tr>
       <tr><td class="l">Falha na consulta de CNPJ</td><td>Integração Delav &lt;noreply@autz.com.br&gt;</td><td>AUTZ</td><td><span class="q">Delav: falha ao consultar CNPJ (número)</span></td></tr>
       <tr><td class="l">Protheus ou RD fora do ar na proposta</td><td>Alerta automático da integração</td><td>AUTZ</td><td>Alerta de conexão, no máximo 1 a cada 30 minutos por tipo</td></tr>
     </table></div>
     <div class="grid-2" style="margin-top:14px;">
-      <div class="card"><h3>O e-mail do gestor traz</h3><ul class="lista"><li>Aviso "Cliente vinculado com outro representante, consulte a equipe Delav."</li><li>Negociação, empresa, CNPJ ou CPF, responsável no RD e horário</li><li>Botão "Abrir negociação no RD Vendas"</li></ul></div>
-      <div class="card amb"><h3>Trocar ou incluir destinatários</h3><p>Hoje o aviso de trava vai só para o Alexandre. Para incluir outro gestor ou mudar o e-mail, basta pedir para a AUTZ.</p></div>
+      <div class="card"><h3>O e-mail do gestor traz</h3><ul class="lista"><li>Aviso "Cliente vinculado com outro representante, consulte a equipe Delav."</li><li>Negociação, empresa, CNPJ ou CPF, responsável no RD e horário</li><li>No CNPJ inativo, também a situação na Receita</li><li>Botão "Abrir negociação no RD Vendas"</li></ul></div>
+      <div class="card amb"><h3>Trocar ou incluir destinatários</h3><p>Hoje os avisos de trava (carteira e CNPJ inativo) vão só para o Alexandre. Para incluir outro gestor ou mudar o e-mail, basta pedir para a AUTZ.</p></div>
     </div>
   </div>
 </section>
@@ -547,6 +551,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <tr><td class="l">Entrada abaixo do mínimo</td><td>"A entrada mínima exigida é R$ ..."</td><td>Ajustar a entrada e marcar "Sim" de novo</td><td>Vendedor</td></tr>
       <tr><td class="l">Parcelas acima do máximo</td><td>"O financiamento vai de 1x até Nx"</td><td>Escolher uma opção da tabela</td><td>Vendedor</td></tr>
       <tr><td class="l">CNPJ inválido ou não encontrado</td><td>Campo "Retorno da consulta CNPJ" explica</td><td>Corrigir o CNPJ da empresa; a consulta roda de novo</td><td>Vendedor</td></tr>
+      <tr><td class="l">CNPJ inativo na Receita</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Conferir o CNPJ; se estiver errado, corrigir na empresa e reabrir o negócio</td><td>Vendedor e gestor Delav</td></tr>
       <tr><td class="l">Negócio travado pela carteira</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Consultar a equipe Delav; se for seguir, reabrir e transferir para o dono do cliente</td><td>Gestor Delav</td></tr>
       <tr><td class="l">Vendedor sem código no Protheus</td><td>"Carteira não conferida" na anotação</td><td>Vincular o código de vendedor do Protheus ao e-mail de login do RD Vendas</td><td>TI Delav</td></tr>
       <tr><td class="l">Sem CNPJ e sem CPF</td><td>"Preencha o CNPJ da empresa ou o CPF do contato"</td><td>Preencher o documento no cadastro</td><td>Vendedor</td></tr>
@@ -580,6 +585,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <div class="item"><span class="num">4</span><div><h3>Mude um produto</h3><p>Inclua ou tire um item: a versão sobe para -02 e chega uma nova anotação com as parcelas do novo valor.</p></div></div>
       <div class="item"><span class="num">5</span><div><h3>Cadastre uma empresa só com o CNPJ</h3><p>Em até 2 minutos os dados da Receita aparecem e o campo "Retorno da consulta CNPJ" mostra o que foi preenchido.</p></div></div>
       <div class="item"><span class="num">6</span><div><h3>Teste a trava com um cliente de outro vendedor</h3><p>Crie um negócio nessa empresa com um vendedor que não é o dono: ele vira perdido, com anotação, e o gestor recebe o e-mail.</p></div></div>
+      <div class="item"><span class="num">7</span><div><h3>Teste um CNPJ baixado</h3><p>Cadastre uma empresa com CNPJ inativo e crie um negócio nela: ele é encerrado com o motivo "CNPJ inativo na Receita".</p></div></div>
     </div>
   </div>
 </section>
