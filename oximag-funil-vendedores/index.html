@@ -368,6 +368,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     </div>
     <div class="grid-2">
       <div class="card"><h3>Produto especial ainda não cadastrado?</h3><p>A equipe interna cadastra o produto na Omie e avisa você. Em cerca de 1 minuto em horário comercial (e em até 15 minutos fora dele) ele aparece no catálogo do RD com código, preço, NCM e estoque.</p></div>
+      <div class="card amb"><h3>Cliente pessoa física</h3><p>Preencha o campo CPF do Cliente e deixe a negociação <strong>sem empresa vinculada</strong>. Com CPF e empresa juntos, o pedido não é criado e a negociação volta para Ganho - Inserir Produto com o motivo.</p></div>
       <div class="card"><h3>Estoque é informativo</h3><p>O estoque de cada produto vem da Omie às 6h, às 12h e às 18h. Não há trava para estoque zerado, porque pode haver compra ou importação a caminho.</p></div>
     </div>
   </div>
@@ -489,7 +490,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
         </ul>
       </div>
     </div>
-    <p class="nota"><strong>Para cancelar um pedido</strong>, o cancelamento é feito na Omie. Mover a negociação para Pedido Cancelado no RD não cancela nada na Omie.</p>
+    <p class="nota"><strong>Para cancelar um pedido</strong>, o cancelamento é feito na Omie. Mover a negociação para Pedido Cancelado no RD não cancela nada na Omie. Negociação com pedido ativo marcada como perdida é reaberta em até 2 minutos, com anotação, e o gestor recebe um aviso.</p>
   </div>
 </section>
 <section class="slide" data-titulo="Tarefas automáticas">
@@ -521,7 +522,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
       <div class="card ok"><h3>Faça</h3>
         <ul class="lista">
           <li>Mova a negociação sempre que a venda avançar: é o movimento que aciona a integração</li>
-          <li>Cadastre a empresa com CNPJ e busque antes de criar, para não duplicar. Pessoa física: CPF no campo CPF do Cliente</li>
+          <li>Cadastre a empresa com CNPJ e busque antes de criar, para não duplicar</li><li>Pessoa física: preencha o CPF do Cliente e <strong>não vincule empresa</strong> à negociação</li>
           <li>Busque o produto pelo código da Omie</li>
           <li>Preencha o Tipo de Frete antes de Pedido ERP</li>
           <li>Leia as anotações quando a negociação voltar de etapa</li>
@@ -532,9 +533,9 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
       <div class="card red"><h3>Evite</h3>
         <ul class="lista evite">
           <li>Criar o pedido direto na Omie para uma negociação do RD: gera pedido duplicado</li>
-          <li>Apagar ou editar o número do pedido na negociação</li>
+          <li>Apagar ou editar o número do pedido: a automação volta o número oficial da Omie e avisa o gestor</li>
           <li>Mover manualmente para Pedido Faturado ou Pedido Cancelado</li>
-          <li>Usar Negócio Perdido para pedido que já existe na Omie</li>
+          <li>Marcar como perdida negociação com pedido na Omie: a automação reabre e avisa o gestor. Cancele o pedido na Omie</li><li>Vincular empresa em negociação de pessoa física: o pedido não é criado e a negociação volta para Ganho - Inserir Produto</li>
           <li>Deixar Item a Definir e mover para Pedido ERP esperando que passe</li>
           <li>Trocar o responsável depois do pedido criado sem avisar a equipe</li>
         </ul>
