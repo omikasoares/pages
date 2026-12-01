@@ -178,6 +178,7 @@ tr.tot td{font-weight:700; color:var(--white);}
   .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
   .barra,.progresso,.mais,#feixes{display:none;}
 }
+*{font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0;}
 </style>
 </head>
 <body>
@@ -197,7 +198,7 @@ tr.tot td{font-weight:700; color:var(--white);}
       <div class="capa-vis" aria-hidden="true">
         <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><div><b>Piloto no Hurricane</b><small>replicável para os 5 hotéis</small></div></div>
         <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><b>Ferramentas conectadas</b><small>AskSuite, Omnibees e RD</small></div></div>
-        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div><b>Padrão Classe A</b><small>preferências do hóspede no front</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div><b>Padrão Classe A</b><small>preferências do hóspede na recepção</small></div></div>
       </div>
     </div>
   </div>
@@ -226,7 +227,7 @@ tr.tot td{font-weight:700; color:var(--white);}
       <div class="card red"><h3>Mídia sem fim de linha</h3><p>O tráfego pago da V4 traz o lead, mas ninguém enxerga se ele virou reserva.</p></div>
       <div class="card red"><h3>Sistemas isolados</h3><p>Omnibees, AskSuite e Tintin não conversam entre si nem com o CRM.</p></div>
       <div class="card red"><h3>Follow-up na memória</h3><p>Cotação sem cadência some. As 3 consultoras dependem de lembrar de cada hóspede.</p></div>
-      <div class="card red"><h3>Pré e pós-estadia em planilha</h3><p>Alergias, ocasiões e preferências chegam ao front numa planilha semanal estática.</p></div>
+      <div class="card red"><h3>Pré e pós-estadia em planilha</h3><p>Alergias, ocasiões e preferências chegam à recepção numa planilha semanal estática.</p></div>
     </div>
   </div>
 </section>
@@ -253,7 +254,7 @@ tr.tot td{font-weight:700; color:var(--white);}
       <div class="etp auto"><div class="bola">1</div><h3>Atração</h3><p>Anúncios da V4 com UTMs. O RD Marketing registra a origem de cada lead.</p><span class="quem">V4 + RD Marketing</span></div>
       <div class="etp auto"><div class="bola">2</div><h3>Triagem</h3><p>AskSuite e WhatsApp filtram o hotel e a intenção, e o lead entra no CRM.</p><span class="quem">AskSuite + RD Atendimento</span></div>
       <div class="etp"><div class="bola">3</div><h3>Conversão</h3><p>Funil com follow-up em 24h. A reserva confirmada no Omnibees fecha o negócio.</p><span class="quem">Consultoras + RD CRM</span></div>
-      <div class="etp auto"><div class="bola">4</div><h3>Experiência</h3><p>Pré-check-in 7 dias antes, ficha do hóspede no front, NPS e recompra.</p><span class="quem">RD Marketing</span></div>
+      <div class="etp auto"><div class="bola">4</div><h3>Experiência</h3><p>Pré-check-in 7 dias antes, ficha do hóspede na recepção, NPS e recompra.</p><span class="quem">RD Marketing</span></div>
     </div>
   </div>
 </section>
@@ -265,7 +266,7 @@ tr.tot td{font-weight:700; color:var(--white);}
     <h2 class="titulo">Três produtos,<br><em>uma operação só.</em></h2>
     <div class="grid-3">
       <div class="card lime"><h3>RD Station Marketing</h3><ul class="lista"><li>Rastreamento de UTMs da V4 até a reserva</li><li>Base de 30 mil leads organizada e segmentada</li><li>Régua do lead de tráfego pago</li><li>Régua pré-check-in, pós-estadia e aniversário</li><li>Pesquisa NPS pós-checkout</li></ul></div>
-      <div class="card lime"><h3>RD Station CRM</h3><ul class="lista"><li>Funil de reservas do Hurricane</li><li>Alerta de follow-up em 24h</li><li>Ficha do hóspede com preferências</li><li>Motivos de perda e metas</li><li>Visão para o front consultar</li></ul></div>
+      <div class="card lime"><h3>RD Station CRM</h3><ul class="lista"><li>Funil de reservas do Hurricane</li><li>Alerta de follow-up em 24h</li><li>Ficha do hóspede com preferências</li><li>Motivos de perda e metas</li><li>Visão para a recepção consultar</li></ul></div>
       <div class="card lime"><h3>RD Station Atendimento</h3><ul class="lista"><li>WhatsApp oficial em número único</li><li>Fila comercial para as 3 consultoras</li><li>Mensagens rápidas e templates</li><li>Conversa vira negócio no CRM</li><li>Disparos para a base</li></ul></div>
     </div>
   </div>
@@ -291,11 +292,11 @@ tr.tot td{font-weight:700; color:var(--white);}
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Mandi Collection · Hurricane Jeri</span></div>
     <p class="label">07 · Experiência Classe A</p>
-    <h2 class="titulo">O front sabe<br><em>antes do hóspede chegar.</em></h2>
+    <h2 class="titulo">A recepção sabe<br><em>antes do hóspede chegar.</em></h2>
     <div class="grid-2">
       <div class="card lime"><h3>Ficha do hóspede</h3><p>Alergias e restrições alimentares, ocasião da viagem, quem vem junto, preferências de quarto e histórico de estadias, tudo no CRM.</p></div>
       <div class="card"><h3>Pré-check-in automático</h3><p>7 dias antes, o hóspede recebe um formulário por e-mail e WhatsApp. As respostas preenchem a ficha sozinhas.</p></div>
-      <div class="card"><h3>Relatório para o front</h3><p>A planilha semanal dá lugar a uma visão no CRM com quem chega, o que prefere e o que comemora.</p></div>
+      <div class="card"><h3>Relatório para a recepção</h3><p>A planilha semanal dá lugar a uma visão no CRM com quem chega, o que prefere e o que comemora.</p></div>
       <div class="card"><h3>Depois da estadia</h3><p>NPS pós-checkout, pedido de avaliação para quem gostou e oferta direta no aniversário.</p></div>
     </div>
   </div>
@@ -308,7 +309,7 @@ tr.tot td{font-weight:700; color:var(--white);}
     <h2 class="titulo">Seis semanas,<br><em>usando já na terceira.</em></h2>
     <div class="table-scroll"><table>
       <tr><th>Semana</th><th>Entrega</th></tr>
-      <tr><td class="l">S1</td><td>Kickoff: acessos, domínio, WhatsApp oficial e descoberta da operação com as consultoras e o front.</td></tr>
+      <tr><td class="l">S1</td><td>Kickoff: acessos, domínio, WhatsApp oficial e descoberta da operação com as consultoras e a recepção.</td></tr>
       <tr><td class="l">S2</td><td>Projeto conjunto: funil, campos da ficha do hóspede, UTMs com a V4 e réguas aprovadas.</td></tr>
       <tr><td class="l">S3</td><td>Em uso: CRM com as consultoras, número ativo no RD Atendimento e base importada.</td></tr>
       <tr><td class="l">S4</td><td>Integrações: AskSuite, Omnibees e régua de pré-check-in no ar.</td></tr>
@@ -323,11 +324,10 @@ tr.tot td{font-weight:700; color:var(--white);}
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Mandi Collection · Hurricane Jeri</span></div>
     <p class="label">09 · Investimento</p>
-    <h2 class="titulo">O piloto completo<br><em>e o caminho para a rede.</em></h2>
-    <div class="grid-3">
-      <div class="card lime"><p class="n">IMPLANTAÇÃO ACOMPANHADA</p><h3>Hurricane Jeri</h3><p class="valor">R$ 9.900</p><p>RD Marketing, CRM e Atendimento com a jornada completa do hóspede. Em até 3x no boleto.</p></div>
-      <div class="card lime"><p class="n">INTEGRAÇÃO</p><h3>Omnibees → RD</h3><p class="valor">R$ 5.500</p><p>Mais R$ 450/mês de sustentação: monitoramento, correções e ajustes de API.</p></div>
-      <div class="card"><p class="n">EXPANSÃO</p><h3>Cada hotel adicional</h3><p class="valor">R$ 2.900</p><p>Replicação do modelo do Hurricane com os ajustes de cada hotel.</p></div>
+    <h2 class="titulo">O piloto completo,<br><em>do kickoff à reserva integrada.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><p class="n">IMPLANTAÇÃO MÃO NA MASSA</p><h3>Hurricane Jeri</h3><p class="valor">R$ 5.500</p><p>RD Marketing, CRM e Atendimento com a jornada completa do hóspede. Em até 3x no boleto.</p></div>
+      <div class="card lime"><p class="n">INTEGRAÇÃO</p><h3>Omnibees → RD</h3><p class="valor">R$ 3.000</p><p>Mais R$ 450/mês de sustentação: monitoramento, correções e ajustes de API.</p></div>
     </div>
     <p class="nota" style="margin-top:16px;">Licenças do RD Station, Omnibees e AskSuite são contratadas à parte. Integração do Omnibees sujeita à liberação da API de reservas.</p>
   </div>
