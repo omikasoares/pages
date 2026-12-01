@@ -404,7 +404,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Trava de carteira <span class="badge-novo">NOVO</span></p>
     <h2 class="titulo">Cada negócio é conferido com a <em>carteira do Protheus</em></h2>
-    <p class="lede">Quando um negócio é criado ou alterado, o sistema primeiro confere se o CNPJ da empresa está ativo na Receita e depois pergunta ao Protheus de quem é o cliente, usando o CNPJ da empresa (ou o CPF do contato) e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
+    <p class="lede">Quando um negócio é criado ou alterado, o sistema primeiro confere se o CNPJ da empresa está ativo na Receita e depois pergunta ao Protheus de quem é o cliente, usando o CNPJ da empresa do negócio e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
     <div class="table-scroll"><table class="res">
       <tr><th>O que o Protheus responde</th><th>O que acontece no negócio</th><th>Campo "Carteira conferida"</th></tr>
       <tr><td class="l">CNPJ inativo na Receita (baixado, inapto, suspenso ou nulo)</td><td><span class="no-t">Negócio marcado como perdido</span>, motivo "CNPJ inativo na Receita", anotação e e-mail ao gestor. É conferido antes da carteira</td><td>CNPJ inativo (situação)</td></tr>
@@ -412,9 +412,9 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <tr><td class="l">Cliente é do próprio vendedor</td><td><span class="ok-t">Segue normal</span>. Se a empresa estiver sem "Vendedor - Delav", o nome do vendedor é gravado nela</td><td>Cliente do representante</td></tr>
       <tr><td class="l">Cliente ainda não está no Protheus</td><td><span class="ok-t">Segue normal</span>, é um cliente novo</td><td>Cliente livre</td></tr>
       <tr><td class="l">Vendedor sem código no Protheus</td><td>Segue normal, com anotação pedindo o cadastro do vendedor</td><td>Não conferido</td></tr>
-      <tr><td class="l">Empresa sem CNPJ e contato sem CPF</td><td>Segue normal, com anotação pedindo o documento</td><td>Sem documento</td></tr>
+      <tr><td class="l">Negócio sem empresa com CNPJ</td><td>Segue normal, com anotação pedindo o CNPJ</td><td>Sem documento</td></tr>
     </table></div>
-    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela só roda de novo se mudar o CNPJ/CPF ou o responsável do negócio. <strong>Testado em 30/11/2026: 8 de 8 negócios com representante errado travados, e 2 de 2 negócios com CNPJ baixado encerrados.</strong> Se o negócio for criado antes de a consulta do CNPJ terminar, ele é conferido de novo assim que a Receita devolver a situação.</p>
+    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela roda de novo sozinha se mudar o CNPJ ou o responsável do negócio, ou quando a consulta do CNPJ da empresa terminar. Para forçar sem mexer no negócio, marque <span class="campo">Conferir CNPJ novamente</span> = Sim. <strong>Testado em 30/11/2026: 8 de 8 negócios com representante errado travados, e 2 de 2 negócios com CNPJ baixado encerrados.</strong> Se o negócio for criado antes de a consulta do CNPJ terminar, ele é conferido de novo assim que a Receita devolver a situação.</p>
   </div>
 </section>
 <section class="slide" data-titulo="Negócio travado">
@@ -471,18 +471,18 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Ficha técnica · Trava de carteira</p>
     <h2 class="titulo">O que muda no negócio em cada resposta do Protheus</h2>
-    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa, e também quando a consulta do CNPJ mostra a empresa inativa (todos os negócios em andamento dela são conferidos de novo). Negócio ganho, perdido ou pausado não é conferido. <strong>Ordem:</strong> 1º situação na Receita, 2º carteira. <strong>Consulta:</strong> CNPJ da empresa do negócio (se não tiver, CPF do 1º contato) + e-mail do responsável no RD Vendas.</p>
+    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa, e também quando a consulta do CNPJ mostra a empresa inativa (todos os negócios em andamento dela são conferidos de novo). Negócio ganho, perdido ou pausado não é conferido. <strong>Ordem:</strong> 1º situação na Receita, 2º carteira. <strong>Consulta:</strong> CNPJ da empresa do negócio + e-mail do responsável no RD Vendas. <strong>Reconferir:</strong> <span class="campo">Conferir CNPJ novamente</span> = Sim no negócio força uma nova conferência e volta para "Não" sozinho.</p>
     <div class="table-scroll"><table class="ficha">
       <tr><th>Resposta</th><th>Status e motivo</th><th>Campo "Carteira conferida"</th><th>Anotação criada no negócio</th></tr>
       <tr><td class="l">CNPJ inativo na Receita</td><td><span class="no-t">Perdido</span>, motivo "CNPJ inativo na Receita", na etapa onde estava</td><td>CNPJ inativo (Baixada) | CNPJ ... | e-mail | data</td><td><span class="q">Negociação encerrada: o CNPJ 33.700.394/0001-40 está com situação cadastral "Baixada" na Receita Federal. Confira o CNPJ da empresa ou consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
       <tr><td class="l">Cliente de outro representante</td><td><span class="no-t">Perdido</span>, motivo "Cliente de outro representante", na etapa onde estava</td><td>Bloqueado | CNPJ ... | e-mail | data</td><td><span class="q">Cliente vinculado com outro representante, consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
       <tr><td class="l">Cliente do próprio vendedor</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente do representante | ...</td><td>Nenhuma. Grava o nome do vendedor em "Vendedor - Delav" da empresa, se estiver vazio</td></tr>
       <tr><td class="l">Cliente não está no Protheus</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente livre | ...</td><td>Nenhuma</td></tr>
-      <tr><td class="l">Vendedor não cadastrado ou sem código</td><td>Segue em andamento</td><td>Não conferido | ...</td><td><span class="q">Carteira não conferida no Protheus: (motivo). Confira se o e-mail do responsável (...) está cadastrado como representante no Protheus e se o CNPJ está correto.</span></td></tr>
-      <tr><td class="l">Sem CNPJ e sem CPF</td><td>Segue em andamento</td><td>Sem documento</td><td><span class="q">Carteira não conferida: preencha o CNPJ da empresa ou o CPF do contato para a integração conferir no Protheus se o cliente é da sua carteira.</span></td></tr>
-      <tr><td class="l">Protheus fora do ar ou limite</td><td>Segue em andamento</td><td>Erro técnico HTTP ...</td><td><span class="q">Carteira não conferida: falha técnica ao consultar o Protheus (HTTP ...). A AUTZ foi avisada.</span> + alerta à AUTZ</td></tr>
+      <tr><td class="l">Vendedor não cadastrado ou sem código</td><td>Segue em andamento</td><td>Não conferido | ...</td><td><span class="q">Carteira não conferida no Protheus: (motivo). Confira se o e-mail do responsável (...) está cadastrado como representante no Protheus e se o CNPJ está correto. Depois de corrigir, marque "Conferir CNPJ novamente" = Sim no negócio.</span></td></tr>
+      <tr><td class="l">Negócio sem empresa com CNPJ</td><td>Segue em andamento</td><td>Sem documento</td><td><span class="q">Carteira não conferida: a empresa do negócio está sem CNPJ. Preencha o CNPJ na empresa: a conferência roda sozinha depois da consulta na Receita. Se não rodar, marque "Conferir CNPJ novamente" = Sim no negócio.</span></td></tr>
+      <tr><td class="l">Protheus fora do ar ou limite</td><td>Segue em andamento</td><td>Erro técnico HTTP ...</td><td><span class="q">Carteira não conferida: falha técnica ao consultar o Protheus (HTTP ...). A AUTZ foi avisada. Para conferir de novo, marque "Conferir CNPJ novamente" = Sim no negócio.</span> + alerta à AUTZ</td></tr>
     </table></div>
-    <p class="nota">O campo "Carteira conferida" guarda o documento e o e-mail conferidos. A conferência só roda de novo quando muda o CNPJ/CPF ou o responsável. Por isso, reabrir um negócio bloqueado e transferir para o dono do cliente libera o negócio.</p>
+    <p class="nota">O campo "Carteira conferida" guarda o documento e o e-mail conferidos. A conferência roda de novo quando muda o CNPJ ou o responsável, quando a consulta do CNPJ da empresa termina, ou quando o vendedor marca <span class="campo">Conferir CNPJ novamente</span> = Sim (o campo volta para "Não" sozinho). Por isso, reabrir um negócio bloqueado e transferir para o dono do cliente libera o negócio.</p>
   </div>
 </section>
 <section class="slide" data-titulo="E-mails enviados">
@@ -499,7 +499,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <tr><td class="l">Protheus ou RD fora do ar na proposta</td><td>Alerta automático da integração</td><td>AUTZ</td><td>Alerta de conexão, no máximo 1 a cada 30 minutos por tipo</td></tr>
     </table></div>
     <div class="grid-2" style="margin-top:14px;">
-      <div class="card"><h3>O e-mail do gestor traz</h3><ul class="lista"><li>Aviso "Cliente vinculado com outro representante, consulte a equipe Delav."</li><li>Negociação, empresa, CNPJ ou CPF, responsável no RD e horário</li><li>No CNPJ inativo, também a situação na Receita</li><li>Botão "Abrir negociação no RD Vendas"</li></ul></div>
+      <div class="card"><h3>O e-mail do gestor traz</h3><ul class="lista"><li>Aviso "Cliente vinculado com outro representante, consulte a equipe Delav."</li><li>Negociação, empresa, CNPJ, responsável no RD e horário</li><li>No CNPJ inativo, também a situação na Receita</li><li>Botão "Abrir negociação no RD Vendas"</li></ul></div>
       <div class="card amb"><h3>Trocar ou incluir destinatários</h3><p>Hoje os avisos de trava (carteira e CNPJ inativo) vão só para o Alexandre. Para incluir outro gestor ou mudar o e-mail, basta pedir para a AUTZ.</p></div>
     </div>
   </div>
@@ -515,7 +515,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <tr><td class="l">Consulta de CNPJ (Receita, via Protheus)</td><td>5 consultas por minuto, informado pela Delav</td><td>A fila faz no máximo 4 consultas de CNPJ por minuto. Se mesmo assim vier "limite", a empresa volta para a fila e tenta de novo (até 5 vezes)</td></tr>
       <tr><td class="l">Fila de cadastro e carteira</td><td>Até 8 itens por minuto</td><td>O que passar disso espera o minuto seguinte. A mesma empresa ou negócio repetido na fila é processado uma vez só</td></tr>
       <tr><td class="l">API do RD Vendas</td><td>120 chamadas por minuto por conta</td><td>Se a RD responder "limite", espera 15 segundos e tenta de novo, até 3 vezes</td></tr>
-      <tr><td class="l">Conferência repetida</td><td>1 por documento e responsável</td><td>O campo "Carteira conferida" evita consultar de novo o mesmo negócio a cada alteração</td></tr>
+      <tr><td class="l">Conferência repetida</td><td>1 por CNPJ e responsável</td><td>O campo "Carteira conferida" evita consultar de novo o mesmo negócio a cada alteração. Para forçar, "Conferir CNPJ novamente" = Sim</td></tr>
     </table></div>
     <div class="grid-3" style="margin-top:14px;">
       <div class="card"><div class="rotina"><span class="rel">1-3<small>min</small></span><div><h3>Tempo normal</h3><p>Do salvar no RD até o resultado. O aviso da RD leva de 1 a 2 minutos para chegar.</p></div></div></div>
@@ -553,8 +553,8 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <tr><td class="l">CNPJ inválido ou não encontrado</td><td>Campo "Retorno da consulta CNPJ" explica</td><td>Corrigir o CNPJ da empresa; a consulta roda de novo</td><td>Vendedor</td></tr>
       <tr><td class="l">CNPJ inativo na Receita</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Conferir o CNPJ; se estiver errado, corrigir na empresa e reabrir o negócio</td><td>Vendedor e gestor Delav</td></tr>
       <tr><td class="l">Negócio travado pela carteira</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Consultar a equipe Delav; se for seguir, reabrir e transferir para o dono do cliente</td><td>Gestor Delav</td></tr>
-      <tr><td class="l">Vendedor sem código no Protheus</td><td>"Carteira não conferida" na anotação</td><td>Vincular o código de vendedor do Protheus ao e-mail de login do RD Vendas</td><td>TI Delav</td></tr>
-      <tr><td class="l">Sem CNPJ e sem CPF</td><td>"Preencha o CNPJ da empresa ou o CPF do contato"</td><td>Preencher o documento no cadastro</td><td>Vendedor</td></tr>
+      <tr><td class="l">Vendedor sem código no Protheus</td><td>"Carteira não conferida" na anotação</td><td>Vincular o código de vendedor do Protheus ao e-mail de login do RD Vendas e marcar "Conferir CNPJ novamente" = Sim no negócio</td><td>TI Delav</td></tr>
+      <tr><td class="l">Negócio sem empresa com CNPJ</td><td>"A empresa do negócio está sem CNPJ"</td><td>Vincular a empresa com CNPJ ao negócio; a conferência roda sozinha</td><td>Vendedor</td></tr>
       <tr><td class="l">Limite de consultas de CNPJ</td><td>Nada para o vendedor; a consulta tenta de novo sozinha</td><td>Aguardar; na 5ª falha a AUTZ é avisada</td><td>AUTZ</td></tr>
       <tr><td class="l">Protheus ou RD fora do ar</td><td>Alerta por e-mail</td><td>Acompanhar e reprocessar</td><td>AUTZ e TI Delav</td></tr>
     </table></div>
