@@ -141,6 +141,11 @@ h2{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.15;margin:0 0 
 .after p{color:var(--gray);font-size:14px;margin:0 0 10px}
 .after ul{margin:0;padding-left:18px;color:var(--gray);font-size:14px}
 .after li{margin-bottom:4px}
+
+.uso{display:block;margin:6px auto 0;width:max-content;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--lime);border-radius:100px;padding:2px 8px}
+.usol{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(233,255,74,.08);border:1px solid var(--line-lime);font-size:13.5px;color:var(--white)}
+.usol b{color:var(--lime)}
+@media (max-width:719px){.uso{display:inline-block;margin:0 0 0 8px;vertical-align:middle}}
 footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px solid var(--line)}
 
 @media (min-width:720px){
@@ -161,7 +166,7 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     <div class="kpis">
       <div class="kpi"><b id="kSem">4 semanas</b><small>do kickoff ao treinamento</small></div>
       <div class="kpi"><b id="kReu">6 reuniões</b><small>em dias fixos</small></div>
-      <div class="kpi"><b id="kProd">1 produto</b><small id="kProdN"></small></div>
+      <div class="kpi"><b id="kUso">Semana 2</b><small>empresa já usando</small></div>
       <div class="kpi"><b>24h úteis</b><small>para o primeiro retorno</small></div>
     </div>
     <a class="btn btn-lime" href="#cronograma">Ver o cronograma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -257,16 +262,16 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     mkt: [
       { n:'Projeto de inbound', o:'O RD Marketing desenhado para a empresa, antes de configurar.', a:['Página modelo com as origens de lead','Formulário, botão de WhatsApp e pop-up','Modelo de e-mail e lead tracking','Fluxo de nutrição institucional','Acesso ao Approve para aprovar os e-mails'], b:['Envia a base de contatos em até 2 dias','Aprova os e-mails no Approve ou pede ajuste'], e:'Projeto de inbound aprovado' },
       { n:'Validação do marketing', o:'Ver tudo montado antes de ligar.', a:['Fluxo de automação montado','Base importada e campos criados','Visão geral da plataforma','Lead scoring'], b:['Valida o fluxo e os critérios do lead scoring'], e:'Estrutura validada' },
-      { n:'Ajustes e ativação', o:'Ligar o fluxo e mandar o primeiro e-mail.', a:['Ajustes pedidos na validação','Ativação do fluxo','Primeiro e-mail marketing'], b:['Confere o primeiro envio','Confirma quem participa dos treinamentos'], e:'Fluxo ativo e primeiro e-mail enviado' }
+      { n:'Ajustes e primeiro disparo', o:'Ligar o fluxo e mandar o primeiro e-mail para a base.', uso:'Primeiro e-mail marketing disparado para a base', a:['Ajustes pedidos na validação','Ativação do fluxo','Data e horário do primeiro disparo de e-mail'], b:['Confere o primeiro envio','Confirma quem participa dos treinamentos'], e:'Fluxo ativo e primeiro e-mail enviado' }
     ],
     crm: [
       { n:'Funil e regras de venda', o:'O RD Vendas desenhado para o comercial da empresa.', a:['Funil e etapas','Motivos de perda','Regra de follow-up','Campos de empresa, contato e negociação'], b:['Aprova o funil ou pede ajuste'], e:'Funil aprovado' },
-      { n:'Automações e equipe', o:'O funil funcionando e a equipe pronta para entrar.', a:['Automações do funil: tarefas, alertas e follow-up','Cadastro do time, permissões e equipes','Importação da base'], b:['Convida os vendedores pelo RD Vendas','Confere a base importada'], e:'Funil, automações e equipe no ar' },
+      { n:'Automações e equipe', o:'O funil funcionando e a equipe pronta para entrar.', uso:'Vendedores registrando negociações no RD Vendas', a:['Automações do funil: tarefas, alertas e follow-up','Cadastro do time, permissões e equipes','Importação da base'], b:['Convida os vendedores pelo RD Vendas','Confere a base importada'], e:'Funil, automações e equipe no ar' },
       { n:'Metas, produtos e proposta', o:'Proposta saindo do RD Vendas, com meta para acompanhar.', a:['Metas por equipe e vendedor','Produtos e preços','Modelo de proposta da equipe'], b:['Revisa produtos, preços e modelo de proposta'], e:'Comercial configurado' }
     ],
     rdc: [
       { n:'Usuários e chatbot', o:'Quem atende e o que o robô faz antes do atendente.', a:['Cadastro dos usuários, com ajuda no primeiro login','Roteiro do chatbot ou da IA de atendimento','Distribuição entre setores'], b:['Confirma a lista de usuários','Aprova o roteiro do chatbot'], e:'Usuários e chatbot definidos' },
-      { n:'Ativação do número', o:'WhatsApp oficial no ar e equipe atendendo.', a:['Ativação do número no WhatsApp oficial','Treinamento de uso do atendimento','Templates iniciais, base e mensagens rápidas'], b:['Testa o atendimento do começo ao fim'], e:'Número ativo e equipe atendendo' }
+      { n:'Ativação do número', o:'WhatsApp oficial no ar e equipe atendendo.', uso:'Equipe atendendo pelo WhatsApp oficial', a:['Ativação do número no WhatsApp oficial','Treinamento de uso do atendimento','Templates iniciais, base e mensagens rápidas'], b:['Testa o atendimento do começo ao fim'], e:'Número ativo e equipe atendendo' }
     ]
   };
 
@@ -335,29 +340,31 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     if (P.length === 1) {
       var weeks1 = P[0] === 'rdc' ? [1,2,3,4,4] : [1,1,2,3,4,4];
       var all = [kick].concat(mids, opers, [ger]);
-      all.forEach(function(m, i){ m.w = weeks1[i]; ms.push(m); });
+      all.forEach(function(m, i){ m.w = weeks1[i]; if (typeof m.uso === 'string') m.uso = [m.uso]; ms.push(m); });
     } else {
-      var juntar = function(n, o, idxs, e, extra){
-        var m = { n:n, o:o, a:[], b:[], e:e, tag:P };
-        P.forEach(function(x){ idxs.forEach(function(k){ var r = MID[x][k]; if (!r) return;
+      var juntar = function(n, o, mapa, e, extra){
+        var m = { n:n, o:o, a:[], b:[], e:e, tag:P, uso:[] };
+        P.forEach(function(x){ (mapa[x] || []).forEach(function(k){ var r = MID[x][k]; if (!r) return;
           m.a = m.a.concat(r.a.map(function(s){ return CURTO[x] + ': ' + s; }));
-          m.b = m.b.concat(r.b.map(function(s){ return CURTO[x] + ': ' + s; })); }); });
+          m.b = m.b.concat(r.b.map(function(s){ return CURTO[x] + ': ' + s; }));
+          if (r.uso) m.uso.push(r.uso); }); });
         if (extra) { m.a = m.a.concat(extra.a.map(function(s){ return 'Integração: ' + s; })); m.b = m.b.concat(extra.b); }
+        if (!m.uso.length) delete m.uso;
         return m;
       };
-      var proj = juntar('Projeto da implementação', 'Tudo desenhado para a empresa antes de configurar.', [0], 'Projeto aprovado');
+      var proj = juntar('Projeto da implementação', 'Tudo desenhado para a empresa antes de configurar.', { mkt:[0], crm:[0], rdc:[0] }, 'Projeto aprovado e base recebida');
       var seq;
       if (P.length === 2) {
-        var val = juntar('Validação', 'Ver tudo montado antes de ligar.', [1], 'Estrutura validada');
-        var atv = juntar('Ativação e integração', 'Ligar tudo e conectar os produtos.', [2], integ.e + ' e tudo ativo', integ);
+        var val = juntar('Validação e início do uso', 'Ver tudo montado e começar a usar.', { mkt:[1,2], crm:[1], rdc:[1] }, 'Empresa usando o RD Station');
+        var atv = juntar('Ajustes e integração', 'Ajustar o que apareceu no uso e conectar os produtos.', { crm:[2] }, integ.e, integ);
         seq = [[kick,1],[desc,1],[proj,2],[val,3],[atv,4]];
       } else {
-        var va = juntar('Validação, ativação e integração', 'Ver tudo montado, ligar e conectar a jornada.', [1,2], 'Jornada completa ativa e conectada', integ);
-        seq = [[kick,1],[desc,1],[proj,2],[va,4]];
+        var va = juntar('Validação, início do uso e integração', 'Ver tudo montado, começar a usar e conectar a jornada.', { mkt:[1,2], crm:[1,2], rdc:[1] }, 'Jornada completa em uso e conectada', integ);
+        seq = [[kick,1],[desc,1],[proj,2],[va,3]];
       }
       seq.forEach(function(s){ s[0].w = s[1]; ms.push(s[0]); });
       var fim = opers.concat([ger]);
-      fim.forEach(function(m, i){ m.w = P.length === 2 ? W : (i < 2 ? W - 1 : W); ms.push(m); });
+      var wk3 = [4,5,5,6]; fim.forEach(function(m, i){ m.w = P.length === 2 ? W : wk3[i]; ms.push(m); });
     }
     var cont = {};
     ms.forEach(function(m, i){ cont[m.w] = (cont[m.w] || 0); m.code = 'S' + m.w + ' · R' + (i + 1); m.r = 'R' + (i + 1); });
@@ -382,6 +389,7 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     var tags = m.tag.length > 1 && m.tag.length === cur.ms[0].tag.length ? '<span class="prod">Todos os produtos</span>' : m.tag.map(function(x){ return '<span class="prod">' + NOME[x] + '</span>'; }).join('');
     panel.innerHTML = '<div class="anim"><div class="ph"><span class="tag">' + m.code + '</span>' + tags + '</div><h3>' + m.n + '</h3><p class="obj">' + m.o + '</p>' +
       '<div class="cols"><div><h4>Na reunião</h4><ul>' + li(m.a) + '</ul></div><div><h4>O que a empresa faz</h4><ul>' + li(m.b) + '</ul></div></div>' +
+      (m.uso ? '<p class="usol"><b>A empresa começa a usar:</b> ' + m.uso.join('; ') + '</p>' : '') +
       '<p class="ent"><b>Entrega:</b> ' + m.e + '</p>' +
       '<div class="pnav"><button type="button" data-d="-1"' + (k === 0 ? ' disabled' : '') + '>Reunião anterior</button><button type="button" data-d="1"' + (k === cur.ms.length - 1 ? ' disabled' : '') + '>Próxima reunião</button></div></div>';
     panel.querySelectorAll('.pnav button').forEach(function(b){ b.addEventListener('click', function(){ pick(k + (+b.dataset.d)); }); });
@@ -395,15 +403,15 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     document.getElementById('lead').textContent = 'Este é o caminho da implementação de ' + cur.nomes.join(', ').replace(/, ([^,]*)$/, ' e $1') + ', do contrato ao treinamento da equipe. Entre uma reunião e outra, a AUTZ configura. Toque em cada reunião para ver o que acontece e o que fica com a sua equipe.';
     document.getElementById('kSem').textContent = W + ' semanas';
     document.getElementById('kReu').textContent = n + ' reuniões';
-    document.getElementById('kProd').textContent = pk.p.length === 1 ? '1 produto' : pk.p.length + ' produtos';
-    document.getElementById('kProdN').textContent = cur.nomes.join(' + ');
-    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas.' + (pk.p.length > 1 ? ' Os produtos andam juntos: cada reunião trata de todos eles, e só os treinamentos operacionais são separados por produto.' : '');
+    var usos = cur.ms.filter(function(m){ return m.uso; }), wUso = usos.length ? usos[0].w : 0;
+    document.getElementById('kUso').textContent = 'Semana ' + wUso;
+    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas. A empresa começa a usar na semana ' + wUso + ', e o resto do projeto acontece com a ferramenta já rodando.' + (pk.p.length > 1 ? ' Os produtos andam juntos: cada reunião trata de todos eles, e só os treinamentos operacionais são separados por produto.' : '');
     // trilha
     var html = '<div class="rail" aria-hidden="true"><span class="fill"></span></div>';
     for (var w = 1; w <= W; w++) {
       html += '<div class="wk"><span class="wkl">Semana ' + w + '</span><div class="mts">';
       if (!cur.ms.some(function(m){ return m.w === w; })) html += '<span style="position:relative;z-index:1;display:inline-block;margin:14px 0;padding:6px 12px;border-radius:100px;background:var(--bg);border:1px dashed var(--line-lime);color:var(--gray);font-size:12px;font-weight:600">A AUTZ configura</span>';
-      cur.ms.forEach(function(m, i){ if (m.w === w) html += '<button type="button" class="mt' + (m.go ? ' go' : '') + '" data-k="' + i + '" style="--i:' + i + '"><span class="c">' + m.r + '</span><span class="cap">' + m.n + '</span></button>'; });
+      cur.ms.forEach(function(m, i){ if (m.w === w) html += '<button type="button" class="mt' + (m.go ? ' go' : '') + '" data-k="' + i + '" style="--i:' + i + '"><span class="c">' + m.r + '</span><span class="cap">' + m.n + (m.uso ? '<span class="uso">Em uso</span>' : '') + '</span></button>'; });
       html += '</div></div>';
     }
     road.innerHTML = html;
