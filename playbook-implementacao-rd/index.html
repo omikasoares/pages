@@ -244,9 +244,12 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
 
   // Kickoff de cada produto (entra junto na R1 conjunta)
   var KICK = {
-    mkt: { a:['Objetivos, público, produtos e origens de lead','Acesso ao RD Marketing para o usuário AUTZ','Domínio, Google Ads, Meta e monitoramento: o que o TI precisa liberar','Identidade visual: logo, cores e fontes'], b:['Libera o acesso ao RD Marketing','Encaminha ao TI os pedidos de domínio e pixels','Envia a identidade visual'] },
-    crm: { a:['Processo comercial, do primeiro contato ao fechamento','Equipe, metas, produtos e modelo de proposta atual','Acesso ao RD Vendas para o usuário AUTZ'], b:['Libera o acesso ao RD Vendas','Envia a base de contatos e clientes (planilha), se houver'] },
-    rdc: { a:['Horário de funcionamento do atendimento','Setores e tabulações','Número de WhatsApp e conta Meta validada','Acesso ao RD Atendimento para o usuário AUTZ'], b:['Libera o acesso ao RD Atendimento','Valida a conta Meta (Business Manager)'] }
+    mkt: { ac:['Acesso ao RD Marketing para o usuário AUTZ','Domínio, Google Ads, Meta e monitoramento: o que o TI precisa liberar','Identidade visual: logo, cores e fontes'], bc:['Libera o acesso ao RD Marketing','Encaminha ao TI os pedidos de domínio e pixels','Envia a identidade visual'],
+           ad:['Marketing: objetivos, público, produtos e origens de lead','Marketing: campanhas e conteúdos que já existem'], bd:['Traz quem cuida do marketing'] },
+    crm: { ac:['Acesso ao RD Vendas para o usuário AUTZ'], bc:['Libera o acesso ao RD Vendas','Envia a base de contatos e clientes (planilha), se houver'],
+           ad:['Vendas: processo comercial, do primeiro contato ao fechamento','Vendas: equipe, metas, produtos e modelo de proposta atual'], bd:['Traz quem conhece o comercial'] },
+    rdc: { ac:['Acesso ao RD Atendimento para o usuário AUTZ','Número de WhatsApp e conta Meta validada'], bc:['Libera o acesso ao RD Atendimento','Valida a conta Meta (Business Manager)'],
+           ad:['Atendimento: horário de funcionamento','Atendimento: setores, tabulações e perguntas mais comuns'], bd:['Traz quem cuida do atendimento'] }
   };
 
   // Reuniões do meio de cada produto
@@ -271,7 +274,7 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
   var OPER = {
     mkt: { n:'Treinamento operacional de Marketing', o:'Equipe criando sozinha.', a:['Segmentação, fluxo e e-mail','Formulário, pop-up e landing page','Rotina de uso'], b:['Reúne quem vai operar o RD Marketing'], e:'Equipe operando o RD Marketing' },
     crm: { n:'Treinamento operacional de Vendas', o:'Equipe vendendo pelo RD Vendas.', a:['Rotina diária do vendedor','Tarefas, negociações e propostas','Extensão de vendas no WhatsApp'], b:['Reúne os vendedores','Passa a registrar toda negociação no RD Vendas'], e:'RD Vendas em uso' },
-    rdc: { n:'Treinamento de templates', o:'Equipe autônoma no WhatsApp oficial.', a:['Como criar e subir templates','Ajustes e dúvidas do uso'], b:['Reúne quem atende'], e:'Equipe autônoma em templates' }
+    rdc: { n:'Treinamento operacional de Atendimento', o:'Equipe autônoma no WhatsApp oficial.', a:['Rotina do atendente e mensagens rápidas','Como criar e subir templates','Ajustes e dúvidas do uso'], b:['Reúne quem atende'], e:'Equipe autônoma em templates' }
   };
 
   var GER = {
@@ -308,10 +311,18 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
   function montar(pk){
     var P = pk.p, W = P.length + 3, ms = [];
     var nomes = P.map(function(x){ return NOME[x]; });
-    var kick = { n: P.length > 1 ? 'Kickoff conjunto' : 'Kickoff e Discovery', o: P.length > 1 ? 'Uma reunião para conhecer a operação inteira e liberar todos os acessos.' : 'Conhecer a empresa e liberar os acessos.',
-      a:['Apresentação da AUTZ e do playbook de implementação'], b:['Participa com quem conhece a operação'], e:'Acessos liberados e grupo de WhatsApp criado', tag:P };
-    P.forEach(function(x){ kick.a = kick.a.concat(KICK[x].a); kick.b = kick.b.concat(KICK[x].b); });
+    var kick = { n: P.length > 1 ? 'Kickoff: acessos e operação' : 'Kickoff e Discovery', o: P.length > 1 ? 'Liberar todos os acessos e organizar a implementação.' : 'Conhecer a empresa e liberar os acessos.',
+      a:['Apresentação da AUTZ e do playbook de implementação'], b:['Participa com quem decide pela empresa'], e:'Acessos liberados e grupo de WhatsApp criado', tag:P };
+    P.forEach(function(x){ kick.a = kick.a.concat(KICK[x].ac); kick.b = kick.b.concat(KICK[x].bc); });
     kick.a.push('Grupo de WhatsApp da implementação e datas das próximas reuniões');
+    var desc = null;
+    if (P.length === 1) {
+      P.forEach(function(x){ kick.a = kick.a.concat(KICK[x].ad.map(function(s){ return s.replace(/^[^:]+: /, ''); })); });
+    } else {
+      desc = { n:'Descoberta da operação', o:'Entender como ' + P.map(function(x){ return CURTO[x].toLowerCase(); }).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' funcionam hoje.', a:[], b:[], e:'Diagnóstico da operação', tag:P };
+      P.forEach(function(x){ desc.a = desc.a.concat(KICK[x].ad); desc.b = desc.b.concat(KICK[x].bd); });
+      desc.a.push('Onde o lead se perde hoje entre uma área e outra');
+    }
     var mids = [], max = 0;
     P.forEach(function(x){ max = Math.max(max, MID[x].length); });
     for (var r = 0; r < max; r++) P.forEach(function(x){ if (MID[x][r]) { var m = Object.assign({}, MID[x][r]); m.tag = [x]; mids.push(m); } });
@@ -326,7 +337,7 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
       var all = [kick].concat(mids, opers, [ger]);
       all.forEach(function(m, i){ m.w = weeks1[i]; ms.push(m); });
     } else {
-      var seq = [kick].concat(mids, [integ]);
+      var seq = [kick, desc].concat(mids, [integ]);
       seq.forEach(function(m, i){ m.w = 1 + Math.floor(i * (W - 1) / seq.length); ms.push(m); });
       opers.concat([ger]).forEach(function(m){ m.w = W; ms.push(m); });
     }
@@ -368,7 +379,7 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     document.getElementById('kReu').textContent = n + ' reuniões';
     document.getElementById('kProd').textContent = pk.p.length === 1 ? '1 produto' : pk.p.length + ' produtos';
     document.getElementById('kProdN').textContent = cur.nomes.join(' + ');
-    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas.' + (pk.p.length > 1 ? ' O kickoff e o treinamento gerencial são conjuntos, e uma reunião é só para conectar os produtos.' : '');
+    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas.' + (pk.p.length > 1 ? ' As duas primeiras reuniões e o treinamento gerencial são conjuntos, e uma reunião é só para conectar os produtos.' : '');
     // trilha
     var html = '<div class="rail" aria-hidden="true"><span class="fill"></span></div>';
     for (var w = 1; w <= W; w++) {
