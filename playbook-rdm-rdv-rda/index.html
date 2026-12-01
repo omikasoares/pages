@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento | AUTZ</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.card.ok ul.lista li::before{content:"✓"; color:var(--green);}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.table-scroll{overflow-x:auto; max-width:100%;}
+.versao{display:inline-flex; align-items:center; gap:0; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(20px,3.4vw,40px); font-weight:700; letter-spacing:.02em; background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:14px 20px; box-shadow:0 0 50px -18px rgba(233,255,74,.45);}
+.versao span{padding:0 2px; position:relative;}
+.versao .a{color:#9dffb0;} .versao .d{color:var(--lime);} .versao .n{color:#7fd4ff;} .versao .v{color:#ffb38a;}
+.versao-leg{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px;}
+.versao-leg div{background:var(--surface); border:1px solid var(--border-white); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--gray);}
+.versao-leg b{display:block; font-family:ui-monospace,Menlo,monospace; font-size:14px;}
+.versao-leg .a b{color:#9dffb0;} .versao-leg .d b{color:var(--lime);} .versao-leg .n b{color:#7fd4ff;} .versao-leg .v b{color:#ffb38a;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.nota-rd{background:#ffffff; color:#1f2d3d; border-radius:14px; padding:16px 18px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); position:relative; min-width:0;}
+.nota-rd .cab{display:flex; align-items:center; gap:10px; border-bottom:1px solid #e6ebf0; padding-bottom:10px; margin-bottom:10px;}
+.nota-rd .ic{width:30px; height:30px; border-radius:8px; background:#fff4cc; color:#a37a00; display:flex; align-items:center; justify-content:center; flex:none;}
+.nota-rd .cab b{font-size:13px; display:block;}
+.nota-rd .cab small{font-size:11.5px; color:#7a8794;}
+.nota-rd .tag-auto{margin-left:auto; font-size:10.5px; font-weight:700; background:#eef7ff; color:#1a6fd1; padding:3px 8px; border-radius:999px; white-space:nowrap;}
+.nota-rd p{font-size:13px; line-height:1.55;}
+.nota-rd .dest{background:#f6f8fa; border-radius:8px; padding:8px 10px; margin:8px 0; font-size:13px;}
+.nota-rd .dest b{color:#0b5c4b;}
+.nota-rd ul{list-style:none; margin:6px 0 0; padding:0; columns:3; column-gap:14px; font-size:12.5px;}
+.nota-rd li{padding:2px 0; break-inside:avoid; border-bottom:1px dashed #edf1f4;}
+.nota-rd li b{display:inline-block; min-width:30px; color:#0b5c4b;}
+.nota-rd li{animation:entra .4s both; animation-delay:calc(var(--k,0) * 25ms + .3s);}
+.lado{display:grid; grid-template-columns:1.15fr .85fr; gap:22px; align-items:start;}
+.leitura{display:flex; flex-direction:column; gap:10px;}
+.leitura .item{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:12px 14px;}
+.leitura .num{width:30px; height:30px; border-radius:50%; background:rgba(233,255,74,.12); color:var(--lime); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;}
+.leitura h3{font-size:14px; margin-bottom:2px;}
+.leitura p{font-size:13px; color:var(--gray);}
+.juros{display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center;}
+.prod{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px;}
+.prod .lin{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-white); font-size:14px;}
+.prod .lin:last-child{border-bottom:none; font-weight:700;}
+.prod .barra-p{grid-column:1/-1; height:8px; background:var(--bg2); border-radius:6px; overflow:hidden;}
+.prod .barra-p i{display:block; height:100%; background:var(--gray2); transform-origin:left; animation:cresce .9s .4s both;}
+.prod.depois .barra-p i{background:linear-gradient(90deg,var(--lime),#9dffb0);}
+.prod h3{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); margin-bottom:6px;}
+.mais10{font-size:13px; font-weight:800; color:var(--bg2); background:var(--lime); border-radius:999px; padding:8px 12px; white-space:nowrap; box-shadow:0 0 30px -6px rgba(233,255,74,.6);}
+.rotina{display:flex; gap:14px; align-items:flex-start;}
+.rotina .rel{flex:none; width:64px; height:64px; border-radius:16px; background:var(--bg2); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--lime); font-weight:800; font-size:18px; line-height:1;}
+.rotina .rel small{font-size:10px; color:var(--gray); font-weight:600; margin-top:4px;}
+.rotina h3{font-size:15px; margin-bottom:4px;}
+.rotina p{font-size:13.5px; color:var(--gray);}
+.pulso{animation:respira 2.4s ease-in-out infinite;}
+@keyframes respira{0%,100%{box-shadow:0 0 0 0 rgba(233,255,74,.0)} 50%{box-shadow:0 0 0 8px rgba(233,255,74,.10)}}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+.badge-novo{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:3px 8px; border-radius:6px; background:var(--lime); color:var(--bg2); margin-left:8px; vertical-align:middle;}
+table.reps td,table.reps th{font-size:13px;}
+.ok-t{color:var(--green); font-weight:600;} .no-t{color:#ff8a70; font-weight:600;}
+.res td.l{white-space:normal;}
+.mail{background:#F1F4F5; border-radius:14px; padding:12px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); min-width:0;}
+.mail .in{background:#fff; border-radius:10px; overflow:hidden; color:#0F2A30;}
+.mail .hd{background:#00272C; padding:14px 16px;}
+.mail .hd small{display:block; font-size:10px; font-weight:700; letter-spacing:.1em; color:#E9FF4A; text-transform:uppercase;}
+.mail .hd b{display:block; font-size:15px; color:#fff; margin-top:4px; line-height:1.3;}
+.mail .bd{padding:12px 16px; font-size:12.5px; line-height:1.5;}
+.mail .al{background:#FFF4E5; border-left:3px solid #E8890C; border-radius:5px; padding:8px 10px; font-weight:700; color:#7A4504; margin:8px 0;}
+.mail .ln{display:grid; grid-template-columns:110px 1fr; gap:8px; padding:5px 0; border-bottom:1px solid #E6ECEE;}
+.mail .ln span{color:#5B7076;} .mail .ln b{font-size:12.5px;}
+.mail .bt{display:inline-block; margin-top:10px; background:#00272C; color:#fff; font-weight:700; font-size:12px; padding:8px 12px; border-radius:6px;}
+.campo{display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; background:var(--bg2); border:1px solid var(--border); color:var(--lime2); padding:2px 8px; border-radius:6px;}
+table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:normal; min-width:130px;}
+.q{font-style:normal; color:#d9e7ea; background:rgba(255,255,255,.04); border-left:2px solid var(--lime2); padding:2px 8px; display:inline-block; border-radius:4px;}
+.slide-inner{min-width:0;}
+@media (max-width:760px){
+  table.ficha,table.res{display:block;} table.ficha tbody,table.res tbody{display:block;}
+  table.ficha tr,table.res tr{display:block; padding:12px 0; border-bottom:1px solid var(--border-white);}
+  table.ficha tr:first-child,table.res tr:first-child{display:none;}
+  table.ficha td,table.res td{display:block; border:0; padding:3px 0;}
+  table.ficha td.l,table.res td.l{font-size:14px; padding-bottom:6px;}
+  .q{display:block;}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  td{padding:7px 12px 7px 0; font-size:13px;}
+  .nota-rd{padding:12px 14px;} .nota-rd ul{font-size:12px;} .nota-rd li{padding:1px 0;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+  .leitura .item{padding:9px 12px;}
+  .versao{padding:10px 16px;}
+}
+@media (max-width:900px){ .lado{grid-template-columns:1fr;} .nota-rd ul{columns:2;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .versao-leg{grid-template-columns:1fr 1fr;}
+  .juros{grid-template-columns:1fr;} .mais10{justify-self:center;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais{display:none;}
+}
+
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.deck{z-index:1;}
+.cr{display:grid; grid-template-columns:repeat(var(--w),1fr); gap:10px; position:relative;}
+.cr::before{content:""; position:absolute; left:0; right:0; top:11px; height:2px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:2px;}
+.cr-col{display:flex; flex-direction:column; gap:8px; min-width:0;}
+.cr-s{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); background:var(--bg); align-self:flex-start; padding:4px 10px; border:1px solid var(--border); border-radius:999px; position:relative; z-index:1; margin-bottom:6px;}
+.cr-m{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; animation:entra .5s both;}
+.cr-m.uso{border-color:rgba(74,222,128,.45); box-shadow:inset 0 2px 0 var(--green);}
+.cr-m .pill{align-self:flex-start;}
+.cr-m.uso .pill{background:rgba(74,222,128,.15); color:var(--green);}
+.cr-r{font-size:12px; font-weight:800; color:var(--lime);}
+.cr-n{font-size:13.5px; font-weight:600; line-height:1.35;}
+.cr-vazio{font-size:12.5px; color:var(--gray); border:1px dashed var(--border); border-radius:12px; padding:10px 12px;}
+.usol{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:-8px 0 16px; padding:10px 14px; border-radius:12px; background:rgba(74,222,128,.08); border:1px solid rgba(74,222,128,.35); font-size:14px; color:var(--gray);} .usol strong{color:var(--white);}
+.sub-t{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); margin:0 0 8px;}
+.pqs{gap:12px;}
+.pq{padding:14px 16px;} .pq ul.lista{gap:5px;} .pq ul.lista li{font-size:13.5px;}
+.faz{margin-top:12px; padding:14px 18px;}
+.fzs{display:flex; flex-direction:column; gap:6px;}
+.fz{font-size:13.5px; color:var(--gray); line-height:1.5;}
+.fz b{color:var(--lime2); margin-right:8px; font-weight:700;}
+.fz span + span::before{content:" · "; color:var(--gray2);}
+.fz span{color:var(--white); opacity:.9;}
+.leitura.grid-3,.leitura.grid-2{display:grid; gap:10px;}
+.leitura.grid-3{grid-template-columns:repeat(3,1fr);} .leitura.grid-2{grid-template-columns:repeat(2,1fr);}
+.leitura h3 .pill{margin-left:6px; vertical-align:middle;}
+@media (max-width:900px){.cr{grid-template-columns:1fr 1fr;} .cr::before{display:none;} .leitura.grid-3{grid-template-columns:1fr 1fr;}}
+@media (max-width:760px){.cr{grid-template-columns:1fr;} .leitura.grid-3,.leitura.grid-2{grid-template-columns:1fr;}}
+@media print{#feixes{display:none;}}
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+<section class="slide capa" data-titulo="Capa"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<div class="capa-grid"><div>
+<p class="label">Playbook de implementação</p>
+<h1 class="titulo">RD Marketing + RD Vendas + RD Atendimento pronto para usar em <em>6 semanas</em>.</h1>
+<p class="lede">O caminho completo da implementação, do contrato ao treinamento da equipe. Entre uma reunião e outra, a AUTZ configura. A empresa começa a usar na <strong>semana 3</strong>, e o resto do projeto acontece com a ferramenta rodando.</p>
+<div class="meta"><span>Produtos: <strong>RD Marketing + RD Vendas + RD Atendimento</strong></span><span>Preparado por: <strong>AUTZ</strong></span><span>Parceira <strong>RD Station Diamante</strong></span></div>
+<p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+</div>
+<div class="capa-vis" aria-hidden="true">
+<div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>6 semanas</b><small>do kickoff ao treinamento</small></div></div>
+<div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>8 reuniões</b><small>em dias fixos</small></div></div>
+<div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span><div><b>Em uso na semana 3</b><small>a equipe já trabalha na ferramenta</small></div></div>
+</div></div></div></section>
+<section class="slide" data-titulo="Antes de começar"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">D-1 · Contratual</p>
+<h2 class="titulo">O prazo começa <em>depois do D-1</em></h2>
+<p class="lede">Quatro passos antes da primeira reunião. Quando o último fica pronto, as 6 semanas começam a contar.</p>
+<div class="fluxo">
+<div class="passo"><p class="t">Formulário</p><p>Dados do contrato e da operação</p></div><span class="seta">→</span>
+<div class="passo"><p class="t">Assinatura</p><p>Contrato digital no e-mail</p></div><span class="seta">→</span>
+<div class="passo"><p class="t">Pagamento</p><p>Pix, boleto ou cartão</p></div><span class="seta">→</span>
+<div class="passo"><p class="t">Acesso</p><p>Usuário AUTZ como administrador em cada produto</p></div>
+</div>
+<p class="nota">Toda a conversa da implementação acontece num <strong>grupo de WhatsApp</strong> com a equipe da AUTZ, com retorno em até 24h úteis.</p>
+</div></section>
+<section class="slide" data-titulo="Como o lead anda"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">A jornada</p>
+<h2 class="titulo">Como o lead anda <em>depois da implementação</em></h2>
+<p class="lede">Cada produto cuida de uma parte do caminho, e a implementação conecta as partes.</p>
+<div class="leitura grid-3"><div class="item"><span class="num">1</span><div><h3>Captura <span class="pill lime">Marketing</span></h3><p>Landing page, formulário, pop-up e botão de WhatsApp</p></div></div><div class="item"><span class="num">2</span><div><h3>Nutrição <span class="pill lime">Marketing</span></h3><p>Fluxo de e-mails com a cara da empresa</p></div></div><div class="item"><span class="num">3</span><div><h3>Qualificação <span class="pill lime">Marketing</span></h3><p>Lead scoring separa quem está pronto</p></div></div><div class="item"><span class="num">4</span><div><h3>WhatsApp oficial <span class="pill lime">Atendimento</span></h3><p>Número validado, com templates aprovados</p></div></div><div class="item"><span class="num">5</span><div><h3>Chatbot ou IA <span class="pill lime">Atendimento</span></h3><p>Atende, entende o pedido e direciona</p></div></div><div class="item"><span class="num">6</span><div><h3>Atendente <span class="pill lime">Atendimento</span></h3><p>Conversa no setor certo, com histórico</p></div></div><div class="item"><span class="num">7</span><div><h3>Negociação <span class="pill lime">Vendas</span></h3><p>Lead entra no funil com dono e tarefa</p></div></div><div class="item"><span class="num">8</span><div><h3>Proposta <span class="pill lime">Vendas</span></h3><p>Modelo padrão saindo do RD Vendas</p></div></div><div class="item"><span class="num">9</span><div><h3>Ganho ou perdido <span class="pill lime">Vendas</span></h3><p>Com motivo de perda e metas acompanhadas</p></div></div></div>
+</div></section>
+<section class="slide" data-titulo="Cronograma"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Cronograma</p>
+<h2 class="titulo">8 reuniões em <em>6 semanas</em></h2>
+<p class="lede">Em uso a partir da semana 3. Nos pacotes com mais de um produto, cada reunião trata de todos eles, e só os treinamentos operacionais são separados.</p>
+<div class="cr" style="--w:6"><div class="cr-col"><p class="cr-s">Semana 1</p><div class="cr-m"><span class="cr-r">R1</span><span class="cr-n">Kickoff: acessos e operação</span></div><div class="cr-m"><span class="cr-r">R2</span><span class="cr-n">Descoberta da operação</span></div></div><div class="cr-col"><p class="cr-s">Semana 2</p><div class="cr-m"><span class="cr-r">R3</span><span class="cr-n">Projeto da implementação</span></div></div><div class="cr-col"><p class="cr-s">Semana 3</p><div class="cr-m uso"><span class="cr-r">R4</span><span class="cr-n">Validação, início do uso e integração</span><span class="pill lime">Em uso</span></div></div><div class="cr-col"><p class="cr-s">Semana 4</p><div class="cr-m"><span class="cr-r">R5</span><span class="cr-n">Treinamento operacional de Marketing</span></div></div><div class="cr-col"><p class="cr-s">Semana 5</p><div class="cr-m"><span class="cr-r">R6</span><span class="cr-n">Treinamento operacional de Vendas</span></div><div class="cr-m"><span class="cr-r">R7</span><span class="cr-n">Treinamento operacional de Atendimento</span></div></div><div class="cr-col"><p class="cr-s">Semana 6</p><div class="cr-m"><span class="cr-r">R8</span><span class="cr-n">Treinamento gerencial</span></div></div></div>
+</div></section>
+<section class="slide" data-titulo="Semana 1 · R1 · Kickoff: acessos e operação"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 1 · R1 · Todos os produtos</p>
+<h2 class="titulo">Kickoff: acessos e operação</h2>
+<p class="lede">Liberar todos os acessos e organizar a implementação.</p>
+
+<p class="sub-t">Na reunião</p><div class="grid-2 pqs"><div class="card lime pq"><div class="card-head"><h3>Para todos</h3></div><ul class="lista"><li>Apresentação da AUTZ e do playbook de implementação</li><li>Grupo de WhatsApp da implementação e datas das próximas reuniões</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Marketing</h3></div><ul class="lista"><li>Acesso ao RD Marketing para o usuário AUTZ</li><li>Domínio, Google Ads, Meta e monitoramento: o que o TI precisa liberar</li><li>Identidade visual: logo, cores e fontes</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Vendas</h3></div><ul class="lista"><li>Acesso ao RD Vendas para o usuário AUTZ</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Atendimento</h3></div><ul class="lista"><li>Acesso ao RD Atendimento para o usuário AUTZ</li><li>Número de WhatsApp e conta Meta validada</li></ul></div></div><div class="card faz"><div class="card-head"><h3>O que a empresa faz</h3></div><div class="fzs"><div class="fz"><b>Para todos</b><span>Participa com quem decide pela empresa</span></div><div class="fz"><b>Marketing</b><span>Libera o acesso ao RD Marketing</span><span>Encaminha ao TI os pedidos de domínio e pixels</span><span>Envia a identidade visual</span></div><div class="fz"><b>Vendas</b><span>Libera o acesso ao RD Vendas</span><span>Envia a base de contatos e clientes (planilha), se houver</span></div><div class="fz"><b>Atendimento</b><span>Libera o acesso ao RD Atendimento</span><span>Valida a conta Meta (Business Manager)</span></div></div></div>
+<p class="nota"><strong>Entrega:</strong> Acessos liberados e grupo de WhatsApp criado</p>
+</div></section>
+<section class="slide" data-titulo="Semana 1 · R2 · Descoberta da operação"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 1 · R2 · Todos os produtos</p>
+<h2 class="titulo">Descoberta da operação</h2>
+<p class="lede">Entender como marketing, vendas e atendimento funcionam hoje.</p>
+
+<p class="sub-t">Na reunião</p><div class="grid-2 pqs"><div class="card lime pq"><div class="card-head"><h3>Marketing</h3></div><ul class="lista"><li>Objetivos, público, produtos e origens de lead</li><li>Campanhas e conteúdos que já existem</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Vendas</h3></div><ul class="lista"><li>Processo comercial, do primeiro contato ao fechamento</li><li>Equipe, metas, produtos e modelo de proposta atual</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Atendimento</h3></div><ul class="lista"><li>Horário de funcionamento</li><li>Setores, tabulações e perguntas mais comuns</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Para todos</h3></div><ul class="lista"><li>Onde o lead se perde hoje entre uma área e outra</li></ul></div></div><div class="card faz"><div class="card-head"><h3>O que a empresa faz</h3></div><div class="fzs"><div class="fz"><b>Para todos</b><span>Traz quem cuida do marketing</span><span>Traz quem conhece o comercial</span><span>Traz quem cuida do atendimento</span></div></div></div>
+<p class="nota"><strong>Entrega:</strong> Diagnóstico da operação</p>
+</div></section>
+<section class="slide" data-titulo="Semana 2 · R3 · Projeto da implementação"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 2 · R3 · Todos os produtos</p>
+<h2 class="titulo">Projeto da implementação</h2>
+<p class="lede">Tudo desenhado para a empresa antes de configurar.</p>
+
+<p class="sub-t">Na reunião</p><div class="grid-3 pqs"><div class="card lime pq"><div class="card-head"><h3>Marketing</h3></div><ul class="lista"><li>Página modelo com as origens de lead</li><li>Formulário, botão de WhatsApp e pop-up</li><li>Modelo de e-mail e lead tracking</li><li>Fluxo de nutrição institucional</li><li>Acesso ao Approve para aprovar os e-mails</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Vendas</h3></div><ul class="lista"><li>Funil e etapas</li><li>Motivos de perda</li><li>Regra de follow-up</li><li>Campos de empresa, contato e negociação</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Atendimento</h3></div><ul class="lista"><li>Cadastro dos usuários, com ajuda no primeiro login</li><li>Roteiro do chatbot ou da IA de atendimento</li><li>Distribuição entre setores</li></ul></div></div><div class="card faz"><div class="card-head"><h3>O que a empresa faz</h3></div><div class="fzs"><div class="fz"><b>Marketing</b><span>Envia a base de contatos em até 2 dias</span><span>Aprova os e-mails no Approve ou pede ajuste</span></div><div class="fz"><b>Vendas</b><span>Aprova o funil ou pede ajuste</span></div><div class="fz"><b>Atendimento</b><span>Confirma a lista de usuários</span><span>Aprova o roteiro do chatbot</span></div></div></div>
+<p class="nota"><strong>Entrega:</strong> Projeto aprovado e base recebida</p>
+</div></section>
+<section class="slide" data-titulo="Semana 3 · R4 · Validação, início do uso e integração"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 3 · R4 · Todos os produtos</p>
+<h2 class="titulo">Validação, início do uso e integração</h2>
+<p class="lede">Ver tudo montado, começar a usar e conectar a jornada.</p>
+<div class="usol"><span class="pill ok">Em uso</span><span>A empresa começa a usar: <strong>primeiro e-mail disparado, vendedores no funil e WhatsApp oficial atendendo</strong></span></div>
+<p class="sub-t">Na reunião</p><div class="grid-2 pqs"><div class="card lime pq"><div class="card-head"><h3>Marketing</h3></div><ul class="lista"><li>Fluxo de automação montado</li><li>Base importada e campos criados</li><li>Visão geral da plataforma</li><li>Lead scoring</li><li>Ajustes pedidos na validação</li><li>Ativação do fluxo</li><li>Data e horário do primeiro disparo de e-mail</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Vendas</h3></div><ul class="lista"><li>Cadastro do time, permissões e equipes</li><li>Automações do funil: tarefas, alertas e follow-up</li><li>Importação da base</li><li>Metas por equipe e vendedor</li><li>Produtos e preços</li><li>Modelo de proposta da equipe</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Atendimento</h3></div><ul class="lista"><li>Ativação do número no WhatsApp oficial</li><li>Treinamento de uso do atendimento</li><li>Templates iniciais, base e mensagens rápidas</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Integração</h3></div><ul class="lista"><li>Lead do RD Marketing recebe template de WhatsApp e e-mail</li><li>Chatbot ou IA atende e qualifica</li><li>Lead qualificado vira negociação no RD Vendas</li><li>Venda ganha e perdida voltam para o RD Marketing</li></ul></div></div><div class="card faz"><div class="card-head"><h3>O que a empresa faz</h3></div><div class="fzs"><div class="fz"><b>Marketing</b><span>Valida o fluxo e os critérios do lead scoring</span><span>Confere o primeiro envio</span><span>Confirma quem participa dos treinamentos</span></div><div class="fz"><b>Vendas</b><span>Convida os vendedores pelo RD Vendas</span><span>Confere a base importada</span><span>Revisa produtos, preços e modelo de proposta</span></div><div class="fz"><b>Atendimento</b><span>Testa o atendimento do começo ao fim</span></div><div class="fz"><b>Para todos</b><span>Testa a jornada inteira com um lead de teste</span></div></div></div>
+<p class="nota"><strong>Entrega:</strong> Jornada completa em uso e conectada</p>
+</div></section>
+<section class="slide" data-titulo="Semana 4 · R5 · Treinamento operacional de Marketing"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 4 · R5 · RD Marketing</p>
+<h2 class="titulo">Treinamento operacional de Marketing</h2>
+<p class="lede">Equipe criando sozinha no RD Marketing.</p>
+
+<div class="grid-2"><div class="card lime"><div class="card-head"><h3>Na reunião</h3></div><ul class="lista"><li>Segmentação, fluxo e e-mail</li><li>Formulário, pop-up e landing page</li><li>Rotina de uso</li></ul></div><div class="card"><div class="card-head"><h3>O que a empresa faz</h3></div><ul class="lista"><li>Reúne quem vai operar o RD Marketing</li></ul></div></div>
+<p class="nota"><strong>Entrega:</strong> Equipe operando o RD Marketing</p>
+</div></section>
+<section class="slide" data-titulo="Semana 5 · R6 · Treinamento operacional de Vendas"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 5 · R6 · RD Vendas</p>
+<h2 class="titulo">Treinamento operacional de Vendas</h2>
+<p class="lede">Equipe vendendo pelo RD Vendas.</p>
+
+<div class="grid-2"><div class="card lime"><div class="card-head"><h3>Na reunião</h3></div><ul class="lista"><li>Rotina diária do vendedor</li><li>Tarefas, negociações e propostas</li><li>Extensão de vendas no WhatsApp</li></ul></div><div class="card"><div class="card-head"><h3>O que a empresa faz</h3></div><ul class="lista"><li>Reúne os vendedores</li><li>Passa a registrar toda negociação no RD Vendas</li></ul></div></div>
+<p class="nota"><strong>Entrega:</strong> RD Vendas em uso pela equipe toda</p>
+</div></section>
+<section class="slide" data-titulo="Semana 5 · R7 · Treinamento operacional de Atendimento"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 5 · R7 · RD Atendimento</p>
+<h2 class="titulo">Treinamento operacional de Atendimento</h2>
+<p class="lede">Equipe autônoma no WhatsApp oficial.</p>
+
+<div class="grid-2"><div class="card lime"><div class="card-head"><h3>Na reunião</h3></div><ul class="lista"><li>Rotina do atendente e mensagens rápidas</li><li>Como criar e subir templates</li><li>Ajustes e dúvidas do uso</li></ul></div><div class="card"><div class="card-head"><h3>O que a empresa faz</h3></div><ul class="lista"><li>Reúne quem atende</li></ul></div></div>
+<p class="nota"><strong>Entrega:</strong> Equipe autônoma no atendimento</p>
+</div></section>
+<section class="slide" data-titulo="Semana 6 · R8 · Treinamento gerencial"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Semana 6 · R8 · Todos os produtos</p>
+<h2 class="titulo">Treinamento gerencial</h2>
+<p class="lede">Gestores acompanhando o resultado pelos números.</p>
+
+<p class="sub-t">Na reunião</p><div class="grid-2 pqs"><div class="card lime pq"><div class="card-head"><h3>Marketing</h3></div><ul class="lista"><li>Resultados e dashboard do marketing</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Vendas</h3></div><ul class="lista"><li>Relatórios de funil, metas e perdas</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Atendimento</h3></div><ul class="lista"><li>Indicadores de atendimento: espera, tempo e avaliação</li></ul></div><div class="card lime pq"><div class="card-head"><h3>Para todos</h3></div><ul class="lista"><li>Trilha da Universidade RD Station</li><li>Entrega do playbook da operação</li><li>Início do hypercare</li></ul></div></div><div class="card faz"><div class="card-head"><h3>O que a empresa faz</h3></div><div class="fzs"><div class="fz"><b>Para todos</b><span>Gestores participam</span><span>Definem quem acompanha os indicadores</span></div></div></div>
+<p class="nota"><strong>Entrega:</strong> Dashboard e playbook entregues, início do hypercare</p>
+</div></section>
+<section class="slide" data-titulo="O que fica pronto"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Resultado</p>
+<h2 class="titulo">O que fica <em>pronto</em></h2>
+<p class="lede">No fim da semana 6, isto está funcionando e com a equipe treinada.</p>
+<div class="card ok"><ul class="lista"><li>Acessos liberados e grupo de WhatsApp criado</li><li>Diagnóstico da operação</li><li>Projeto aprovado e base recebida</li><li>Jornada completa em uso e conectada</li><li>Equipe operando o RD Marketing</li><li>RD Vendas em uso pela equipe toda</li><li>Equipe autônoma no atendimento</li><li>Dashboard e playbook entregues, início do hypercare</li></ul></div>
+</div></section>
+<section class="slide" data-titulo="Regras do projeto"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Combinados</p>
+<h2 class="titulo">Regras que mantêm <em>o prazo</em></h2>
+<div class="grid-2">
+<div class="card"><h3>O prazo começa no fim do D-1</h3><p>Contrato assinado, pagamento feito e acessos liberados.</p></div>
+<div class="card"><h3>Retorno em até 24h úteis</h3><p>No grupo de WhatsApp da implementação.</p></div>
+<div class="card amb"><h3>Atraso do lado da empresa move o cronograma</h3><p>Acesso, base ou aprovação que não chega empurra as reuniões seguintes.</p></div>
+<div class="card amb"><h3>Fora do escopo vira aditivo</h3><p>Integração extra, novo produto ou pedido fora do playbook é orçado à parte.</p></div>
+</div>
+</div></section>
+<section class="slide" data-titulo="Depois da implementação"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Playbook de implementação · RD Marketing + RD Vendas + RD Atendimento</span></div>
+<p class="label">Continuidade</p>
+<h2 class="titulo">Depois da <em>implementação</em></h2>
+<p class="lede">A entrega não termina no treinamento.</p>
+<div class="grid-2">
+<div class="card ok"><div class="card-head"><h3>Hypercare</h3><span class="pill ok">Incluso</span></div><p>Acompanhamento de perto logo depois da entrega, para ajustar o que aparecer no uso real.</p><ul class="lista"><li>Suporte no grupo da implementação</li><li>Ajustes finos no que foi entregue</li><li>1 call de fechamento com os resultados</li></ul></div>
+<div class="card lime"><div class="card-head"><h3>Autz Performance</h3><span class="pill lime">Opcional</span></div><p>A AUTZ continua operando o RD Station junto com a sua equipe.</p><ul class="lista"><li>2 e-mails marketing por semana</li><li>2 reuniões estratégicas por mês</li><li>1 dashboard de resultados</li><li>1 landing page por mês</li><li>Fluxos de automação ilimitados</li><li>Ajustes, melhorias e limpeza de bounce</li></ul></div>
+</div>
+</div></section>
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
