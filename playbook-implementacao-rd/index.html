@@ -329,7 +329,7 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     var key = P.slice().sort(function(a,b){ return ['mkt','crm','rdc'].indexOf(a) - ['mkt','crm','rdc'].indexOf(b); }).join('+');
     var integ = P.length > 1 ? Object.assign({ tag:P }, INTEG[key]) : null;
     var opers = P.map(function(x){ var m = Object.assign({}, OPER[x]); m.tag = [x]; return m; });
-    var ger = { n: P.length > 1 ? 'Treinamento gerencial conjunto' : 'Treinamento gerencial', o:'Gestores acompanhando resultado pelos números.', a:[], b:['Gestores participam','Definem quem acompanha os indicadores'], e:'Dashboard e playbook entregues, início do hypercare', tag:P };
+    var ger = { n:'Treinamento gerencial', o:'Gestores acompanhando resultado pelos números.', a:[], b:['Gestores participam','Definem quem acompanha os indicadores'], e:'Dashboard e playbook entregues, início do hypercare', tag:P };
     P.forEach(function(x){ ger.a = ger.a.concat(GER[x]); });
     ger.a = ger.a.concat(['Trilha da Universidade RD Station','Entrega do playbook da operação','Início do hypercare']);
     if (P.length === 1) {
@@ -337,9 +337,27 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
       var all = [kick].concat(mids, opers, [ger]);
       all.forEach(function(m, i){ m.w = weeks1[i]; ms.push(m); });
     } else {
-      var seq = [kick, desc].concat(mids, [integ]);
-      seq.forEach(function(m, i){ m.w = 1 + Math.floor(i * (W - 1) / seq.length); ms.push(m); });
-      opers.concat([ger]).forEach(function(m){ m.w = W; ms.push(m); });
+      var juntar = function(n, o, idxs, e, extra){
+        var m = { n:n, o:o, a:[], b:[], e:e, tag:P };
+        P.forEach(function(x){ idxs.forEach(function(k){ var r = MID[x][k]; if (!r) return;
+          m.a = m.a.concat(r.a.map(function(s){ return CURTO[x] + ': ' + s; }));
+          m.b = m.b.concat(r.b.map(function(s){ return CURTO[x] + ': ' + s; })); }); });
+        if (extra) { m.a = m.a.concat(extra.a.map(function(s){ return 'Integração: ' + s; })); m.b = m.b.concat(extra.b); }
+        return m;
+      };
+      var proj = juntar('Projeto da implementação', 'Tudo desenhado para a empresa antes de configurar.', [0], 'Projeto aprovado');
+      var seq;
+      if (P.length === 2) {
+        var val = juntar('Validação', 'Ver tudo montado antes de ligar.', [1], 'Estrutura validada');
+        var atv = juntar('Ativação e integração', 'Ligar tudo e conectar os produtos.', [2], integ.e + ' e tudo ativo', integ);
+        seq = [[kick,1],[desc,1],[proj,2],[val,3],[atv,4]];
+      } else {
+        var va = juntar('Validação, ativação e integração', 'Ver tudo montado, ligar e conectar a jornada.', [1,2], 'Jornada completa ativa e conectada', integ);
+        seq = [[kick,1],[desc,1],[proj,2],[va,4]];
+      }
+      seq.forEach(function(s){ s[0].w = s[1]; ms.push(s[0]); });
+      var fim = opers.concat([ger]);
+      fim.forEach(function(m, i){ m.w = P.length === 2 ? W : (i < 2 ? W - 1 : W); ms.push(m); });
     }
     var cont = {};
     ms.forEach(function(m, i){ cont[m.w] = (cont[m.w] || 0); m.code = 'S' + m.w + ' · R' + (i + 1); m.r = 'R' + (i + 1); });
@@ -379,11 +397,12 @@ footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px so
     document.getElementById('kReu').textContent = n + ' reuniões';
     document.getElementById('kProd').textContent = pk.p.length === 1 ? '1 produto' : pk.p.length + ' produtos';
     document.getElementById('kProdN').textContent = cur.nomes.join(' + ');
-    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas.' + (pk.p.length > 1 ? ' As duas primeiras reuniões e o treinamento gerencial são conjuntos, e uma reunião é só para conectar os produtos.' : '');
+    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas.' + (pk.p.length > 1 ? ' Os produtos andam juntos: cada reunião trata de todos eles, e só os treinamentos operacionais são separados por produto.' : '');
     // trilha
     var html = '<div class="rail" aria-hidden="true"><span class="fill"></span></div>';
     for (var w = 1; w <= W; w++) {
       html += '<div class="wk"><span class="wkl">Semana ' + w + '</span><div class="mts">';
+      if (!cur.ms.some(function(m){ return m.w === w; })) html += '<span style="position:relative;z-index:1;display:inline-block;margin:14px 0;padding:6px 12px;border-radius:100px;background:var(--bg);border:1px dashed var(--line-lime);color:var(--gray);font-size:12px;font-weight:600">A AUTZ configura</span>';
       cur.ms.forEach(function(m, i){ if (m.w === w) html += '<button type="button" class="mt' + (m.go ? ' go' : '') + '" data-k="' + i + '" style="--i:' + i + '"><span class="c">' + m.r + '</span><span class="cap">' + m.n + '</span></button>'; });
       html += '</div></div>';
     }
