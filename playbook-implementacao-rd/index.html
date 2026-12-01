@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook de Implementação RD Station | AUTZ</title>
+<meta name="description" content="Como a AUTZ implementa RD Marketing, RD Vendas e RD Atendimento, sozinhos ou juntos.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#00272C;--bg2:#001e23;--surface:#00323A;--surface2:#003D47;--lime:#E9FF4A;--lime2:#D2E132;--white:#fff;--gray:#9bbcc4;--gray2:#5d8a93;--red:#E8593C;--line:rgba(255,255,255,.10);--line-lime:rgba(233,255,74,.22)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:var(--lime)}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{padding:22px 0}
+header.top img{height:26px;display:block}
+.hero{padding:28px 0 56px;background:radial-gradient(900px 420px at 85% -10%,rgba(233,255,74,.10),transparent 60%),radial-gradient(700px 380px at -10% 110%,rgba(0,61,71,.9),transparent 60%)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 12px}
+h1{font-size:clamp(30px,6.4vw,54px);line-height:1.08;font-weight:800;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--lime)}
+.lead{font-size:clamp(15px,2.2vw,18px);color:var(--gray);max-width:58ch;margin:0 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 28px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font-size:22px;font-weight:800;color:var(--lime)}
+.kpi small{color:var(--gray);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:100px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn-lime{background:var(--lime);color:var(--bg)}
+.btn-lime:hover{background:var(--lime2);transform:translateY(-1px);box-shadow:0 10px 30px rgba(233,255,74,.18)}
+.btn-ghost{background:transparent;color:var(--white);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn svg{width:18px;height:18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--gray);margin:0 0 28px;max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--lime);border-radius:100px;padding:3px 10px;margin-bottom:10px}
+.tag.out{background:transparent;color:var(--lime);border:1px solid var(--line-lime)}
+.cols{display:grid;gap:14px;margin-top:12px}
+.cols h4{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray2);font-weight:700}
+.cols ul{margin:0;padding-left:18px;color:var(--gray);font-size:14px}
+.cols li{margin-bottom:4px}
+.obj{margin:0;color:var(--gray);font-size:14px}
+.ent{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--gray)}
+.ent b{color:var(--lime)}
+
+/* D-1 fluxo */
+.d1{margin:0 0 34px}
+.d1-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.d1-head .tag{margin:0}
+.d1-note{font-size:12.5px;color:var(--gray2)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 14px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;opacity:0;transform:translateY(10px);transition:opacity .5s ease calc(var(--i)*.12s),transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.12s)}
+.d1.vis .flow li{opacity:1;transform:none}
+.flow .ic{width:52px;height:52px;border-radius:16px;background:var(--surface);border:1px solid var(--line-lime);display:flex;align-items:center;justify-content:center;margin-bottom:8px;position:relative}
+.flow .ic svg{width:24px;height:24px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flow li:first-child .ic:after{content:"";position:absolute;inset:-6px;border-radius:20px;border:2px solid var(--lime);opacity:0;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+.flow b{font-size:14.5px}
+.flow small{font-size:12px;color:var(--gray);line-height:1.4}
+/* trilha */
+.road{position:relative;display:flex;flex-direction:column;gap:6px;padding:4px 0 8px}
+.rail{position:absolute;left:27px;top:30px;bottom:30px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.rail .fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--lime),var(--lime2));transition:height 1.6s cubic-bezier(.4,0,.2,1) .2s}
+.road.vis .rail .fill{height:100%}
+.wk{position:relative}
+.wkl{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray2);margin:10px 0 6px 72px}
+.mts{display:flex;flex-direction:column;gap:6px}
+.mt{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;padding:6px 0;opacity:0;transform:scale(.85);transition:opacity .45s ease calc(.25s + var(--i)*.14s),transform .45s cubic-bezier(.3,1.4,.5,1) calc(.25s + var(--i)*.14s)}
+.road.vis .mt{opacity:1;transform:none}
+.mt .c{position:relative;z-index:1;flex:none;width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--gray);transition:all .25s ease}
+.mt .cap{font-size:14.5px;font-weight:600;color:var(--gray);transition:color .2s}
+.mt:hover .c,.mt:focus-visible .c{border-color:var(--lime);color:var(--lime)}
+.mt:hover .cap{color:var(--white)}
+.mt.on .c{background:var(--lime);border-color:var(--lime);color:var(--bg);box-shadow:0 0 0 6px rgba(233,255,74,.12)}
+.mt.on .cap{color:var(--white)}
+.mt.go .c:after{content:"";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--lime);border:3px solid var(--bg)}
+.mt.go.on .c:after{background:var(--white)}
+/* painel */
+.panel{margin-top:22px;min-height:220px}
+.panel .ph{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.panel .ph .tag{margin:0}
+.panel h3{margin:4px 0 4px;font-size:21px}
+.panel .anim{animation:in .35s ease}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.pnav button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--gray);padding:8px 14px;border:1px solid var(--line);border-radius:100px}
+.pnav button:hover{color:var(--lime);border-color:var(--lime)}
+.pnav button[disabled]{opacity:.3;pointer-events:none}
+@media (min-width:720px){
+  .flow{grid-template-columns:repeat(4,1fr)}
+  .flow li:not(:last-child):before{content:"";position:absolute;top:26px;left:64px;right:-6px;height:2px;background:linear-gradient(90deg,var(--line-lime),rgba(233,255,74,.04))}
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .rail{left:4%;right:4%;top:58px;bottom:auto;width:auto;height:2px}
+  .rail .fill{height:100%;width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1) .2s}
+  .road.vis .rail .fill{width:100%;height:100%}
+  .wk{text-align:center;padding:0 6px}
+  .wkl{margin:0 0 14px}
+  .mts{flex-direction:row;justify-content:center;gap:14px}
+  .mt{flex-direction:column;gap:10px;padding:0;max-width:120px;text-align:center}
+  .mt .cap{font-size:13px;line-height:1.35}
+}
+/* regras */
+.rules{display:grid;gap:12px}
+.rule{display:flex;gap:14px;align-items:flex-start}
+.rule svg{flex:none;width:22px;height:22px;color:var(--lime);margin-top:2px}
+.rule p{margin:0;color:var(--gray);font-size:14.5px}
+.rule b{color:var(--white)}
+/* seletor de pacote */
+.picker{padding:22px 0 8px;border-top:1px solid var(--line)}
+.picker h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray2);font-weight:700;margin:0 0 12px}
+.pkgs{display:flex;flex-wrap:wrap;gap:8px}
+.pkg{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--gray);padding:9px 16px;border:1px solid var(--line);border-radius:100px;transition:all .2s}
+.pkg:hover{color:var(--white);border-color:var(--line-lime)}
+.pkg.on{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.grp{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray2);width:100%;margin:8px 0 2px}
+/* jornada */
+.jr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.jr li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(8px);transition:opacity .45s ease calc(var(--i)*.08s),transform .45s ease calc(var(--i)*.08s)}
+.jrw.vis .jr li{opacity:1;transform:none}
+.jr .n{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line-lime);color:var(--lime);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.jr b{display:block;font-size:14.5px}
+.jr small{color:var(--gray);font-size:12.5px;line-height:1.45;display:block}
+.jr .pt{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:2px}
+@media (min-width:720px){.jr{grid-template-columns:repeat(var(--c,3),1fr)}.jr li{flex-direction:column}}
+/* entregas */
+.ents{display:grid;gap:10px}
+.ents li{list-style:none;display:flex;gap:12px;align-items:flex-start;color:var(--gray);font-size:14.5px}
+.ents li svg{flex:none;width:20px;height:20px;color:var(--lime);margin-top:2px}
+.ents{padding:0;margin:0}
+@media (min-width:720px){.ents{grid-template-columns:1fr 1fr}}
+.prod{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:100px;padding:2px 8px;margin-left:6px;vertical-align:middle;border:1px solid var(--line-lime);color:var(--lime)}
+.after{display:grid;gap:14px}
+@media (min-width:720px){.after{grid-template-columns:1fr 1fr}}
+.after h3{margin:0 0 6px;font-size:18px}
+.after p{color:var(--gray);font-size:14px;margin:0 0 10px}
+.after ul{margin:0;padding-left:18px;color:var(--gray);font-size:14px}
+.after li{margin-bottom:4px}
+footer{padding:30px 0 50px;color:var(--gray2);font-size:12.5px;border-top:1px solid var(--line)}
+
+@media (min-width:720px){
+  .road{grid-template-columns:repeat(var(--w,4),1fr)}
+  .mts{flex-direction:column;align-items:center;gap:16px}
+  .mt{max-width:140px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="../assets/autz-logo-white.png" alt="AUTZ" width="70" height="26"></div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">AUTZ · Playbook de implementação RD Station</p>
+    <h1 id="h1">Seu RD Station pronto para usar em <span>4 semanas</span>.</h1>
+    <p class="lead" id="lead"></p>
+    <div class="kpis">
+      <div class="kpi"><b id="kSem">4 semanas</b><small>do kickoff ao treinamento</small></div>
+      <div class="kpi"><b id="kReu">6 reuniões</b><small>em dias fixos</small></div>
+      <div class="kpi"><b id="kProd">1 produto</b><small id="kProdN"></small></div>
+      <div class="kpi"><b>24h úteis</b><small>para o primeiro retorno</small></div>
+    </div>
+    <a class="btn btn-lime" href="#cronograma">Ver o cronograma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div>
+
+<div class="picker">
+  <div class="wrap">
+    <h2>Escolha o pacote</h2>
+    <div class="pkgs" id="pkgs"></div>
+  </div>
+</div>
+
+<section id="jornada">
+  <div class="wrap jrw reveal">
+    <h2>Como o lead anda</h2>
+    <p class="sub" id="jrSub"></p>
+    <ol class="jr" id="jr"></ol>
+  </div>
+</section>
+
+<section id="cronograma">
+  <div class="wrap">
+    <h2 class="reveal">Cronograma</h2>
+    <p class="sub reveal" id="cronSub"></p>
+
+    <div class="d1 reveal" aria-label="D-1 contratual">
+      <div class="d1-head"><span class="tag">D-1 · Contratual</span><span class="d1-note">antes do prazo começar</span></div>
+      <ol class="flow">
+        <li style="--i:0"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11h6M9 15h6M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><b>Formulário</b><small>dados do contrato e da operação</small></li>
+        <li style="--i:1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21l3-1 11-11-2-2L4 18z"/><path d="M14 6l2 2"/><path d="M13 21h8"/></svg></span><b>Assinatura</b><small>contrato digital no e-mail</small></li>
+        <li style="--i:2"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><b>Pagamento</b><small>Pix, boleto ou cartão</small></li>
+        <li style="--i:3"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><b>Acesso</b><small>usuário AUTZ como administrador</small></li>
+      </ol>
+    </div>
+
+    <div class="road reveal" id="road"></div>
+    <div class="card panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="entregas">
+  <div class="wrap">
+    <h2 class="reveal">O que fica pronto</h2>
+    <p class="sub reveal">No fim da última semana, isto está funcionando e com a equipe treinada.</p>
+    <ul class="ents reveal" id="ents"></ul>
+  </div>
+</section>
+
+<section id="regras">
+  <div class="wrap">
+    <h2 class="reveal">Regras do projeto</h2>
+    <p class="sub reveal">Combinados que mantêm a implementação no prazo.</p>
+    <div class="rules">
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>O prazo começa no fim do D-1.</b> Contrato assinado, pagamento feito e acessos liberados.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p><b>Retorno em até 24h úteis</b> no grupo de WhatsApp da implementação.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><p><b>Atraso do lado da empresa move o cronograma.</b> Acesso, base ou aprovação que não chega empurra as reuniões seguintes.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><p><b>Fora do escopo vira aditivo.</b> Integração extra, novo produto ou pedido fora do playbook é orçado à parte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="depois">
+  <div class="wrap">
+    <h2 class="reveal">Depois da implementação</h2>
+    <p class="sub reveal">A entrega não termina no treinamento.</p>
+    <div class="after">
+      <div class="card reveal"><span class="tag">Incluso</span><h3>Hypercare</h3><p>Acompanhamento de perto logo depois do go-live, para tirar dúvidas do dia a dia e ajustar o que aparecer no uso real.</p><ul><li>Suporte no grupo da implementação</li><li>Ajustes finos no que foi entregue</li><li>1 call de fechamento com os resultados</li></ul></div>
+      <div class="card reveal"><span class="tag out">Opcional</span><h3>Autz Performance</h3><p>A AUTZ continua operando o RD Station junto com a sua equipe.</p><ul><li>2 e-mails marketing por semana</li><li>2 reuniões estratégicas por mês</li><li>1 dashboard de resultados</li><li>1 landing page por mês</li><li>Fluxos de automação ilimitados</li><li>Ajustes, melhorias e limpeza de bounce</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">AUTZ · Parceira RD Station Diamante · contato@autz.com.br</div></footer>
+
+<script>
+(function(){
+  var NOME = { mkt:'RD Marketing', crm:'RD Vendas', rdc:'RD Atendimento' };
+  var CURTO = { mkt:'Marketing', crm:'Vendas', rdc:'Atendimento' };
+
+  // Kickoff de cada produto (entra junto na R1 conjunta)
+  var KICK = {
+    mkt: { a:['Objetivos, público, produtos e origens de lead','Acesso ao RD Marketing para o usuário AUTZ','Domínio, Google Ads, Meta e monitoramento: o que o TI precisa liberar','Identidade visual: logo, cores e fontes'], b:['Libera o acesso ao RD Marketing','Encaminha ao TI os pedidos de domínio e pixels','Envia a identidade visual'] },
+    crm: { a:['Processo comercial, do primeiro contato ao fechamento','Equipe, metas, produtos e modelo de proposta atual','Acesso ao RD Vendas para o usuário AUTZ'], b:['Libera o acesso ao RD Vendas','Envia a base de contatos e clientes (planilha), se houver'] },
+    rdc: { a:['Horário de funcionamento do atendimento','Setores e tabulações','Número de WhatsApp e conta Meta validada','Acesso ao RD Atendimento para o usuário AUTZ'], b:['Libera o acesso ao RD Atendimento','Valida a conta Meta (Business Manager)'] }
+  };
+
+  // Reuniões do meio de cada produto
+  var MID = {
+    mkt: [
+      { n:'Projeto de inbound', o:'O RD Marketing desenhado para a empresa, antes de configurar.', a:['Página modelo com as origens de lead','Formulário, botão de WhatsApp e pop-up','Modelo de e-mail e lead tracking','Fluxo de nutrição institucional','Acesso ao Approve para aprovar os e-mails'], b:['Envia a base de contatos em até 2 dias','Aprova os e-mails no Approve ou pede ajuste'], e:'Projeto de inbound aprovado' },
+      { n:'Validação do marketing', o:'Ver tudo montado antes de ligar.', a:['Fluxo de automação montado','Base importada e campos criados','Visão geral da plataforma','Lead scoring'], b:['Valida o fluxo e os critérios do lead scoring'], e:'Estrutura validada' },
+      { n:'Ajustes e ativação', o:'Ligar o fluxo e mandar o primeiro e-mail.', a:['Ajustes pedidos na validação','Ativação do fluxo','Primeiro e-mail marketing'], b:['Confere o primeiro envio','Confirma quem participa dos treinamentos'], e:'Fluxo ativo e primeiro e-mail enviado' }
+    ],
+    crm: [
+      { n:'Funil e regras de venda', o:'O RD Vendas desenhado para o comercial da empresa.', a:['Funil e etapas','Motivos de perda','Regra de follow-up','Campos de empresa, contato e negociação'], b:['Aprova o funil ou pede ajuste'], e:'Funil aprovado' },
+      { n:'Automações e equipe', o:'O funil funcionando e a equipe pronta para entrar.', a:['Automações do funil: tarefas, alertas e follow-up','Cadastro do time, permissões e equipes','Importação da base'], b:['Convida os vendedores pelo RD Vendas','Confere a base importada'], e:'Funil, automações e equipe no ar' },
+      { n:'Metas, produtos e proposta', o:'Proposta saindo do RD Vendas, com meta para acompanhar.', a:['Metas por equipe e vendedor','Produtos e preços','Modelo de proposta da equipe'], b:['Revisa produtos, preços e modelo de proposta'], e:'Comercial configurado' }
+    ],
+    rdc: [
+      { n:'Usuários e chatbot', o:'Quem atende e o que o robô faz antes do atendente.', a:['Cadastro dos usuários, com ajuda no primeiro login','Roteiro do chatbot ou da IA de atendimento','Distribuição entre setores'], b:['Confirma a lista de usuários','Aprova o roteiro do chatbot'], e:'Usuários e chatbot definidos' },
+      { n:'Ativação do número', o:'WhatsApp oficial no ar e equipe atendendo.', a:['Ativação do número no WhatsApp oficial','Treinamento de uso do atendimento','Templates iniciais, base e mensagens rápidas'], b:['Testa o atendimento do começo ao fim'], e:'Número ativo e equipe atendendo' }
+    ]
+  };
+
+  // Treinamento operacional de cada produto
+  var OPER = {
+    mkt: { n:'Treinamento operacional de Marketing', o:'Equipe criando sozinha.', a:['Segmentação, fluxo e e-mail','Formulário, pop-up e landing page','Rotina de uso'], b:['Reúne quem vai operar o RD Marketing'], e:'Equipe operando o RD Marketing' },
+    crm: { n:'Treinamento operacional de Vendas', o:'Equipe vendendo pelo RD Vendas.', a:['Rotina diária do vendedor','Tarefas, negociações e propostas','Extensão de vendas no WhatsApp'], b:['Reúne os vendedores','Passa a registrar toda negociação no RD Vendas'], e:'RD Vendas em uso' },
+    rdc: { n:'Treinamento de templates', o:'Equipe autônoma no WhatsApp oficial.', a:['Como criar e subir templates','Ajustes e dúvidas do uso'], b:['Reúne quem atende'], e:'Equipe autônoma em templates' }
+  };
+
+  var GER = {
+    mkt:['Resultados e dashboard do marketing'],
+    crm:['Relatórios de funil, metas e perdas'],
+    rdc:['Indicadores de atendimento: espera, tempo e avaliação']
+  };
+
+  // Reunião de integração por combinação
+  var INTEG = {
+    'mkt+crm': { n:'Integração Marketing e Vendas', o:'Lead passando do marketing para o vendedor sem planilha.', a:['Marcação de oportunidade e passagem do lead para o vendedor','Lead scoring decide quem vai para o RD Vendas','Venda ganha e perdida voltam para o RD Marketing','Fluxos por etapa do funil de vendas'], b:['Testa um lead do formulário até a negociação'], e:'Marketing e Vendas conectados' },
+    'mkt+rdc': { n:'Integração Marketing e Atendimento', o:'E-mail e WhatsApp na mesma régua.', a:['Botão de WhatsApp e formulários caindo no atendimento','Templates de WhatsApp disparados pelos fluxos do RD Marketing','Contato do atendimento entra como lead no RD Marketing','Resposta no WhatsApp muda o caminho do fluxo'], b:['Testa um lead do formulário até a conversa no WhatsApp'], e:'Marketing e Atendimento conectados' },
+    'crm+rdc': { n:'Integração Atendimento e Vendas', o:'Lead do WhatsApp entrando no funil sem digitação.', a:['Conversa qualificada vira negociação no RD Vendas','Chatbot ou IA qualifica e passa para o vendedor','Histórico da conversa na negociação','Contato fica com o vendedor dono da carteira'], b:['Testa uma conversa até virar negociação'], e:'Atendimento e Vendas conectados' },
+    'mkt+crm+rdc': { n:'Integração da jornada completa', o:'Do primeiro clique à venda, tudo conectado.', a:['Lead do RD Marketing recebe template de WhatsApp e e-mail','Chatbot ou IA atende e qualifica','Lead qualificado vira negociação no RD Vendas','Venda ganha e perdida voltam para o RD Marketing'], b:['Testa a jornada inteira com um lead de teste'], e:'Jornada completa conectada' }
+  };
+
+  var JOURNEY = {
+    mkt:[['Captura','Landing page, formulário, pop-up e botão de WhatsApp'],['Nutrição','Fluxo de e-mails com a cara da empresa'],['Qualificação','Lead scoring separa quem está pronto']],
+    rdc:[['WhatsApp oficial','Número validado, com templates aprovados'],['Chatbot ou IA','Atende, entende o pedido e direciona'],['Atendente','Conversa no setor certo, com histórico']],
+    crm:[['Negociação','Lead entra no funil com dono e tarefa'],['Proposta','Modelo padrão saindo do RD Vendas'],['Ganho ou perdido','Com motivo de perda e metas acompanhadas']]
+  };
+
+  var PKGS = [
+    { id:'rd-marketing', p:['mkt'], g:'Um produto' },
+    { id:'rd-vendas', p:['crm'], g:'Um produto' },
+    { id:'rd-atendimento', p:['rdc'], g:'Um produto' },
+    { id:'marketing-vendas', p:['mkt','crm'], g:'Dois produtos' },
+    { id:'marketing-atendimento', p:['mkt','rdc'], g:'Dois produtos' },
+    { id:'atendimento-vendas', p:['rdc','crm'], g:'Dois produtos' },
+    { id:'completo', p:['mkt','rdc','crm'], g:'Completo' }
+  ];
+  function label(pk){ return pk.p.length === 3 ? 'Marketing + Atendimento + Vendas' : pk.p.map(function(x){ return pk.p.length === 1 ? NOME[x] : CURTO[x]; }).join(' + '); }
+
+  function montar(pk){
+    var P = pk.p, W = P.length + 3, ms = [];
+    var nomes = P.map(function(x){ return NOME[x]; });
+    var kick = { n: P.length > 1 ? 'Kickoff conjunto' : 'Kickoff e Discovery', o: P.length > 1 ? 'Uma reunião para conhecer a operação inteira e liberar todos os acessos.' : 'Conhecer a empresa e liberar os acessos.',
+      a:['Apresentação da AUTZ e do playbook de implementação'], b:['Participa com quem conhece a operação'], e:'Acessos liberados e grupo de WhatsApp criado', tag:P };
+    P.forEach(function(x){ kick.a = kick.a.concat(KICK[x].a); kick.b = kick.b.concat(KICK[x].b); });
+    kick.a.push('Grupo de WhatsApp da implementação e datas das próximas reuniões');
+    var mids = [], max = 0;
+    P.forEach(function(x){ max = Math.max(max, MID[x].length); });
+    for (var r = 0; r < max; r++) P.forEach(function(x){ if (MID[x][r]) { var m = Object.assign({}, MID[x][r]); m.tag = [x]; mids.push(m); } });
+    var key = P.slice().sort(function(a,b){ return ['mkt','crm','rdc'].indexOf(a) - ['mkt','crm','rdc'].indexOf(b); }).join('+');
+    var integ = P.length > 1 ? Object.assign({ tag:P }, INTEG[key]) : null;
+    var opers = P.map(function(x){ var m = Object.assign({}, OPER[x]); m.tag = [x]; return m; });
+    var ger = { n: P.length > 1 ? 'Treinamento gerencial conjunto' : 'Treinamento gerencial', o:'Gestores acompanhando resultado pelos números.', a:[], b:['Gestores participam','Definem quem acompanha os indicadores'], e:'Dashboard e playbook entregues, início do hypercare', tag:P };
+    P.forEach(function(x){ ger.a = ger.a.concat(GER[x]); });
+    ger.a = ger.a.concat(['Trilha da Universidade RD Station','Entrega do playbook da operação','Início do hypercare']);
+    if (P.length === 1) {
+      var weeks1 = P[0] === 'rdc' ? [1,2,3,4,4] : [1,1,2,3,4,4];
+      var all = [kick].concat(mids, opers, [ger]);
+      all.forEach(function(m, i){ m.w = weeks1[i]; ms.push(m); });
+    } else {
+      var seq = [kick].concat(mids, [integ]);
+      seq.forEach(function(m, i){ m.w = 1 + Math.floor(i * (W - 1) / seq.length); ms.push(m); });
+      opers.concat([ger]).forEach(function(m){ m.w = W; ms.push(m); });
+    }
+    var cont = {};
+    ms.forEach(function(m, i){ cont[m.w] = (cont[m.w] || 0); m.code = 'S' + m.w + ' · R' + (i + 1); m.r = 'R' + (i + 1); });
+    ms[ms.length - 1].go = true;
+    return { W:W, ms:ms, nomes:nomes };
+  }
+
+  var pkgsEl = document.getElementById('pkgs'), road = document.getElementById('road'), panel = document.getElementById('panel');
+  var grp = '';
+  PKGS.forEach(function(pk){
+    if (pk.g !== grp) { grp = pk.g; var s = document.createElement('span'); s.className = 'grp'; s.textContent = grp; pkgsEl.appendChild(s); }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pkg'; b.textContent = label(pk); b.dataset.id = pk.id;
+    b.addEventListener('click', function(){ history.replaceState(null, '', '#' + pk.id); render(pk); });
+    pkgsEl.appendChild(b);
+  });
+
+  var li = function(xs){ return xs.map(function(x){ return '<li>' + x + '</li>'; }).join(''); };
+  var cur;
+  function pick(k){
+    var m = cur.ms[k];
+    [].forEach.call(road.querySelectorAll('.mt'), function(b){ b.classList.toggle('on', +b.dataset.k === k); b.setAttribute('aria-pressed', +b.dataset.k === k); });
+    var tags = m.tag.length > 1 && m.tag.length === cur.ms[0].tag.length ? '<span class="prod">Todos os produtos</span>' : m.tag.map(function(x){ return '<span class="prod">' + NOME[x] + '</span>'; }).join('');
+    panel.innerHTML = '<div class="anim"><div class="ph"><span class="tag">' + m.code + '</span>' + tags + '</div><h3>' + m.n + '</h3><p class="obj">' + m.o + '</p>' +
+      '<div class="cols"><div><h4>Na reunião</h4><ul>' + li(m.a) + '</ul></div><div><h4>O que a empresa faz</h4><ul>' + li(m.b) + '</ul></div></div>' +
+      '<p class="ent"><b>Entrega:</b> ' + m.e + '</p>' +
+      '<div class="pnav"><button type="button" data-d="-1"' + (k === 0 ? ' disabled' : '') + '>Reunião anterior</button><button type="button" data-d="1"' + (k === cur.ms.length - 1 ? ' disabled' : '') + '>Próxima reunião</button></div></div>';
+    panel.querySelectorAll('.pnav button').forEach(function(b){ b.addEventListener('click', function(){ pick(k + (+b.dataset.d)); }); });
+  }
+
+  function render(pk){
+    [].forEach.call(pkgsEl.querySelectorAll('.pkg'), function(b){ b.classList.toggle('on', b.dataset.id === pk.id); });
+    cur = montar(pk);
+    var n = cur.ms.length, W = cur.W;
+    document.getElementById('h1').innerHTML = (pk.p.length === 1 ? 'Seu ' + NOME[pk.p[0]] : 'Seu ' + label(pk)) + ' pronto para usar em <span>' + W + ' semanas</span>.';
+    document.getElementById('lead').textContent = 'Este é o caminho da implementação de ' + cur.nomes.join(', ').replace(/, ([^,]*)$/, ' e $1') + ', do contrato ao treinamento da equipe. Entre uma reunião e outra, a AUTZ configura. Toque em cada reunião para ver o que acontece e o que fica com a sua equipe.';
+    document.getElementById('kSem').textContent = W + ' semanas';
+    document.getElementById('kReu').textContent = n + ' reuniões';
+    document.getElementById('kProd').textContent = pk.p.length === 1 ? '1 produto' : pk.p.length + ' produtos';
+    document.getElementById('kProdN').textContent = cur.nomes.join(' + ');
+    document.getElementById('cronSub').textContent = n + ' reuniões em ' + W + ' semanas.' + (pk.p.length > 1 ? ' O kickoff e o treinamento gerencial são conjuntos, e uma reunião é só para conectar os produtos.' : '');
+    // trilha
+    var html = '<div class="rail" aria-hidden="true"><span class="fill"></span></div>';
+    for (var w = 1; w <= W; w++) {
+      html += '<div class="wk"><span class="wkl">Semana ' + w + '</span><div class="mts">';
+      cur.ms.forEach(function(m, i){ if (m.w === w) html += '<button type="button" class="mt' + (m.go ? ' go' : '') + '" data-k="' + i + '" style="--i:' + i + '"><span class="c">' + m.r + '</span><span class="cap">' + m.n + '</span></button>'; });
+      html += '</div></div>';
+    }
+    road.innerHTML = html;
+    road.style.setProperty('--w', W);
+    [].forEach.call(road.querySelectorAll('.mt'), function(b){ b.addEventListener('click', function(){ pick(+b.dataset.k); }); });
+    pick(0);
+    // jornada
+    var ordem = ['mkt','rdc','crm'].filter(function(x){ return pk.p.indexOf(x) > -1; }), passos = [];
+    ordem.forEach(function(x){ JOURNEY[x].forEach(function(j){ passos.push([CURTO[x], j[0], j[1]]); }); });
+    var jr = document.getElementById('jr');
+    jr.style.setProperty('--c', Math.min(passos.length, 3));
+    jr.innerHTML = passos.map(function(p, i){ return '<li style="--i:' + i + '"><span class="n">' + (i + 1) + '</span><div><span class="pt">' + p[0] + '</span><b>' + p[1] + '</b><small>' + p[2] + '</small></div></li>'; }).join('');
+    document.getElementById('jrSub').textContent = pk.p.length === 1 ? 'O caminho que o ' + NOME[pk.p[0]] + ' organiza.' : 'Cada produto cuida de uma parte, e a implementação conecta as partes.';
+    // entregas
+    var ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+    var ents = cur.ms.map(function(m){ return m.e; });
+    document.getElementById('ents').innerHTML = ents.map(function(e){ return '<li>' + ck + '<span>' + e + '</span></li>'; }).join('');
+    var jw = document.querySelector('.jrw'); jw.classList.remove('vis'); void jw.offsetWidth; if (jw.dataset.seen) jw.classList.add('vis');
+    road.classList.remove('vis'); void road.offsetWidth; if (road.dataset.seen) road.classList.add('vis');
+  }
+
+  var inicial = PKGS.filter(function(p){ return '#' + p.id === location.hash; })[0] || PKGS[0];
+  render(inicial);
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('vis'); e.target.dataset.seen = 1; io.unobserve(e.target); } }); }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('vis'); el.dataset.seen = 1; }); }
+})();
+</script>
+</body>
+</html>
