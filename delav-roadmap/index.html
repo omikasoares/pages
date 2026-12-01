@@ -338,7 +338,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     </div>
     <div class="grid-2" style="margin-top:16px;">
       <div class="card ok"><h3>Muda a versão</h3><ul class="lista"><li>Incluir um produto</li><li>Tirar um produto</li><li>Mudar a quantidade de um produto</li></ul></div>
-      <div class="card"><h3>Não muda a versão</h3><ul class="lista"><li>Fazer uma nova simulação de financiamento</li><li>Mudar entrada ou parcelas, mesmo que o valor total mude com os juros</li><li>Mudar o preço de um produto</li><li>Mover o negócio entre etapas sem mexer nos produtos</li></ul></div>
+      <div class="card"><h3>Não muda a versão</h3><ul class="lista"><li>Fazer uma nova simulação ou voltar para "À vista" de financiamento</li><li>Mudar entrada ou parcelas, mesmo que o valor total mude com os juros</li><li>Mudar o preço de um produto</li><li>Mover o negócio entre etapas sem mexer nos produtos</li></ul></div>
     </div>
   </div>
 </section>
@@ -351,7 +351,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="fluxo">
       <div class="passo"><p class="t">Valor de entrada</p><p>Pelo menos a entrada mínima da anotação.</p></div>
       <span class="seta">→</span>
-      <div class="passo"><p class="t">Parcelas</p><p>Uma das opções da tabela, de 1x até o máximo.</p></div>
+      <div class="passo"><p class="t">Parcelas</p><p>"À vista" ou uma das opções da tabela, de 1x até o máximo.</p></div>
       <span class="seta">→</span>
       <div class="passo"><p class="t">Atualizar simulação = Sim</p><p>É o gatilho. Depois volta para "Não" sozinho.</p></div>
       <span class="seta">→</span>
@@ -361,6 +361,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <div class="card ok"><h3>Se mudou produto antes de simular</h3><p>O sistema gera a nova versão da proposta primeiro, com os preços à vista atualizados, e depois simula sobre todos os produtos.</p></div>
       <div class="card amb"><h3>Se pediu mais parcelas que o máximo</h3><p>Nenhum preço é alterado e a anotação avisa até quantas vezes dá para aquele valor e entrada.</p></div>
     </div>
+    <div class="card lime" style="margin-top:14px;"><div class="card-head"><h3>Simulou e o cliente não gostou? Volte para o à vista</h3><span class="pill lime">Novo</span></div><p>Ainda em Simular Financiamento, escolha <span class="campo">À vista</span> no campo de parcelas e marque <span class="campo">Atualizar simulação = Sim</span>. Os preços dos produtos voltam para o valor à vista do Protheus, a entrada é ignorada e chega a anotação "Pagamento à vista". Depois é só simular outra opção, se o cliente quiser.</p></div>
   </div>
 </section>
 <section class="slide" data-titulo="Juros nos produtos">
@@ -380,7 +381,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
         <div class="lin"><span>Produto B</span><span>R$ 11,00</span><div class="barra-p"><i style="width:4.4%"></i></div></div>
         <div class="lin"><span>Total</span><span>R$ 1.111,00</span></div></div>
     </div>
-    <p class="nota">A base é sempre o preço à vista do Protheus. Simular de novo não soma juros sobre juros: cada simulação parte da tabela à vista. Na proposta para o cliente aparece só o preço final de cada produto e a condição de pagamento (entrada e parcelas), sem destacar juros.</p>
+    <p class="nota">A base é sempre o preço à vista do Protheus. Simular de novo não soma juros sobre juros: cada simulação parte da tabela à vista, e a opção "À vista" devolve os preços sem juros. Na proposta para o cliente aparece só o preço final de cada produto e a condição de pagamento (entrada e parcelas), sem destacar juros.</p>
   </div>
 </section>
 <section class="slide" data-titulo="Cadastro pelo CNPJ">
@@ -582,10 +583,11 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <div class="item"><span class="num">1</span><div><h3>Crie um negócio de teste</h3><p>Em Máquinas, Consumíveis ou Peças/Serviços, com um vendedor real como dono.</p></div></div>
       <div class="item"><span class="num">2</span><div><h3>Anexe dois produtos e mova para Proposta</h3><p>Em até 1 minuto: preços nos produtos, código da proposta e a anotação com entrada mínima e todas as parcelas.</p></div></div>
       <div class="item"><span class="num">3</span><div><h3>Simule uma opção da tabela</h3><p>Mova para Simular Financiamento, preencha entrada e parcelas e marque "Sim". Confira os preços com juros e o campo voltando para "Não".</p></div></div>
-      <div class="item"><span class="num">4</span><div><h3>Mude um produto</h3><p>Inclua ou tire um item: a versão sobe para -02 e chega uma nova anotação com as parcelas do novo valor.</p></div></div>
-      <div class="item"><span class="num">5</span><div><h3>Cadastre uma empresa só com o CNPJ</h3><p>Em até 2 minutos os dados da Receita aparecem e o campo "Retorno da consulta CNPJ" mostra o que foi preenchido.</p></div></div>
-      <div class="item"><span class="num">6</span><div><h3>Teste a trava com um cliente de outro vendedor</h3><p>Crie um negócio nessa empresa com um vendedor que não é o dono: ele vira perdido, com anotação, e o gestor recebe o e-mail.</p></div></div>
-      <div class="item"><span class="num">7</span><div><h3>Teste um CNPJ baixado</h3><p>Cadastre uma empresa com CNPJ inativo e crie um negócio nela: ele é encerrado com o motivo "CNPJ inativo na Receita".</p></div></div>
+      <div class="item"><span class="num">4</span><div><h3>Volte para o à vista</h3><p>Escolha "À vista" no campo de parcelas e marque "Sim" de novo: os preços voltam ao valor à vista e chega a anotação "Pagamento à vista".</p></div></div>
+      <div class="item"><span class="num">5</span><div><h3>Mude um produto</h3><p>Inclua ou tire um item: a versão sobe para -02 e chega uma nova anotação com as parcelas do novo valor.</p></div></div>
+      <div class="item"><span class="num">6</span><div><h3>Cadastre uma empresa só com o CNPJ</h3><p>Em até 2 minutos os dados da Receita aparecem e o campo "Retorno da consulta CNPJ" mostra o que foi preenchido.</p></div></div>
+      <div class="item"><span class="num">7</span><div><h3>Teste a trava com um cliente de outro vendedor</h3><p>Crie um negócio nessa empresa com um vendedor que não é o dono: ele vira perdido, com anotação, e o gestor recebe o e-mail.</p></div></div>
+      <div class="item"><span class="num">8</span><div><h3>Teste um CNPJ baixado</h3><p>Cadastre uma empresa com CNPJ inativo e crie um negócio nela: ele é encerrado com o motivo "CNPJ inativo na Receita".</p></div></div>
     </div>
   </div>
 </section>
