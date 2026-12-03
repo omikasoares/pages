@@ -254,7 +254,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
         <div class="meta">
           <span>Cliente: <strong>Grupo Senne</strong></span>
           <span>Preparado por: <strong>AUTZ</strong></span>
-          <span>Data: <strong>novembro de 2026</strong></span>
+          <span>Data: <strong>dezembro de 2026</strong></span>
         </div>
         <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
       </div>
@@ -285,11 +285,11 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Grupo Senne</span></div>
     <p class="label">Bloco 0 · Integração</p>
     <h2 class="titulo">Planilha LEAD SENNE V3 → RD Vendas <span class="pill ok">No ar e validada</span></h2>
-    <p class="lede">A cada 5 minutos a integração lê as linhas novas da planilha. Lead com situação <strong>aprovado</strong> vira negociação no RD Vendas, sem ninguém digitar nada.</p>
+    <p class="lede">A cada 1 minuto a integração lê as linhas novas da planilha. Lead com situação <strong>aprovado</strong> vira negociação no RD Vendas, sem ninguém digitar nada.</p>
     <div class="fluxo">
       <div class="passo"><p class="t">1. Cadastro</p><p>Lead se cadastra no anúncio e a análise da Crefaz marca aprovado ou reprovado na planilha.</p></div>
       <span class="seta">→</span>
-      <div class="passo"><p class="t">2. Leitura a cada 5 min</p><p>O n8n lê as linhas novas e separa só os aprovados.</p></div>
+      <div class="passo"><p class="t">2. Leitura a cada 1 min</p><p>A integração lê as linhas novas e separa só os aprovados.</p></div>
       <span class="seta">→</span>
       <div class="passo"><p class="t">3. Sem duplicar</p><p>Busca pelo CPF. Se já existe negociação aberta, atualiza os dados e deixa uma anotação.</p></div>
       <span class="seta">→</span>
@@ -309,18 +309,18 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Grupo Senne</span></div>
     <p class="label">Bloco 0 · Validação com a sua planilha</p>
     <h2 class="titulo"><em>100%</em> dos aprovados estão no CRM</h2>
-    <p class="lede">Conferimos linha a linha a planilha LEAD SENNE V3 contra o RD Vendas, de <strong>03/11 às 18h até 12/11 às 11h53</strong>. Nenhum aprovado ficou de fora.</p>
+    <p class="lede">Conferimos linha a linha a planilha LEAD SENNE V3 contra o RD Vendas, de <strong>03/11 às 18h até 03/12 às 7h25</strong>. Nenhum aprovado ficou de fora.</p>
     <div class="grid-4">
-      <div class="kpi"><p class="v" data-conta="12137">12.137</p><p class="d">cadastros na planilha no período</p></div>
-      <div class="kpi"><p class="v lime" data-conta="4790">4.790</p><p class="d">aprovados (39,5%)</p></div>
-      <div class="kpi"><p class="v ok"><span data-conta="4697">4.697</span> de 4.697</p><p class="d">CPFs aprovados com negociação no RD Vendas</p></div>
-      <div class="kpi"><p class="v">2,8 min</p><p class="d">tempo médio do cadastro até o CRM (90% em até 4,7 min)</p></div>
+      <div class="kpi"><p class="v" data-conta="39229">39.229</p><p class="d">cadastros na planilha no período</p></div>
+      <div class="kpi"><p class="v lime" data-conta="14565">14.565</p><p class="d">aprovados (37,1%)</p></div>
+      <div class="kpi"><p class="v ok"><span data-conta="13733">13.733</span> de 13.733</p><p class="d">CPFs aprovados com negociação no RD Vendas</p></div>
+      <div class="kpi"><p class="v">2,8 min</p><p class="d">tempo médio do cadastro até o CRM (90% em até 4,6 min). Desde 02/12 a leitura é a cada 1 min</p></div>
     </div>
     <div class="card" style="margin-top:14px;">
       <div class="barras" id="barras"></div>
       <div class="legenda"><span><i style="background:var(--lime)"></i>Aprovados</span><span><i style="background:var(--gray2)"></i>Reprovados</span></div>
     </div>
-    <p class="nota"><strong>93 cadastros</strong> eram a mesma pessoa se cadastrando de novo: não viraram negociação duplicada, a negociação existente foi atualizada com uma anotação. Os 7 últimos aprovados da conferência entraram na rodada seguinte, às 11h55.</p>
+    <p class="nota"><strong>832 cadastros aprovados</strong> eram a mesma pessoa se cadastrando de novo: não viraram negociação duplicada, a negociação existente foi atualizada com uma anotação.</p>
   </div>
 </section>
 
@@ -328,7 +328,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Grupo Senne</span></div>
     <p class="label">Bloco 0 · E quem é reprovado?</p>
-    <h2 class="titulo"><em>7.347 reprovados</em> (60,5%) ficam fora do funil do consultor</h2>
+    <h2 class="titulo"><em>24.664 reprovados</em> (62,9%) ficam fora do funil do consultor</h2>
     <p class="lede">Reprovado pela Crefaz não pode contratar agora. Colocar esse lead no CRM só tiraria o tempo do consultor de quem pode fechar. Hoje ele fica registrado na planilha, e propomos usar esse volume a favor da operação.</p>
     <div class="grid-3">
       <div class="card ok"><div class="card-head"><h3>Hoje</h3><span class="pill ok">Ativo</span></div>
@@ -517,12 +517,12 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 </nav>
 <script>
 (function () {
-  var dias = [['03/11',8,12],['04/11',763,1194],['05/11',742,1011],['06/11',521,1002],['07/11',502,657],['08/11',1,6],['09/11',572,893],['10/11',708,1002],['11/11',699,1123],['12/11*',274,447]];
+  var dias = [['03 a 09/11',3109,4775],['10 a 16/11',3967,6325],['17 a 23/11',3534,5501],['24 a 30/11',3240,5244],['01 a 03/12*',715,2819]];
   var max = Math.max.apply(null, dias.map(function (d) { return d[1] + d[2]; }));
   document.getElementById('barras').innerHTML = dias.map(function (d) {
     var t = d[1] + d[2];
     return '<div class="barra-dia"><span class="dia">' + d[0] + '</span><div class="trilho" style="width:' + (t / max * 100) + '%"><div class="a" style="width:' + (d[1] / t * 100) + '%"></div><div class="r" style="width:' + (d[2] / t * 100) + '%"></div></div><span class="num">' + d[1].toLocaleString('pt-BR') + ' de ' + t.toLocaleString('pt-BR') + '</span></div>';
-  }).join('') + '<p class="nota" style="margin-top:4px">* 12/11 até 11h53. 03/11 a partir das 18h.</p>';
+  }).join('') + '<p class="nota" style="margin-top:4px">Por semana. 03/11 a partir das 18h; * 03/12 até 7h25.</p>';
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var atual = 0;
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
