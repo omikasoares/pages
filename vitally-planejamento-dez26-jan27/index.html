@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Autz · Planejamento EMKT Dezembro e Janeiro · Vitally</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card.red{border-color:rgba(232,89,60,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+/* feixes de luz correndo nas linhas da grade */
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.card.red{box-shadow:inset 0 2px 0 var(--red);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+.codigo{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-weight:700;}
+.codigo .f1{color:#9dffb0;} .codigo .f2{color:var(--lime);} .codigo .f3{color:#7fd4ff;}
+.contato-box{display:inline-flex; flex-direction:column; gap:10px; background:var(--surface); border:2px solid var(--lime); border-radius:16px; padding:24px 30px; margin-top:12px;}
+.contato-box .linha{font-size:14.5px; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:8px;}
+.contato-box .linha strong{color:var(--white); font-weight:600;}
+.contato-box a{text-decoration:underline; font-weight:600;}
+.card p.valor,.valor{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(28px,3.4vw,40px); font-weight:800; color:var(--lime); letter-spacing:-.02em; line-height:1.1; margin:6px 0 8px;}
+.card p.valor.pend,.valor.pend{color:var(--gray); font-size:clamp(22px,2.6vw,30px);}
+.horas{display:inline-flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+td.num{font-family:ui-monospace,'SF Mono',Menlo,monospace; white-space:nowrap;}
+tr.tot td{font-weight:700; color:var(--white);}
+.table-scroll{overflow-x:auto; max-width:100%;}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais,#feixes{display:none;}
+}
+*{font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0;}
+.card p.de{margin:6px 0 0; font-size:14px; color:var(--muted,#8aa); text-decoration:line-through;}
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+<section class="slide capa" data-titulo="Capa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <div class="capa-grid">
+      <div>
+        <p class="label">Planejamento de e-mail marketing</p>
+        <h1 class="titulo">Dezembro e janeiro<br><em>para trazer os orçamentos de volta.</em></h1>
+        <p class="lede">O que os números do RD mostram hoje, o calendário de e-mails dos dois meses, as landing pages e o que precisamos ajustar juntos para medir resultado.</p>
+        <div class="meta"><span>A/c: <strong>Isa, Bruno e Felipe · Vitally</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Dezembro de 2026</span></div>
+        <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+      </div>
+      <div class="capa-vis" aria-hidden="true">
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><div><b>13 e-mails</b><small>5 em dezembro, 8 em janeiro</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></span><div><b>2 landing pages</b><small>uma por mês</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><div><b>Medição no CRM</b><small>do e-mail até a venda</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Onde estamos: comercial">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">01 · Onde estamos no comercial</p>
+    <h2 class="titulo">Tem mais dinheiro parado em orçamento<br><em>do que entrou em venda.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><p class="n">ORÇAMENTO ENVIADO</p><p class="valor">R$ 16,2 mi</p><p>499 negócios na etapa.<br>171 parados há mais de 30 dias.</p></div>
+      <div class="card ok"><p class="n">VENDAS EM 90 DIAS</p><p class="valor">R$ 4,4 mi</p><p>118 negócios ganhos.<br>Setembro 39, outubro 33, novembro 40.</p></div>
+      <div class="card amb"><p class="n">PERDIDOS POR "NÃO RESPONDE"</p><p class="valor">2.490</p><p>Maior motivo de perda em 90 dias.<br>Muitos ainda têm projeto.</p></div>
+    </div>
+    <p class="nota">Fonte: RD Station CRM, funil "Comercial - Follow e Previsão", em 08/12. Valor somado dos 268 orçamentos que têm valor preenchido. Há ainda 229 negócios em Previsão.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Onde estamos: marketing">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">02 · Onde estamos no marketing</p>
+    <h2 class="titulo">A base existe.<br><em>Falta ela receber e-mail.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><p class="n">BASE NO RD MARKETING</p><p class="valor">16.310</p><p>contatos, quase todos de anúncios no Facebook.<br>Entre 2,7 mil e 5,5 mil conversões por mês.</p></div>
+      <div class="card red"><p class="n">E-MAILS ENVIADOS DESDE 25/10</p><p class="valor">0</p><p>A cadência de follow está ligada, mas não registra envio.<br>O Catálogo 2027 está em rascunho desde outubro.</p></div>
+      <div class="card amb"><h3>Captação no site</h3><p>Nenhum formulário cadastrado no RD.<br>Pop-up com 0 visitas em 45 dias.</p></div>
+      <div class="card amb"><h3>Origem do negócio</h3><p>Em 2 de cada 3 orçamentos a origem está vazia ou "Desconhecido".<br>Sem isso, não dá para saber o que vendeu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Redes e site">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">03 · Redes sociais e site</p>
+    <h2 class="titulo">O conteúdo já existe.<br><em>O e-mail vai aproveitar.</em></h2>
+    <div class="grid-2">
+      <div class="card ok"><h3>Instagram @vitallyoficial</h3><p>175 mil seguidores.<br>Post todo dia, com Reels e parcerias com criadores fitness.</p></div>
+      <div class="card ok"><h3>YouTube</h3><p>O que mais rende: oferta antecipada e aparelho que faz 2 exercícios em 1.<br>Já tem depoimentos de clientes de ES e PE.</p></div>
+      <div class="card lime"><h3>No site agora</h3><p>Natal Vitally até 23/12, com o combo Start I Closed.<br>8 lançamentos da linha LS.</p></div>
+      <div class="card amb"><h3>Objeção a tratar</h3><p>As reclamações públicas falam de pós-venda: peças, montagem e prazo.<br>Vale um e-mail só sobre garantia e assistência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O que isso quer dizer">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">04 · O que isso quer dizer</p>
+    <h2 class="titulo">Três decisões<br><em>para os próximos dois meses.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><p class="n">1</p><h3>Foco em quem já pediu orçamento</h3><p>O e-mail rende mais retomando os R$ 16 milhões parados do que captando lead novo.</p></div>
+      <div class="card lime"><p class="n">2</p><h3>Começar pela base quente</h3><p>A base está há mais de 45 dias sem e-mail.<br>Primeiro limpamos bounce e mandamos para quem é mais recente, depois ampliamos.</p></div>
+      <div class="card lime"><p class="n">3</p><h3>Dezembro mede, janeiro acelera</h3><p>Ainda não temos linha de base de abertura e clique.<br>As metas de janeiro saem dos números de dezembro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Calendário de dezembro">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">05 · Calendário de dezembro</p>
+    <h2 class="titulo">5 e-mails até o Natal,<br><em>com prazo real.</em></h2>
+    <div class="table-scroll"><table>
+      <tr><th>Data</th><th>E-mail</th><th>Público</th><th>Status</th></tr>
+      <tr><td class="l">ter 09/12</td><td>Orçamentos pendentes: valores de 2026</td><td>Orçamento enviado e não fechado</td><td><span class="pill amb">Em aprovação</span></td></tr>
+      <tr><td class="l">qui 11/12</td><td>Resgate de clientes: +5% OFF</td><td>Compraram antigamente</td><td><span class="pill amb">Em aprovação</span></td></tr>
+      <tr><td class="l">ter 16/12</td><td>Natal Vitally: o combo da sua academia</td><td>Academia e studio</td><td><span class="pill lime">A produzir</span></td></tr>
+      <tr><td class="l">qui 18/12</td><td>Lembrete: +5% OFF termina em 23/12</td><td>Quem recebeu o resgate e não clicou</td><td><span class="pill lime">A produzir</span></td></tr>
+      <tr><td class="l">seg 22/12</td><td>Último dia amanhã</td><td>Quem abriu e não clicou</td><td><span class="pill lime">A produzir</span></td></tr>
+    </table></div>
+    <p class="nota">Residencial e basquete ficam de fora dos envios. De 24/12 a 04/01 não enviamos nada: a abertura cai e o comercial desacelera.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Landing page de dezembro">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">06 · Landing page de dezembro</p>
+    <h2 class="titulo">"Garanta o preço 2026"<br><em>com formulário que cai no CRM.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><h3>O formulário pede</h3><ul class="lista"><li>Nome e telefone</li><li>Segmento: academia, studio, condomínio ou clube</li><li>Prazo do projeto</li></ul></div>
+      <div class="card"><h3>O que resolve</h3><ul class="lista"><li>Primeiro formulário do RD da Vitally</li><li>O negócio já entra com segmento e origem</li><li>O consultor sabe o prazo antes de ligar</li></ul></div>
+    </div>
+    <p class="nota"><strong>Depende de confirmação:</strong> a página só sai se o reajuste de 2027 for confirmado pela Vitally.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Janeiro: tema do mês">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">07 · Janeiro: primeira quinzena</p>
+    <h2 class="titulo">Sua academia pronta<br><em>para o pico do ano.</em></h2>
+    <div class="table-scroll"><table>
+      <tr><th>Data</th><th>E-mail</th><th>Público</th></tr>
+      <tr><td class="l">ter 06/01</td><td>2027 começou: sua academia está pronta?<br><span class="nota">Checklist: mix de aparelhos, espaço e prazo</span></td><td>Academia e studio</td></tr>
+      <tr><td class="l">qui 08/01</td><td>Catálogo 2027<br><span class="nota">+300 produtos, 6 linhas, laudo biomecânico, projeto 3D</span></td><td>Base engajada</td></tr>
+      <tr><td class="l">ter 13/01</td><td>Seu projeto em 3D, sem custo<br><span class="nota">Mostrar como vai ficar antes de fechar</span></td><td>Orçamento enviado e Previsão</td></tr>
+      <tr><td class="l">qui 15/01</td><td>Quem já equipou com a Vitally<br><span class="nota">Depoimentos do YouTube e 26 mil academias</span></td><td>Academia, studio e condomínio</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Janeiro: segunda quinzena">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">08 · Janeiro: segunda quinzena</p>
+    <h2 class="titulo">Um e-mail por objeção,<br><em>um por segmento.</em></h2>
+    <div class="table-scroll"><table>
+      <tr><th>Data</th><th>E-mail</th><th>Público</th></tr>
+      <tr><td class="l">ter 20/01</td><td>Academia do condomínio que os moradores usam<br><span class="nota">Durabilidade, segurança e manutenção</span></td><td>Condomínio e clube</td></tr>
+      <tr><td class="l">qui 22/01</td><td>2 exercícios em 1 aparelho<br><span class="nota">Lançamentos LS para espaços menores</span></td><td>Studio</td></tr>
+      <tr><td class="l">ter 27/01</td><td>Como funciona a garantia e a assistência<br><span class="nota">Peças, montagem, prazo e técnico</span></td><td>Orçamento enviado e Previsão</td></tr>
+      <tr><td class="l">qui 29/01</td><td>Seu projeto ainda está de pé?<br><span class="nota">Só texto, 3 respostas de 1 clique</span></td><td>Perdidos por "não responde"</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Landing page de janeiro">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">09 · Landing page de janeiro e regras</p>
+    <h2 class="titulo">"Simulação 3D da sua academia"<br><em>e as regras dos envios.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><h3>Landing page de janeiro</h3><ul class="lista"><li>Formulário com tamanho do espaço, segmento e prazo</li><li>Entra no CRM pronto para o consultor</li><li>Recebe o tráfego dos e-mails 06/01, 13/01 e 15/01</li></ul></div>
+      <div class="card"><h3>Regras dos envios</h3><ul class="lista"><li>Preço só em campanha com prazo, nunca em fluxo automático</li><li>Residencial e basquete fora dos envios gerais</li><li>Botão sempre para o WhatsApp com mensagem pronta</li><li>Assinatura Equipe Vitally Fitness</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Ajustes de operação">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">10 · Ajustes de operação</p>
+    <h2 class="titulo">Sem estes ajustes,<br><em>o e-mail não aparece no resultado.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Com a Autz</h3><span class="pill lime">Autz</span></div><ul class="lista"><li>Religar a cadência de follow (D0 a D30)</li><li>Limpar bounce antes do primeiro envio grande</li><li>Preencher origem e segmento do negócio</li><li>Fechar os 86 negócios em "Lead Perdido" ainda abertos</li><li>Criar a segmentação de orçamento não fechado</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Juntos com a Vitally</h3><span class="pill ok">Autz + Vitally</span></div><ul class="lista"><li>Marcar as vendas ganhas no funil novo</li><li>Conferir o script do RD no site (pop-up sem visitas)</li><li>Preencher a ficha da marca: tom, provas e proibições</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Para validar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">11 · Para validar hoje</p>
+    <h2 class="titulo">8 respostas<br><em>que destravam o calendário.</em></h2>
+    <div class="grid-2">
+      <div class="card amb"><ul class="lista"><li><strong>Reajuste 2027:</strong> é real? Quanto e a partir de quando?</li><li><strong>Ano de fundação:</strong> 1978, 1984 ou 1986? Os materiais divergem.</li><li><strong>WhatsApp do botão:</strong> Atendimento <span style="white-space:nowrap">(99756-3324)</span> ou Vendas <span style="white-space:nowrap">(99641-8917)</span>?</li><li><strong>+5% OFF:</strong> a restrição de cardio e acessórios entra no texto?</li></ul></div>
+      <div class="card amb"><ul class="lista"><li><strong>"Compraram antigamente":</strong> já tira quem comprou nos últimos 2 meses?</li><li><strong>Natal Vitally:</strong> quais produtos e condições usamos no e-mail? Há estoque?</li><li><strong>Garantia:</strong> o que podemos prometer por escrito?</li><li><strong>Janeiro:</strong> tem lançamento, feira ou evento para encaixar?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Como vamos medir">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">12 · Como vamos medir</p>
+    <h2 class="titulo">Do e-mail<br><em>até a venda no CRM.</em></h2>
+    <div class="etapas">
+      <div class="etp auto"><div class="bola">1</div><h3>Entrega</h3><p>Bounce e spam baixos para proteger a base.</p><span class="quem">RD Marketing</span></div>
+      <div class="etp auto"><div class="bola">2</div><h3>Abertura e clique</h3><p>Dezembro vira a linha de base de janeiro.</p><span class="quem">RD Marketing</span></div>
+      <div class="etp auto"><div class="bola">3</div><h3>Conversas</h3><p>Quantos clicaram no WhatsApp e falaram com o consultor.</p><span class="quem">RD Conversas</span></div>
+      <div class="etp"><div class="bola">4</div><h3>Negócios</h3><p>Quantos saíram de "Orçamento enviado" para ganho.</p><span class="quem">RD CRM</span></div>
+    </div>
+    <p class="nota">Os números de cada e-mail entram na reunião de resultados de fevereiro.</p>
+  </div>
+</section>
+
+<section class="slide capa" data-titulo="Próximos passos">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">Próximos passos</p>
+    <h2 class="titulo">Esta semana,<br><em>o calendário começa a rodar.</em></h2>
+    <div class="fluxo">
+      <div class="passo"><p class="t">Hoje</p><p>Respondemos as 8 validações juntos.</p></div>
+      <span class="seta">→</span>
+      <div class="passo"><p class="t">Vitally</p><p>Aprova os 2 e-mails que já estão no sistema.</p></div>
+      <span class="seta">→</span>
+      <div class="passo"><p class="t">Autz</p><p>Limpa a base, ajusta a segmentação e dispara.</p></div>
+      <span class="seta">→</span>
+      <div class="passo"><p class="t">Até 12/12</p><p>Copys do Natal e dos lembretes prontas para aprovação.</p></div>
+    </div>
+    <p class="nota" style="margin-top:22px;">© 2026 Autz Soluções Digitais Integradas</p>
+  </div>
+</section>
+
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
