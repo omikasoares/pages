@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planejamento RD CRM · Convip | Autz</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.card.ok ul.lista li::before{content:"✓"; color:var(--green);}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.table-scroll{overflow-x:auto; max-width:100%;}
+.versao{display:inline-flex; align-items:center; gap:0; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(20px,3.4vw,40px); font-weight:700; letter-spacing:.02em; background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:14px 20px; box-shadow:0 0 50px -18px rgba(233,255,74,.45);}
+.versao span{padding:0 2px; position:relative;}
+.versao .a{color:#9dffb0;} .versao .d{color:var(--lime);} .versao .n{color:#7fd4ff;} .versao .v{color:#ffb38a;}
+.versao-leg{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px;}
+.versao-leg div{background:var(--surface); border:1px solid var(--border-white); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--gray);}
+.versao-leg b{display:block; font-family:ui-monospace,Menlo,monospace; font-size:14px;}
+.versao-leg .a b{color:#9dffb0;} .versao-leg .d b{color:var(--lime);} .versao-leg .n b{color:#7fd4ff;} .versao-leg .v b{color:#ffb38a;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.nota-rd{background:#ffffff; color:#1f2d3d; border-radius:14px; padding:16px 18px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); position:relative; min-width:0;}
+.nota-rd .cab{display:flex; align-items:center; gap:10px; border-bottom:1px solid #e6ebf0; padding-bottom:10px; margin-bottom:10px;}
+.nota-rd .ic{width:30px; height:30px; border-radius:8px; background:#fff4cc; color:#a37a00; display:flex; align-items:center; justify-content:center; flex:none;}
+.nota-rd .cab b{font-size:13px; display:block;}
+.nota-rd .cab small{font-size:11.5px; color:#7a8794;}
+.nota-rd .tag-auto{margin-left:auto; font-size:10.5px; font-weight:700; background:#eef7ff; color:#1a6fd1; padding:3px 8px; border-radius:999px; white-space:nowrap;}
+.nota-rd p{font-size:13px; line-height:1.55;}
+.nota-rd .dest{background:#f6f8fa; border-radius:8px; padding:8px 10px; margin:8px 0; font-size:13px;}
+.nota-rd .dest b{color:#0b5c4b;}
+.nota-rd ul{list-style:none; margin:6px 0 0; padding:0; columns:3; column-gap:14px; font-size:12.5px;}
+.nota-rd li{padding:2px 0; break-inside:avoid; border-bottom:1px dashed #edf1f4;}
+.nota-rd li b{display:inline-block; min-width:30px; color:#0b5c4b;}
+.nota-rd li{animation:entra .4s both; animation-delay:calc(var(--k,0) * 25ms + .3s);}
+.lado{display:grid; grid-template-columns:1.15fr .85fr; gap:22px; align-items:start;}
+.leitura{display:flex; flex-direction:column; gap:10px;}
+.leitura .item{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:12px 14px;}
+.leitura .num{width:30px; height:30px; border-radius:50%; background:rgba(233,255,74,.12); color:var(--lime); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;}
+.leitura h3{font-size:14px; margin-bottom:2px;}
+.leitura p{font-size:13px; color:var(--gray);}
+.juros{display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center;}
+.prod{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px;}
+.prod .lin{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-white); font-size:14px;}
+.prod .lin:last-child{border-bottom:none; font-weight:700;}
+.prod .barra-p{grid-column:1/-1; height:8px; background:var(--bg2); border-radius:6px; overflow:hidden;}
+.prod .barra-p i{display:block; height:100%; background:var(--gray2); transform-origin:left; animation:cresce .9s .4s both;}
+.prod.depois .barra-p i{background:linear-gradient(90deg,var(--lime),#9dffb0);}
+.prod h3{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); margin-bottom:6px;}
+.mais10{font-size:13px; font-weight:800; color:var(--bg2); background:var(--lime); border-radius:999px; padding:8px 12px; white-space:nowrap; box-shadow:0 0 30px -6px rgba(233,255,74,.6);}
+.rotina{display:flex; gap:14px; align-items:flex-start;}
+.rotina .rel{flex:none; width:64px; height:64px; border-radius:16px; background:var(--bg2); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--lime); font-weight:800; font-size:18px; line-height:1;}
+.rotina .rel small{font-size:10px; color:var(--gray); font-weight:600; margin-top:4px;}
+.rotina h3{font-size:15px; margin-bottom:4px;}
+.rotina p{font-size:13.5px; color:var(--gray);}
+.pulso{animation:respira 2.4s ease-in-out infinite;}
+@keyframes respira{0%,100%{box-shadow:0 0 0 0 rgba(233,255,74,.0)} 50%{box-shadow:0 0 0 8px rgba(233,255,74,.10)}}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+.badge-novo{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:3px 8px; border-radius:6px; background:var(--lime); color:var(--bg2); margin-left:8px; vertical-align:middle;}
+table.reps td,table.reps th{font-size:13px;}
+.ok-t{color:var(--green); font-weight:600;} .no-t{color:#ff8a70; font-weight:600;}
+.res td.l{white-space:normal;}
+.mail{background:#F1F4F5; border-radius:14px; padding:12px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); min-width:0;}
+.mail .in{background:#fff; border-radius:10px; overflow:hidden; color:#0F2A30;}
+.mail .hd{background:#00272C; padding:14px 16px;}
+.mail .hd small{display:block; font-size:10px; font-weight:700; letter-spacing:.1em; color:#E9FF4A; text-transform:uppercase;}
+.mail .hd b{display:block; font-size:15px; color:#fff; margin-top:4px; line-height:1.3;}
+.mail .bd{padding:12px 16px; font-size:12.5px; line-height:1.5;}
+.mail .al{background:#FFF4E5; border-left:3px solid #E8890C; border-radius:5px; padding:8px 10px; font-weight:700; color:#7A4504; margin:8px 0;}
+.mail .ln{display:grid; grid-template-columns:110px 1fr; gap:8px; padding:5px 0; border-bottom:1px solid #E6ECEE;}
+.mail .ln span{color:#5B7076;} .mail .ln b{font-size:12.5px;}
+.mail .bt{display:inline-block; margin-top:10px; background:#00272C; color:#fff; font-weight:700; font-size:12px; padding:8px 12px; border-radius:6px;}
+.campo{display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; background:var(--bg2); border:1px solid var(--border); color:var(--lime2); padding:2px 8px; border-radius:6px;}
+table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:normal; min-width:130px;}
+.q{font-style:normal; color:#d9e7ea; background:rgba(255,255,255,.04); border-left:2px solid var(--lime2); padding:2px 8px; display:inline-block; border-radius:4px;}
+.slide-inner{min-width:0;}
+@media (max-width:760px){
+  table.ficha,table.res{display:block;} table.ficha tbody,table.res tbody{display:block;}
+  table.ficha tr,table.res tr{display:block; padding:12px 0; border-bottom:1px solid var(--border-white);}
+  table.ficha tr:first-child,table.res tr:first-child{display:none;}
+  table.ficha td,table.res td{display:block; border:0; padding:3px 0;}
+  table.ficha td.l,table.res td.l{font-size:14px; padding-bottom:6px;}
+  .q{display:block;}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  td{padding:7px 12px 7px 0; font-size:13px;}
+  .nota-rd{padding:12px 14px;} .nota-rd ul{font-size:12px;} .nota-rd li{padding:1px 0;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+  .leitura .item{padding:9px 12px;}
+  .versao{padding:10px 16px;}
+}
+@media (max-width:900px){ .lado{grid-template-columns:1fr;} .nota-rd ul{columns:2;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .versao-leg{grid-template-columns:1fr 1fr;}
+  .juros{grid-template-columns:1fr;} .mais10{justify-self:center;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais{display:none;}
+}
+
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.deck{z-index:1;}
+.cr{display:grid; grid-template-columns:repeat(var(--w),1fr); gap:10px; position:relative;}
+.cr::before{content:""; position:absolute; left:0; right:0; top:11px; height:2px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:2px;}
+.cr-col{display:flex; flex-direction:column; gap:8px; min-width:0;}
+.cr-s{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); background:var(--bg); align-self:flex-start; padding:4px 10px; border:1px solid var(--border); border-radius:999px; position:relative; z-index:1; margin-bottom:6px;}
+.cr-m{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; animation:entra .5s both;}
+.cr-m.uso{border-color:rgba(74,222,128,.45); box-shadow:inset 0 2px 0 var(--green);}
+.cr-m .pill{align-self:flex-start;}
+.cr-m.uso .pill{background:rgba(74,222,128,.15); color:var(--green);}
+.cr-r{font-size:12px; font-weight:800; color:var(--lime);}
+.cr-n{font-size:13.5px; font-weight:600; line-height:1.35;}
+.cr-vazio{font-size:12.5px; color:var(--gray); border:1px dashed var(--border); border-radius:12px; padding:10px 12px;}
+.passo.feito{border-color:rgba(74,222,128,.35);} .passo.hoje{border-color:rgba(233,255,74,.5); box-shadow:0 0 0 4px rgba(233,255,74,.08);}
+.passo .t .pill{margin-left:auto;}
+.cr-m.hoje{border-color:rgba(233,255,74,.6); box-shadow:0 0 0 4px rgba(233,255,74,.08);}
+.glos .num{font-size:14px;}
+.usol{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:-8px 0 16px; padding:10px 14px; border-radius:12px; background:rgba(74,222,128,.08); border:1px solid rgba(74,222,128,.35); font-size:14px; color:var(--gray);} .usol strong{color:var(--white);}
+.sub-t{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); margin:0 0 8px;}
+.pqs{gap:12px;}
+.pq{padding:14px 16px;} .pq ul.lista{gap:5px;} .pq ul.lista li{font-size:13.5px;}
+.faz{margin-top:12px; padding:14px 18px;}
+.fzs{display:flex; flex-direction:column; gap:6px;}
+.fz{font-size:13.5px; color:var(--gray); line-height:1.5;}
+.fz b{color:var(--lime2); margin-right:8px; font-weight:700;}
+.fz span + span::before{content:" · "; color:var(--gray2);}
+.fz span{color:var(--white); opacity:.9;}
+.leitura.grid-3,.leitura.grid-2{display:grid; gap:10px;}
+.leitura.grid-3{grid-template-columns:repeat(3,1fr);} .leitura.grid-2{grid-template-columns:repeat(2,1fr);}
+.leitura h3 .pill{margin-left:6px; vertical-align:middle;}
+@media (max-width:900px){.cr{grid-template-columns:1fr 1fr;} .cr::before{display:none;} .leitura.grid-3{grid-template-columns:1fr 1fr;}}
+@media (max-width:760px){.cr{grid-template-columns:1fr;} .leitura.grid-3,.leitura.grid-2{grid-template-columns:1fr;}}
+@media print{#feixes{display:none;}}
+.validar{display:inline-block; font-size:.78em; font-weight:700; color:#fbbf24; border:1px solid rgba(251,191,36,.5); border-radius:999px; padding:1px 8px; margin-left:4px; white-space:nowrap;}
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+<section class="slide capa" data-titulo="Capa"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<div class="capa-grid"><div>
+<p class="label">Planejamento da implantação</p>
+<h1 class="titulo">RD Station CRM e <em>IA para Negociações</em> na Convip</h1>
+<p class="lede">Versão 1 para aprovação. Feita a partir do kickoff de 01/12/2026 e da proposta TOTVS: <strong>RD Station CRM PRO com 10 usuários e IA para Negociações com 10 usuários</strong>.</p>
+<div class="meta"><span>Cliente: <strong>Convip</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Parceira <strong>RD Station Diamante</strong></span><span>Versão: <strong>08/12/2026</strong></span></div>
+<p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+</div>
+<div class="capa-vis" aria-hidden="true">
+<div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><div><b>2 funis</b><small>novos clientes e carteira</small></div></div>
+<div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Curvas A, B e C</b><small>recompra no ritmo de cada cliente</small></div></div>
+<div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>Uso em janeiro</b><small>treinamento de 05 a 09/01</small></div></div>
+</div></div>
+</div></section>
+<section class="slide" data-titulo="Operação hoje"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">A operação, nas palavras da Convip</p>
+<h2 class="titulo">Aditivos químicos para <em>um mercado de nicho</em></h2>
+<p class="lede">Borracha, plástico e tintas flexográficas. Cerca de 4 mil empresas possíveis, pouco mais da metade já mapeada.</p>
+<div class="grid-3"><div class="card lime"><h3>O que vende</h3><ul class="lista"><li>Agentes expansores (azodicarbonamida) e peróxidos orgânicos</li><li>Linha da coligada para o setor pneumático e automotivo</li><li>Cerca de 120 produtos: nome, NCM e embalagem</li></ul></div><div class="card lime"><h3>Como o cliente chega</h3><ul class="lista"><li>Indicação de técnicos do setor</li><li>Feiras, eventos e prospecção ativa</li><li>Site: cerca de 5 contatos por mês</li></ul></div><div class="card lime"><h3>Como vende</h3><ul class="lista"><li>Ciclo longo: reposição em ~6 meses, peças técnicas e pneus em 18 meses ou mais</li><li>Preço dolarizado, final por cliente no Protheus</li><li>Cliente divide volume entre fornecedores</li></ul></div></div><p class="nota">Time: vendedores CLT por região, 2 representantes e assistentes internas de vendas.</p>
+</div></section>
+<section class="slide" data-titulo="Problema da planilha"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Como controlam hoje</p>
+<h2 class="titulo">Uma planilha por vendedor, <em>uma aba por mês</em></h2>
+<p class="lede">Empresa, código Protheus, contato, data do contato, próximo contato e observação. As cotações ainda passam pelo WhatsApp.</p><div class="fluxo"><div class="passo"><p class="t">Planilha do vendedor</p><p>Follow-up anotado à mão</p></div><span class="seta">→</span><div class="passo"><p class="t">WhatsApp</p><p>Cotações com a Maria Elena</p></div><span class="seta">→</span><div class="passo"><p class="t">1 vez por mês</p><p>Planilhas chegam para a gestão</p></div></div><div class="grid-2" style="margin-top:16px"><div class="card amb"><h3>O resultado</h3><ul class="lista"><li>Atraso na informação</li><li>Follow-up esquecido no meio dos "incêndios" do dia</li><li>Oportunidade perdida</li></ul></div><div class="card amb"><h3>A recompra depende do vendedor</h3><ul class="lista"><li>Poucos clientes mandam programação de compra</li><li>A maioria compra por semana, quinzena ou mês</li><li>Sem saber o share da Convip em cada cliente</li></ul></div></div>
+</div></section>
+<section class="slide" data-titulo="Visão dos 2 funis"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Arquitetura proposta</p>
+<h2 class="titulo">Dois funis: <em>conquistar e manter</em></h2>
+<p class="lede">Quem ainda não compra segue um caminho. Quem já compra entra em ciclos de recompra.</p>
+<p class="sub-t">Funil 1. Novos clientes</p><div class="fluxo"><div class="passo"><p class="t">Empresa mapeada</p><p>Sem contato ainda</p></div><span class="seta">→</span><div class="passo"><p class="t">Contato e cotação</p><p>Comercial ou técnico</p></div><span class="seta">→</span><div class="passo"><p class="t">Amostra e homologação</p><p>Laboratório e indústria</p></div><span class="seta">→</span><div class="passo"><p class="t">Primeiro pedido</p><p>Ganho</p></div></div><p class="sub-t" style="margin-top:18px">Funil 2. Carteira e recompra</p><div class="fluxo"><div class="passo"><p class="t">Próximo contato</p><p>Agendado pela curva</p></div><span class="seta">→</span><div class="passo"><p class="t">Cotação</p><p>Preço e volume</p></div><span class="seta">→</span><div class="passo"><p class="t">Pedido fechado</p><p>Número no Protheus</p></div><span class="seta">→</span><div class="passo"><p class="t">Novo ciclo</p><p>Criado automaticamente</p></div></div><p class="nota">O ganho no Funil 1 leva o cliente para o Funil 2.</p>
+</div></section>
+<section class="slide" data-titulo="Funil 1"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Funil 1</p>
+<h2 class="titulo">Novos clientes: <em>prospecção e homologação</em></h2>
+<p class="lede">O campo "Caminho de entrada" indica se o contato começou pelo comercial ou pelo técnico.</p><div class="table-scroll"><table class="ficha"><tr><th>Etapa</th><th>O que significa</th><th>Critério para passar</th></tr><tr><td class="l">Empresa mapeada</td><td>Na lista de possíveis clientes, sem contato</td><td>Vendedor da região definido</td></tr><tr><td class="l">Primeiro contato</td><td>Falou com o comercial ou o técnico do cliente</td><td>Uso do aditivo confirmado e decisor registrado</td></tr><tr><td class="l">Especificação e cotação</td><td>Especificação, documentação ou cotação enviada</td><td>Preço no target ou especificação atende</td></tr><tr><td class="l">Amostra enviada</td><td>Amostra despachada para teste</td><td>Data de envio e produto registrados</td></tr><tr><td class="l">Em homologação</td><td>Testes de laboratório e industrial</td><td>Previsão de conclusão registrada</td></tr><tr><td class="l">Negociação</td><td>Homologado, negociando volume e preço</td><td>Consumo e preço acordados</td></tr><tr><td class="l">Ganho</td><td>Primeiro pedido</td><td>Passa a ser acompanhado no Funil 2</td></tr><tr><td class="l">Perdido</td><td>Com motivo</td><td>Motivo obrigatório</td></tr></table></div>
+</div></section>
+<section class="slide" data-titulo="Funil 2 e curvas"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Funil 2</p>
+<h2 class="titulo">Carteira e recompra: <em>cada negócio é um ciclo</em></h2>
+<p class="lede">Ganho ou perdido, a automação cria o próximo ciclo pela curva do cliente.</p>
+<div class="grid-3"><div class="card lime"><p class="n">CURVA</p><h3>Curva A</h3><ul class="lista"><li>Novo ciclo a cada 30 dias</li></ul></div><div class="card lime"><p class="n">CURVA</p><h3>Curva B</h3><ul class="lista"><li>Novo ciclo a cada 60 dias</li></ul></div><div class="card lime"><p class="n">CURVA</p><h3>Curva C</h3><ul class="lista"><li>Novo ciclo a cada 90 dias</li></ul></div></div><div class="table-scroll"><table class="res"><tr><th>Etapa</th><th>Critério para passar</th></tr><tr><td class="l">Próximo contato</td><td>Contato feito</td></tr><tr><td class="l">Cotação enviada</td><td>Produto, volume e valor registrados</td></tr><tr><td class="l">Renegociação</td><td>Nova condição enviada</td></tr><tr><td class="l">Pedido fechado</td><td>Número do pedido no Protheus</td></tr><tr><td class="l">Sem pedido no ciclo</td><td>Motivo obrigatório. O próximo ciclo é criado do mesmo jeito</td></tr></table></div><p class="nota"><strong>3 ciclos seguidos sem pedido por estoque:</strong> o gestor revê a curva. Clientes com programação de compra recebem a etiqueta "Programado".</p>
+</div></section>
+<section class="slide" data-titulo="Campos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Campos personalizados</p>
+<h2 class="titulo">Começamos pelo que <em>já está na planilha</em></h2>
+<p class="lede">Para não quebrar o costume da equipe. O resto entra aos poucos.</p><div class="table-scroll"><table class="ficha"><tr><th>Campo</th><th>Onde fica</th><th>Origem</th></tr><tr><td class="l">Código Protheus e CNPJ</td><td>Empresa</td><td>Protheus (iPaaS)</td></tr><tr><td class="l">Curva (A, B, C)</td><td>Empresa</td><td>Base da Convip, depois pelo faturamento <span class="validar">VALIDAR</span></td></tr><tr><td class="l">Segmento e região</td><td>Empresa</td><td>Região define o vendedor</td></tr><tr><td class="l">Frequência de compra</td><td>Empresa</td><td>Semanal, quinzenal, mensal ou programada</td></tr><tr><td class="l">Consumo estimado (kg/mês) e share</td><td>Empresa ou negócio</td><td>Vendedor</td></tr><tr><td class="l">Origem</td><td>Negócio</td><td>Indicação, feira, site, prospecção, técnico parceiro</td></tr><tr><td class="l">Caminho de entrada e previsão de homologação</td><td>Negócio (Funil 1)</td><td>Vendedor</td></tr><tr><td class="l">Grupo de produto</td><td>Negócio</td><td>Expansores, peróxidos, coligada, outros</td></tr><tr><td class="l">Número do pedido no Protheus</td><td>Negócio (Funil 2)</td><td>Assistente ou integração</td></tr></table></div>
+</div></section>
+<section class="slide" data-titulo="Produtos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Produtos no RD</p>
+<h2 class="titulo">Cerca de <em>120 produtos</em></h2>
+<p class="lede">Cadastrados com o que importa para o vendedor.</p>
+<div class="grid-2"><div class="card ok"><h3>O que entra</h3><ul class="lista"><li>Nome</li><li>NCM</li><li>Embalagem</li></ul></div><div class="card amb"><h3>Sem preço fixo</h3><ul class="lista"><li>O preço é dolarizado e muda bastante</li><li>O preço final de cada cliente fica no Protheus</li><li>Preço ideal como referência? <span class="validar">VALIDAR</span></li></ul></div></div>
+</div></section>
+<section class="slide" data-titulo="Tarefas e cadência"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Tarefas e cadência</p>
+<h2 class="titulo">O vendedor começa o dia <em>pela lista do RD</em></h2>
+<p class="lede">E não pela planilha.</p>
+<div class="grid-3"><div class="card lime"><p class="n">NOVOS</p><h3>Funil 1</h3><ul class="lista"><li>Primeiro contato no mesmo dia</li><li>Follow-up da cotação em D+2 e D+5</li><li>Confirmação da amostra em D+7</li><li>Homologação: acompanhamento a cada 15 dias <span class="validar">VALIDAR</span></li></ul></div><div class="card lime"><p class="n">CARTEIRA</p><h3>Funil 2</h3><ul class="lista"><li>Contato na data do novo ciclo, pela curva</li><li>Retorno da cotação em D+1 e D+3</li></ul></div><div class="card ok"><p class="n">GESTÃO</p><h3>Para todos</h3><ul class="lista"><li>Negócio sem atividade há mais de X dias gera alerta para o gestor <span class="validar">VALIDAR</span></li></ul></div></div>
+</div></section>
+<section class="slide" data-titulo="Motivos de perda"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Motivos de perda</p>
+<h2 class="titulo">Saber por que perde <em>em cada funil</em></h2>
+<div class="grid-2"><div class="card amb"><h3>Funil 1. Novos</h3><ul class="lista"><li>Preço fora do target</li><li>Reprovado na homologação</li><li>Mantém o fornecedor atual</li><li>Sem retorno do cliente</li><li>Projeto cancelado ou adiado</li><li>Disponibilidade ou prazo de importação</li></ul></div><div class="card amb"><h3>Funil 2. Carteira</h3><ul class="lista"><li>Cliente com estoque</li><li>Preço (variação do dólar)</li><li>Comprou de concorrente</li><li>Sem demanda no período</li><li>Sem retorno do cliente</li><li>Problema de qualidade ou entrega</li></ul></div></div>
+</div></section>
+<section class="slide" data-titulo="Perfis de acesso"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Perfis de acesso</p>
+<h2 class="titulo">10 licenças, <em>4 perfis</em></h2><div class="table-scroll"><table class="ficha"><tr><th>Perfil</th><th>Quem</th><th>O que vê e faz</th></tr><tr><td class="l">Administrador</td><td>Maria Elena (e Autz na implantação)</td><td>Tudo, incluindo configurações e relatórios</td></tr><tr><td class="l">Vendedor</td><td>Vendedores CLT</td><td>Própria carteira e a da região. IA para Negociações no WhatsApp</td></tr><tr><td class="l">Representante</td><td>2 representantes</td><td>Só a própria carteira, pelo app. Plano B: página de cotação simples que preenche o CRM</td></tr><tr><td class="l">Assistente de vendas</td><td>Assistentes internas</td><td>Todos os negócios: preços, pedidos, nota fiscal e XML. Sem metas</td></tr></table></div><p class="nota">Lista com nome, e-mail e perfil de cada pessoa: a Convip vai enviar. <span class="validar">VALIDAR</span></p>
+</div></section>
+<section class="slide" data-titulo="IA para Negociações"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">IA para Negociações</p>
+<h2 class="titulo">O WhatsApp do vendedor <em>atualiza o CRM</em></h2>
+<p class="lede">A IA lê as conversas e move o negócio sozinha. Também registra tarefa e resumo.</p><div class="fluxo"><div class="passo"><p class="t">Cliente pede cotação</p><p>No WhatsApp do vendedor</p></div><span class="seta">→</span><div class="passo"><p class="t">IA identifica</p><p>Lê a conversa</p></div><span class="seta">→</span><div class="passo"><p class="t">Negócio avança</p><p>Vai para "Cotação enviada"</p></div><span class="seta">→</span><div class="passo"><p class="t">Tarefa e resumo</p><p>Registrados no CRM</p></div></div><div class="grid-2" style="margin-top:16px"><div class="card lime"><h3>Onde entra</h3><ul class="lista"><li>Primeiro com os vendedores internos</li><li>Representantes depois: atendem outras empresas no mesmo WhatsApp</li></ul></div><div class="card amb"><h3>Pontos de atenção</h3><ul class="lista"><li>O acesso não funcionou no kickoff. A Autz está resolvendo com o Plinio</li><li>2 meses para cancelar, a partir de 30/11. Cobrança começa em 27/03</li></ul></div></div>
+</div></section>
+<section class="slide" data-titulo="Integração Protheus"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Integração com o Protheus (iPaaS TOTVS)</p>
+<h2 class="titulo">O ERP e o CRM <em>falando a mesma língua</em></h2>
+<div class="grid-2"><div class="card lime"><h3>Do Protheus para o CRM</h3><ul class="lista"><li>Cliente: código, razão social, CNPJ, endereço e situação</li><li>Produtos: código, nome, NCM e embalagem</li><li>Pedidos e faturamento, para histórico e cálculo da curva</li><li>Tabela de preço por cliente <span class="validar">VALIDAR</span></li></ul></div><div class="card lime"><h3>Do CRM para o Protheus <span class="validar">VALIDAR</span></h3><ul class="lista"><li>Novo cliente cadastrado no CRM</li><li>Pedido ganho, se fizer sentido lançar pela integração</li></ul></div></div><p class="nota"><strong>Quem faz o quê:</strong> TOTVS iPaaS faz a conexão. Autz define os campos do CRM. Maria Elena e Sérgio mapeiam os campos do Protheus. Sérgio libera os acessos. Regras possíveis: CNPJ busca os dados no Protheus e cliente bloqueado gera alerta.</p>
+</div></section>
+<section class="slide" data-titulo="Cronograma"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Cronograma</p>
+<h2 class="titulo">4 semanas, <em>com o recesso no meio</em></h2>
+<p class="lede">A Convip para em 18/12 e volta em 04/01. O uso efetivo começa em janeiro.</p><div class="table-scroll"><table class="ficha"><tr><th>Semana</th><th>Datas</th><th>O que acontece</th><th>Responsável</th></tr><tr><td class="l">1</td><td>01 a 05/12</td><td>Kickoff e acessos (feito). Proposta de funil. Pedido da planilha, vendedores e base por curva</td><td>Autz e Convip</td></tr><tr><td class="l">2</td><td>08 a 12/12</td><td>Aprovação de funil, etapas, tarefas e campos. Usuários e equipes. Mapeamento do Protheus</td><td>Convip aprova, Autz configura</td></tr><tr><td class="l">3</td><td>15 a 18/12</td><td>Importação da base, automações, produtos, regras da IA e demonstração para a gestão</td><td>Autz</td></tr><tr><td class="l">Recesso</td><td>19/12 a 04/01</td><td>Sem atividade com a Convip. Integração conforme agenda do iPaaS</td><td>TOTVS iPaaS</td></tr><tr><td class="l">4</td><td>05 a 09/01</td><td>Treinamento de vendedores, representantes e assistentes. Início do uso</td><td>Autz</td></tr><tr><td class="l">Acompanhamento</td><td>12/01 a ~13/02</td><td>30 a 40 dias de uso acompanhado, ajustes e revisão das curvas</td><td>Autz</td></tr></table></div>
+</div></section>
+<section class="slide" data-titulo="O que precisamos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">O que precisamos da Convip</p>
+<h2 class="titulo">Para manter <em>o cronograma</em></h2>
+<div class="grid-2"><div class="card lime"><p class="n">1 A 4</p><h3>Agora</h3><ul class="lista"><li>Contrato assinado (versão em 3 parcelas)</li><li>Contatos para o grupo do projeto</li><li>Modelo da planilha de follow-up</li><li>Lista de usuários com perfis</li></ul></div><div class="card lime"><p class="n">5 A 7</p><h3>Para a configuração</h3><ul class="lista"><li>Base de clientes separada por curva, se possível</li><li>Lista de produtos (nome, NCM e embalagem)</li><li>Mapeamento dos campos do Protheus (Maria Elena e Sérgio)</li></ul></div></div>
+</div></section>
+<section class="slide" data-titulo="Pendências"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Convip · Planejamento do RD CRM</span></div>
+<p class="label">Pendências <span class="validar">VALIDAR</span></p>
+<h2 class="titulo">O que falta <em>confirmar</em></h2>
+<div class="grid-2"><div class="card amb"><h3>Desenho</h3><ul class="lista"><li>Critério da curva: faturamento do Protheus ou definido pela Convip?</li><li>A base de ~2 mil empresas mapeadas entra no Funil 1 já na implantação?</li><li>O preço ideal entra no cadastro de produtos?</li><li>O que volta do CRM para o Protheus?</li></ul></div><div class="card amb"><h3>Andamento</h3><ul class="lista"><li>A proposta de funil (prevista para 03/12) já foi enviada ao grupo?</li><li>Nome da participante da QCPar: Tatiana ou Tarcilla?</li></ul></div></div>
+</div></section>
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
