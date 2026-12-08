@@ -108,6 +108,19 @@
   }
   .form-box .apoio { margin: 0 0 22px; }
   .form-rd { min-height: 120px; }
+  /* Ajustes no formulário embutido do RD (padrão visual Jumil) */
+  .form-rd section, .form-rd form, .form-rd .bricks-form { max-width: 100% !important; width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box; }
+  .form-rd input[type="text"], .form-rd input[type="email"], .form-rd input[type="tel"], .form-rd input[type="number"], .form-rd select, .form-rd textarea {
+    width: 100% !important; box-sizing: border-box; border: 1px solid #CFCFCF !important; border-radius: 4px !important; font-family: 'Open Sans', Arial, sans-serif !important; font-size: 16px !important;
+  }
+  .form-rd label { font-family: 'Open Sans', Arial, sans-serif !important; color: var(--chumbo) !important; }
+  .form-rd button, .form-rd input[type="submit"] {
+    background: var(--vermelho) !important; color: #FFFFFF !important; border: 0 !important; border-radius: 4px !important;
+    font-family: 'Encode Sans Semi Condensed', Arial, sans-serif !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: 1px;
+    width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; cursor: pointer;
+    height: auto !important; min-height: 54px; padding: 16px 20px !important; line-height: 1.2 !important; font-size: 17px !important; display: flex !important; align-items: center; justify-content: center;
+  }
+  .form-rd button:hover, .form-rd input[type="submit"]:hover { background: #B90F0F !important; }
   .privacidade { font-size: 13px; line-height: 1.5; color: #6B6B6B; margin: 16px 0 0; }
 
   /* Agradecimento (bloco separado, oculto por padrão) */
@@ -203,14 +216,10 @@
       <p class="apoio">São só 4 perguntas sobre a sua JM 2040.</p>
 
       <div class="form-rd">
-        <!-- FORMULARIO RD AQUI -->
-        <!--
-          Colar aqui o script do formulário do RD Station Marketing.
-          Campos (montados no RD): jm2040_linhas, jm2040_culturas (múltipla escolha),
-          jm2040_sistema_plantio, jm2040_ano.
-          Texto do botão no RD: ENVIAR MINHAS RESPOSTAS
-          Cor do botão no RD: #E31313 (texto branco)
-        -->
+        <!-- Formulário RD Station: JM 2040 Pesquisa de perfil da máquina -->
+        <div role="main" id="jm-2040-pesquisa-de-perfil-da-maquina-f3398d0bc69d1b433535"></div>
+        <script type="text/javascript" src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"></script>
+        <script type="text/javascript"> new RDStationForms('jm-2040-pesquisa-de-perfil-da-maquina-f3398d0bc69d1b433535', 'null').createForm();</script>
       </div>
 
       <p class="privacidade">Seus dados ficam com a Jumil e são usados só para enviar conteúdos sobre a sua máquina. Você pode cancelar quando quiser.</p>
