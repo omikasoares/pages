@@ -249,6 +249,10 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 .tab-etapas td[rowspan]{vertical-align:middle;}
 @media (max-width:1100px){ .funil.f9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .funil.f9::before{display:none;} }
 @media (max-width:760px){ .funil.f9{grid-template-columns:1fr 1fr;} }
+
+.card.voce{border-color:rgba(120,170,255,.45);}
+.nota.atencao{margin-top:16px;border-left:3px solid #E9FF4A;padding-left:12px;}
+.duas-colunas .lista li{margin-bottom:6px;}
 </style>
 </head>
 <body>
@@ -263,8 +267,8 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
       <div>
         <p class="label">RD Vendas integrado à Omie</p>
         <h1 class="titulo">O funil da Oximag,<br><em>etapa por etapa.</em></h1>
-        <p class="lede">Guia para vendedores e representantes: o que fazer em cada etapa do funil, o que a automação faz sozinha e o que fazer quando a negociação volta de etapa.</p>
-        <div class="meta"><span>Cliente: <strong>Oximag</strong></span><span>Para: <strong>vendedores e representantes</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Versão: <strong>novembro de 2026</strong></span></div>
+        <p class="lede">Guia para vendedores e representantes. Em cada etapa do funil: <strong>o que você faz</strong> e <strong>o que acontece sozinho</strong>.</p>
+        <div class="meta"><span>Cliente: <strong>Oximag</strong></span><span>Para: <strong>vendedores e representantes</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Versão: <strong>dezembro de 2026</strong></span></div>
         <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
       </div>
       <div class="capa-vis" aria-hidden="true">
@@ -275,18 +279,19 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     </div>
   </div>
 </section>
-<section class="slide" data-titulo="Como o funil funciona">
+
+<section class="slide" data-titulo="Como ler este guia">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">01 · Antes de começar</p>
+    <p class="label">Antes de começar</p>
     <h2 class="titulo">Você conduz a venda.<br><em>A automação cuida da Omie.</em></h2>
-    <p class="lede">O RD Vendas é onde a venda acontece. Quando a negociação muda de etapa, a integração conversa com a Omie: completa o cadastro, cria o pedido e traz de volta o andamento. Por isso <strong>mover a negociação para a etapa certa é o que faz tudo funcionar</strong>.</p>
+    <p class="lede">Cada etapa do funil tem uma página com duas colunas: <strong>Você faz</strong>, o que é trabalho do vendedor, e <strong>Acontece sozinho</strong>, o que a integração faz sem ninguém pedir. É a mudança de etapa que aciona a automação, então mantenha a negociação sempre na etapa certa.</p>
     <div class="grid-2">
-      <div class="card lime"><h3>Dois funis, as mesmas regras</h3><p>O funil Comercial e o funil E-commerce têm as mesmas etapas, na mesma ordem. Tudo neste guia vale para os dois.</p></div>
-      <div class="card lime"><h3>CNPJ na empresa, CPF na negociação</h3><p>Empresa sempre com CNPJ. Cliente pessoa física fica sem empresa e o CPF vai no campo CPF do Cliente da negociação. É por esse documento que o RD encontra o cliente na Omie.</p></div>
-      <div class="card"><h3>Uma empresa, um vendedor</h3><p>O responsável pela negociação no RD é quem vai como vendedor no pedido da Omie. Mantenha o responsável certo.</p></div>
-      <div class="card"><h3>Anotações e tarefas avisam você</h3><p>Sempre que a automação faz algo ou encontra um problema, ela deixa uma anotação na negociação ou cria uma tarefa para o responsável.</p></div>
+      <div class="card lime"><h3>Dois funis, as mesmas regras</h3><p>Comercial e E-commerce têm as mesmas etapas, na mesma ordem. Tudo neste guia vale para os dois.</p></div>
+      <div class="card lime"><h3>CNPJ na empresa, CPF sem empresa</h3><p>Empresa sempre com CNPJ. Cliente pessoa física: <strong>não vincule empresa</strong> e preencha o campo CPF do Cliente da negociação.</p></div>
+      <div class="card"><h3>Responsável é o vendedor do pedido</h3><p>Quem é responsável pela negociação no RD vai como vendedor no pedido da Omie.</p></div>
+      <div class="card"><h3>Anotações e tarefas avisam você</h3><p>Quando a automação faz algo ou encontra um problema, ela deixa uma anotação na negociação ou cria uma tarefa para o responsável.</p></div>
     </div>
   </div>
 </section>
@@ -294,7 +299,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">02 · O funil em uma tela</p>
+    <p class="label">O funil em uma tela</p>
     <h2 class="titulo">9 etapas até o faturamento,<br><em>2 saídas quando não dá certo.</em></h2>
     <div class="legenda"><span><span class="pill blue">Você</span> etapa conduzida pelo vendedor</span><span><span class="pill lime">Automação</span> a integração age sozinha</span></div>
     <div class="funil f9">
@@ -314,232 +319,190 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
     </div>
   </div>
 </section>
-<section class="slide" data-titulo="Etapas 1 e 2">
+
+<section class="slide" data-titulo="Sem Responsável">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">03 · Etapas 1 e 2 · Sem Responsável e Qualificação</p>
-    <h2 class="titulo">Assumir o lead e<br><em>deixar o cadastro completo.</em></h2>
-    <div class="grid-2">
-      <div class="card lime"><p class="n">1 · SEM RESPONSÁVEL</p>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><span class="q">Você</span><b>Assumir a negociação</b><br><span class="t">Defina o responsável. É ele que vai como vendedor no pedido.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><div><span class="q">Você</span><b>Conferir se a empresa já existe</b><br><span class="t">Busque pelo CNPJ antes de cadastrar, para não duplicar.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><span class="q">Você</span><b>Cadastrar a empresa com CNPJ</b><br><span class="t">Pessoa física: só o contato, sem empresa, e o CPF no campo CPF do Cliente.</span></div></div>
-      </div>
-      <div class="card lime"><p class="n">2 · QUALIFICAÇÃO</p>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><span class="q">Você</span><b>Preencher a Origem da Oportunidade</b><br><span class="t">Campo obrigatório para entrar nesta etapa.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><span class="q">Automação</span><b>Consulta o CNPJ na Receita Federal</b><br><span class="t">Completa razão social, nome fantasia, endereço, CNAE, porte e situação da empresa no RD.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><div><span class="q">Automação</span><b>Completa o cliente na Omie</b><br><span class="t">Se o cliente já existe na Omie, preenche o que estiver faltando lá.</span></div></div>
-      </div>
+    <p class="label">Etapa 1 de 9</p>
+    <h2 class="titulo">Sem Responsável<br><em>o lead chegou.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Assuma a negociação: coloque você como responsável</li><li>Confira nome, telefone e e-mail do contato</li><li>Mova para Qualificação quando começar o atendimento</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Nada com a Omie nesta etapa</li></ul></div>
     </div>
-    <p class="nota"><strong>Regra:</strong> a automação só preenche campo vazio. O que você ou a equipe já cadastraram nunca é sobrescrito. Cliente que ainda não existe na Omie não é criado por ela: o cadastro de cliente novo na Omie continua com a equipe interna.</p>
+    
   </div>
 </section>
-<section class="slide" data-titulo="Etapas 3 a 6">
+<section class="slide" data-titulo="Qualificação">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">04 · Etapas 3 a 6 · Da prospecção ao fechamento</p>
-    <h2 class="titulo">O trabalho de venda é seu.<br><em>Registre tudo na negociação.</em></h2>
-    <p class="lede">Nestas etapas não há troca de dados com a Omie. O que conta é o histórico: anotações, tarefas e produtos atualizados para quem vier depois entender a negociação.</p>
-    <table class="tab-etapas">
-      <tr><th>Etapa</th><th>O que fazer</th><th>Avança quando</th></tr>
-      <tr><td class="l">3 · Prospecção</td><td>Falar com o cliente, entender a aplicação, a medida e a quantidade. Registrar a conversa em anotação.</td><td>A necessidade está clara para montar o orçamento</td></tr>
-      <tr><td class="l">4 · Proposta</td><td>Enviar o orçamento e incluir os produtos e valores na negociação. Agendar uma tarefa de retorno.</td><td>O cliente recebeu e está avaliando</td></tr>
-      <tr><td class="l">5 · Negociação</td><td>Ajustar preço, prazo e frete. Atualizar produtos e valores sempre que a proposta mudar.</td><td>O cliente aceita as condições</td></tr>
-      <tr><td class="l">6 · Negócio Fechado</td><td>Confirmar a compra com o cliente e verificar se o produto já tem código na Omie.</td><td>Venda confirmada: seguir para Ganho - Inserir Produto</td></tr>
-    </table>
-    <p class="nota"><strong>Dica:</strong> produto especial, que ainda não existe na Omie, pode seguir como <strong>Item a Definir</strong> até a etapa 7. O cadastro do produto real é feito pela equipe interna.</p>
+    <p class="label">Etapa 2 de 9</p>
+    <h2 class="titulo">Qualificação<br><em>o cadastro fica completo.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Vincule a empresa com CNPJ. Busque antes de criar, para não duplicar</li><li>Cliente pessoa física: não vincule empresa e preencha o CPF do Cliente</li><li>Mova para Prospecção</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>A Receita Federal completa a empresa no RD: razão social, endereço, CNAE e porte. Só campos vazios são preenchidos</li><li>Se o cliente já existe na Omie com o mesmo CNPJ, o cadastro dele lá também é completado</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Atenção:</strong> CNPJ digitado errado não é completado. Confira o número se a empresa continuar incompleta.</p>
   </div>
 </section>
-<section class="slide" data-titulo="Etapa 7 · Ganho - Inserir Produto">
+<section class="slide" data-titulo="Prospecção">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">05 · Etapa 7 · Ganho - Inserir Produto</p>
-    <h2 class="titulo">Venda fechada.<br><em>Agora o pedido precisa estar completo.</em></h2>
-    <p class="lede">Esta é a etapa de preparação do pedido. <strong>Nada é enviado à Omie aqui.</strong> Para entrar nela a negociação precisa ter ao menos um produto, que pode ser o genérico Item a Definir.</p>
-    <div class="fluxo" style="margin-bottom:16px;">
-      <div class="passo"><div class="t">Produto real</div><p>Troque o Item a Definir pelo produto real. Busque pelo código: os produtos aparecem como "código - descrição".</p></div>
-      <div class="passo"><div class="t">Quantidade e valor</div><p>Confira a quantidade e o valor unitário de cada item. É isso que vai para o pedido.</p></div>
-      <div class="passo"><div class="t">Tipo de Frete</div><p>Escolha FOB ou CIF. Sem frete o pedido não é criado.</p></div>
-      <div class="seta">→</div>
-      <div class="passo" style="border-color:rgba(233,255,74,.45);"><div class="t">Mover para Pedido ERP</div><p>Só depois de conferir os três pontos.</p></div>
+    <p class="label">Etapa 3 de 9</p>
+    <h2 class="titulo">Prospecção<br><em>entender a necessidade.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Levante a necessidade do cliente: aplicação, medidas, quantidade</li><li>Registre ligações, reuniões e conversas na negociação</li><li>Crie tarefas para os próximos contatos</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Nada com a Omie nesta etapa</li></ul></div>
     </div>
-    <div class="grid-2">
-      <div class="card"><h3>Produto especial ainda não cadastrado?</h3><p>A equipe interna cadastra o produto na Omie e avisa você. Em cerca de 1 minuto em horário comercial (e em até 15 minutos fora dele) ele aparece no catálogo do RD com código, preço, NCM e estoque.</p></div>
-      <div class="card amb"><h3>Cliente pessoa física</h3><p>Preencha o campo CPF do Cliente e deixe a negociação <strong>sem empresa vinculada</strong>. Com CPF e empresa juntos, o pedido não é criado e a negociação volta para Ganho - Inserir Produto com o motivo.</p></div>
-      <div class="card"><h3>Estoque é informativo</h3><p>O estoque de cada produto vem da Omie às 6h, às 12h e às 18h. Não há trava para estoque zerado, porque pode haver compra ou importação a caminho.</p></div>
+    
+  </div>
+</section>
+<section class="slide" data-titulo="Proposta">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Etapa 4 de 9</p>
+    <h2 class="titulo">Proposta<br><em>orçamento enviado.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Envie o orçamento e registre na negociação</li><li>Inclua os produtos com quantidade e valor: é isso que forma o valor da negociação</li><li>Mova para Negociação quando o cliente responder</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Proposta acima de R$ 1 mil parada há mais de 72 horas entra no e-mail diário de negociações paradas, que vai para você e para o gestor</li></ul></div>
+    </div>
+    
+  </div>
+</section>
+<section class="slide" data-titulo="Negociação">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Etapa 5 de 9</p>
+    <h2 class="titulo">Negociação<br><em>ajuste de condições.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Ajuste prazo, condição e valores com o cliente</li><li>Atualize os produtos e valores na negociação</li><li>Registre o combinado</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Negociação acima de R$ 10 mil parada há 30 dias ou mais entra no e-mail diário de negociações paradas</li></ul></div>
+    </div>
+    
+  </div>
+</section>
+<section class="slide" data-titulo="Negócio Fechado">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Etapa 6 de 9</p>
+    <h2 class="titulo">Negócio Fechado<br><em>o cliente aprovou.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Confirme o aceite do cliente e registre</li><li>Mova para Ganho - Inserir Produto para preparar o pedido</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Nada com a Omie nesta etapa</li></ul></div>
+    </div>
+    
+  </div>
+</section>
+<section class="slide" data-titulo="Ganho - Inserir Produto">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Etapa 7 de 9</p>
+    <h2 class="titulo">Ganho - Inserir Produto<br><em>o pedido precisa estar completo.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Troque o Item a Definir pelo produto real. Busque pelo código da Omie</li><li>Confira quantidade e valor de cada item</li><li>Preencha o Tipo de Frete: FOB ou CIF</li><li>Pessoa física: CPF do Cliente preenchido e nenhuma empresa vinculada</li><li>Mova para Pedido ERP</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Produto novo cadastrado na Omie aparece no catálogo do RD em até 2 minutos (até 15 minutos fora do horário comercial)</li><li>Negociação com Item a Definir há 24 horas úteis recebe a tarefa "Produto não encontrado na Omie: conferir cadastro". O aviso se repete a cada 24 horas úteis</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Atenção:</strong> nada é enviado para a Omie nesta etapa. O pedido só nasce quando a negociação entra em Pedido ERP.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="Pedido ERP">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Etapa 8 de 9</p>
+    <h2 class="titulo">Pedido ERP<br><em>o pedido nasce na Omie.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Leia a anotação: ela confirma o número do pedido ou explica o que faltou</li><li>Se a negociação voltou para Ganho - Inserir Produto, corrija o motivo e mova para Pedido ERP de novo</li><li>Acompanhe o campo Etapa do Pedido Omie</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>O pedido é criado na Omie, uma única vez por negociação</li><li>O número vai para o campo do pedido e para o nome da negociação, como "032195 - Empresa"</li><li>Faltou algo (cliente fora da Omie, produto genérico, frete): a negociação volta para Ganho - Inserir Produto com o motivo e você recebe a tarefa "Pedido NÃO criado na Omie"</li><li>A Etapa do Pedido Omie é atualizada a cada 5 minutos</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Atenção:</strong> não crie o pedido direto na Omie para uma negociação do RD e não edite o número do pedido. A automação volta o número oficial e avisa o gestor.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="Pedido Faturado">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Etapa 9 de 9</p>
+    <h2 class="titulo">Pedido Faturado<br><em>começa o pós-venda.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Faça o contato de pós-venda: confirme o recebimento e se o cliente precisa de algo</li><li>Conclua a tarefa registrando o que aconteceu</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Quando a Omie fatura, a negociação vai sozinha para Pedido Faturado</li><li>Você recebe a tarefa "Pós-venda: pedido ... faturado", com prazo de 20 dias</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Atenção:</strong> não mova a negociação para Pedido Faturado na mão. Quem move é a automação, quando a Omie fatura.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="Negócio Perdido">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Saída 1 de 2</p>
+    <h2 class="titulo">Negócio Perdido<br><em>o cliente desistiu antes do pedido.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Marque a negociação como perdida</li><li>Escolha o motivo real. Evite "Outros": o motivo alimenta o relatório de perdas</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Negociação com pedido ativo na Omie marcada como perdida é reaberta em até 2 minutos, com anotação, e o gestor é avisado</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Atenção:</strong> Negócio Perdido é só para quando ainda não existe pedido. Se o pedido já existe, cancele na Omie.</p>
+  </div>
+</section>
+<section class="slide" data-titulo="Pedido Cancelado">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Saída 2 de 2</p>
+    <h2 class="titulo">Pedido Cancelado<br><em>o pedido foi cancelado na Omie.</em></h2>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Cancele o pedido na Omie, com a equipe interna. Mover no RD não cancela nada</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Em até 5 minutos a negociação vai sozinha para Pedido Cancelado, no mesmo funil</li><li>Ela fica perdida com o motivo "Pedido Cancelado na Omie". Se estava como ganha, é reaberta e marcada como perdida</li></ul></div>
+    </div>
+    
+  </div>
+</section>
+<section class="slide" data-titulo="Pedido lançado na Omie">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
+
+    <p class="label">Aparece sozinho</p>
+    <h2 class="titulo">Pedido lançado direto na Omie<br><em>também vira negociação.</em></h2>
+    <p class="lede">Pedido feito pela equipe na Omie, recompra, Tray e marketplaces aparece no RD em poucos minutos, já em Pedido ERP.</p>
+    <div class="grid-2 duas-colunas">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Nada para cadastrar: a negociação já vem com número do pedido, produtos e anotação</li><li>Acompanhe o faturamento como qualquer outro pedido</li><li>Confira a empresa quando a anotação avisar que ela foi encontrada pelo nome</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>A negociação entra na empresa com o mesmo CNPJ. Mesmo nome com outro CNPJ vira uma empresa separada, "Nome - CNPJ"</li><li>Pessoa física é encontrada pelo CPF ou pelo e-mail</li><li>Responsável: o vendedor do pedido na Omie. Loja, Tray e marketplaces ficam com o gestor</li><li>Não gera tarefa de pós-venda</li></ul></div>
     </div>
   </div>
 </section>
-<section class="slide" data-titulo="Etapa 8 · Pedido ERP">
+<section class="slide" data-titulo="O que aparece sozinho para você">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">06 · Etapa 8 · Pedido ERP</p>
-    <h2 class="titulo">Moveu para Pedido ERP,<br><em>o pedido nasce na Omie.</em></h2>
-    <div class="grid-2">
-      <div class="card lime"><p class="n">ANTES DE MOVER, CONFIRA</p>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b>Empresa com CNPJ ou CPF do Cliente</b><br><span class="t">E o cliente já cadastrado na Omie com esse mesmo documento.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b>Nenhum Item a Definir</b><br><span class="t">Todos os produtos são reais, com código da Omie.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b>Tipo de Frete preenchido</b><br><span class="t">FOB ou CIF.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b>Responsável certo</b><br><span class="t">Ele vai como vendedor no pedido.</span></div></div>
-      </div>
-      <div class="card ok"><p class="n">O QUE A AUTOMAÇÃO FAZ</p>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><div><b>Cria o pedido de venda na Omie</b><br><span class="t">Uma única vez, com produtos, quantidades, valores, frete e vendedor.</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><b>Renomeia a negociação</b><br><span class="t">Passa a se chamar "032195 - Nome da empresa".</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><b>Registra o número do pedido</b><br><span class="t">No campo Número Pedido Venda Omie e numa anotação "Pedido criado com sucesso na Omie".</span></div></div>
-        <div class="tarefa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div><b>Atualiza a empresa</b><br><span class="t">Grava a Data da Última Compra.</span></div></div>
-      </div>
-    </div>
-    <p class="nota"><strong>Tempo:</strong> o pedido costuma aparecer em poucos minutos. A <strong>condição de pagamento e as parcelas</strong> não são escolhidas no RD: a equipe ajusta direto no pedido da Omie.</p>
+    <p class="label">Resumo</p>
+    <h2 class="titulo">Tarefas, avisos e negociações<br><em>que aparecem sozinhos.</em></h2>
+    <table class="tab-etapas"><tr><th>O que aparece</th><th>Quando</th><th>O que fazer</th></tr><tr><td class="l">Tarefa "Pedido NÃO criado na Omie"</td><td>Faltou algo ao entrar em Pedido ERP</td><td>Corrigir o motivo da anotação e mover para Pedido ERP de novo</td></tr><tr><td class="l">Tarefa "Produto não encontrado na Omie: conferir cadastro"</td><td>Item a Definir há 24 horas úteis em Ganho - Inserir Produto</td><td>Confirmar com a equipe o cadastro do produto e trocar pelo produto real</td></tr><tr><td class="l">Tarefa "Pós-venda: pedido ... faturado"</td><td>Pedido do RD faturado na Omie</td><td>Contato com o cliente em até 20 dias</td></tr><tr><td class="l">Anotação de alteração desfeita</td><td>Negociação com pedido marcada como perdida ou número do pedido alterado</td><td>Ler a anotação. Para cancelar, cancele o pedido na Omie</td></tr><tr><td class="l">Negociação "032700 - Empresa" em Pedido ERP</td><td>Pedido lançado direto na Omie</td><td>Acompanhar o faturamento</td></tr><tr><td class="l">Negociação "Contato Periódico - Curva A, B, C ou D"</td><td>Empresa com Curva: A a cada 30 dias, B a cada 90, C e D a cada 180</td><td>Fazer o contato de relacionamento e seguir o funil</td></tr><tr><td class="l">E-mail de negociações paradas</td><td>Dias úteis às 8h</td><td>Movimentar ou atualizar as negociações da lista</td></tr></table>
   </div>
 </section>
-<section class="slide" data-titulo="Quando a negociação volta">
+<section class="slide" data-titulo="O que a automação não deixa">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">07 · Etapa 8 · Quando a negociação volta sozinha</p>
-    <h2 class="titulo">Voltou para Ganho - Inserir Produto?<br><em>A anotação diz o motivo.</em></h2>
-    <p class="lede">Se faltar alguma coisa, nenhum pedido é criado e a negociação volta para <strong>Ganho - Inserir Produto</strong>. Corrija o ponto indicado e mova de novo para Pedido ERP.</p>
-    <table class="tab-etapas">
-      <tr><th>Motivo</th><th>Como você fica sabendo</th><th>O que fazer</th></tr>
-      <tr><td class="l">Produto ainda é Item a Definir</td><td>Anotação na negociação</td><td>Trocar pelo produto real e mover de novo</td></tr>
-      <tr><td class="l">Tipo de Frete vazio</td><td>Anotação na negociação</td><td>Escolher FOB ou CIF e mover de novo</td></tr>
-      <tr><td class="l">Cliente não encontrado na Omie</td><td>Anotação e tarefa "Pedido NÃO criado na Omie"</td><td>Pedir o cadastro do cliente na Omie com o mesmo CNPJ ou CPF. Depois, mover de novo</td></tr>
-      <tr><td class="l">Omie recusou o pedido</td><td>Anotação e tarefa "Pedido NÃO criado na Omie", com a mensagem exata</td><td>Corrigir o que a Omie apontou (código de produto, cadastro) ou acionar a equipe interna</td></tr>
-    </table>
-    <p class="nota"><strong>Instabilidade da Omie:</strong> quando a Omie está ocupada, a automação espera e tenta de novo sozinha, até 3 vezes. Você só recebe a tarefa se mesmo assim não der certo.</p>
-  </div>
-</section>
-<section class="slide" data-titulo="Acompanhar o pedido">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
-
-    <p class="label">08 · Depois que o pedido existe</p>
-    <h2 class="titulo">Acompanhe o pedido<br><em>sem precisar entrar na Omie.</em></h2>
-    <p class="lede">O campo <strong>Etapa do Pedido Omie</strong>, na negociação, mostra em que ponto o pedido está. Ele é atualizado a cada 5 minutos em horário comercial (segunda a sexta, 7h às 19h) e a cada 15 minutos fora dele.</p>
-    <div class="fluxo" style="margin-bottom:16px;">
-      <div class="passo"><div class="t">Pedido de Venda</div><p>Recém-criado</p></div>
-      <div class="passo"><div class="t">Aguardando Projeto / Estoque</div><p>Em preparação</p></div>
-      <div class="passo"><div class="t">Separar Estoque</div><p>Na expedição</p></div>
-      <div class="passo"><div class="t">Pedido Programado</div><p>Com data definida</p></div>
-      <div class="passo"><div class="t">Faturar</div><p>Pronto para nota</p></div>
-      <div class="seta">→</div>
-      <div class="passo" style="border-color:rgba(233,255,74,.45);"><div class="t">Faturado</div><p>Vai para Pedido Faturado</p></div>
-    </div>
-    <div class="grid-2">
-      <div class="card"><h3>Precisa mudar o pedido?</h3><p>Alteração de item, quantidade, prazo ou pagamento depois que o pedido existe é feita na Omie, pela equipe interna. Mover a negociação de novo para Pedido ERP não cria nem altera pedido.</p></div>
-      <div class="card"><h3>Não mexa no número</h3><p>O número do pedido liga a negociação ao pedido da Omie. É por ele que o faturamento e o cancelamento voltam para o RD. Não apague nem edite esse campo.</p></div>
-    </div>
-  </div>
-</section>
-<section class="slide" data-titulo="Etapa 9 · Pedido Faturado">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
-
-    <p class="label">09 · Etapa 9 · Pedido Faturado</p>
-    <h2 class="titulo">Faturou na Omie,<br><em>começa o pós-venda.</em></h2>
-    <div class="cad c4">
-      <div class="toque"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><span class="d">OMIE</span><b>Pedido faturado</b><small>A nota fiscal é emitida</small></div>
-      <div class="toque"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="d">ATÉ 5 MIN</span><b>Negociação movida</b><small>Vai sozinha para Pedido Faturado</small></div>
-      <div class="toque"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><span class="d">NA HORA</span><b>Tarefa criada</b><small>"Pós-venda: pedido 032195 faturado"</small></div>
-      <div class="toque fim"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><span class="d">ATÉ 20 DIAS</span><b>Seu contato</b><small>Recebimento e suporte</small></div>
-    </div>
-    <div class="grid-2">
-      <div class="card lime"><h3>O que fazer na tarefa de pós-venda</h3>
-        <ul class="lista">
-          <li>Confirmar com o cliente se o pedido chegou certo</li>
-          <li>Perguntar se precisa de suporte na aplicação</li>
-          <li>Registrar o retorno em anotação e concluir a tarefa</li>
-          <li>Se houver nova necessidade, abrir outra negociação</li>
-        </ul>
-      </div>
-      <div class="card"><h3>Regras</h3>
-        <ul class="lista">
-          <li>A tarefa é criada uma única vez por pedido, para o responsável da negociação</li>
-          <li>Não mova manualmente para Pedido Faturado: quem decide é o faturamento na Omie</li>
-          <li>Negociação marcada como perdida não é movida</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="slide" data-titulo="Perdido ou cancelado">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
-
-    <p class="label">10 · As duas saídas</p>
-    <h2 class="titulo">Perdido e cancelado<br><em>não são a mesma coisa.</em></h2>
-    <div class="grid-2">
-      <div class="card amb"><div class="card-head"><h3>Negócio Perdido</h3><span class="pill blue">Você</span></div>
-        <ul class="lista">
-          <li>O cliente desistiu <strong>antes</strong> de existir pedido na Omie</li>
-          <li>Você marca a negociação como perdida e escolhe o motivo real</li>
-          <li>O motivo alimenta o relatório de perdas, então evite "Outros"</li>
-          <li>Não há troca de dados com a Omie</li>
-        </ul>
-      </div>
-      <div class="card red"><div class="card-head"><h3>Pedido Cancelado</h3><span class="pill lime">Automação</span></div>
-        <ul class="lista">
-          <li>O pedido <strong>já existia</strong> e foi cancelado na Omie</li>
-          <li>Em até 5 minutos a negociação vai sozinha para Pedido Cancelado, no mesmo funil</li>
-          <li>É marcada como perdida com o motivo "Pedido Cancelado na Omie"</li>
-          <li>Se estava como ganha, é reaberta e marcada como perdida, para não contar como venda</li>
-        </ul>
-      </div>
-    </div>
-    <p class="nota"><strong>Para cancelar um pedido</strong>, o cancelamento é feito na Omie. Mover a negociação para Pedido Cancelado no RD não cancela nada na Omie. Negociação com pedido ativo marcada como perdida é reaberta em até 2 minutos, com anotação, e o gestor recebe um aviso.</p>
-  </div>
-</section>
-<section class="slide" data-titulo="Tarefas automáticas">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
-
-    <p class="label">11 · O que a automação cria para você</p>
-    <h2 class="titulo">Tarefas e negociações<br><em>que aparecem sozinhas.</em></h2>
-    <p class="lede">Tudo é criado para o responsável da negociação ou da empresa. Confira sua lista de tarefas no RD todo dia.</p>
-    <table class="tab-etapas">
-      <tr><th>O que aparece</th><th>Quando</th><th>O que fazer</th></tr>
-      <tr><td class="l">Tarefa "Pós-venda: pedido ... faturado"</td><td>Pedido que saiu do RD é faturado na Omie</td><td>Contato com o cliente em até 20 dias</td></tr><tr><td class="l">Negociação "032700 - Empresa" em Pedido ERP</td><td>Pedido lançado direto na Omie, sem passar pelo RD</td><td>Nada a cadastrar: a negociação já vem com pedido, produtos e anotação. Acompanhe o faturamento</td></tr>
-      <tr><td class="l">Tarefa "Pedido NÃO criado na Omie"</td><td>Pedido recusado ou cliente fora da Omie</td><td>Corrigir o motivo e mover de novo para Pedido ERP</td></tr>
-      <tr><td class="l">Tarefa "Cliente inativo há mais de 180 dias"</td><td>Negociação em aberto sem interação há 180 dias</td><td>Retomar o contato ou encerrar a negociação</td></tr>
-      <tr><td class="l">Negociação "Contato Periódico - Curva A"</td><td>Empresa Curva A, a cada 30 dias</td><td rowspan="3">Fazer o contato de relacionamento. A negociação nasce em Qualificação e segue o funil normal</td></tr>
-      <tr><td class="l">Negociação "Contato Periódico - Curva B"</td><td>Empresa Curva B, a cada 90 dias</td></tr>
-      <tr><td class="l">Negociação "Contato Periódico - Curva C ou D"</td><td>Empresa Curva C ou D, a cada 180 dias</td></tr>
-    </table>
-    <p class="nota">A Curva (A, B, C ou D) é definida pela Oximag no cadastro da empresa. Empresa sem Curva não recebe contato periódico.</p>
+    <p class="label">Travas</p>
+    <h2 class="titulo">O que a automação<br><em>desfaz ou bloqueia.</em></h2>
+    <table class="tab-etapas"><tr><th>Se acontecer</th><th>A automação</th><th>O certo é</th></tr><tr><td class="l">Negociação com pedido ativo marcada como perdida</td><td>Reabre em até 2 minutos, anota e avisa o gestor</td><td>Cancelar o pedido na Omie</td></tr><tr><td class="l">Número do pedido alterado ou apagado</td><td>Volta o número oficial da Omie, anota e avisa o gestor</td><td>Falar com o gestor se o número precisar mudar</td></tr><tr><td class="l">CPF do Cliente preenchido e empresa vinculada</td><td>Não cria o pedido e devolve para Ganho - Inserir Produto com o motivo</td><td>Pessoa física: só CPF. Empresa: só empresa com CNPJ</td></tr><tr><td class="l">Item a Definir ou frete vazio em Pedido ERP</td><td>Não cria o pedido e devolve com o motivo</td><td>Produto real e Tipo de Frete antes de mover</td></tr></table>
   </div>
 </section>
 <section class="slide" data-titulo="Regras de ouro">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">12 · Regras de ouro</p>
+    <p class="label">Regras de ouro</p>
     <h2 class="titulo">O que fazer e<br><em>o que evitar.</em></h2>
     <div class="grid-2">
-      <div class="card ok"><h3>Faça</h3>
-        <ul class="lista">
-          <li>Mova a negociação sempre que a venda avançar: é o movimento que aciona a integração</li>
-          <li>Cadastre a empresa com CNPJ e busque antes de criar, para não duplicar</li><li>Pessoa física: preencha o CPF do Cliente e <strong>não vincule empresa</strong> à negociação</li>
-          <li>Busque o produto pelo código da Omie</li>
-          <li>Preencha o Tipo de Frete antes de Pedido ERP</li>
-          <li>Leia as anotações quando a negociação voltar de etapa</li>
-          <li>Recompra: crie uma nova negociação na empresa com os mesmos produtos e siga o funil até Pedido ERP</li>
-          <li>Conclua as tarefas registrando o que aconteceu</li>
-        </ul>
-      </div>
-      <div class="card red"><h3>Evite</h3>
-        <ul class="lista evite">
-          <li>Criar o pedido direto na Omie para uma negociação do RD: gera pedido duplicado</li>
-          <li>Apagar ou editar o número do pedido: a automação volta o número oficial da Omie e avisa o gestor</li>
-          <li>Mover manualmente para Pedido Faturado ou Pedido Cancelado</li>
-          <li>Marcar como perdida negociação com pedido na Omie: a automação reabre e avisa o gestor. Cancele o pedido na Omie</li><li>Vincular empresa em negociação de pessoa física: o pedido não é criado e a negociação volta para Ganho - Inserir Produto</li>
-          <li>Deixar Item a Definir e mover para Pedido ERP esperando que passe</li>
-          <li>Trocar o responsável depois do pedido criado sem avisar a equipe</li>
-        </ul>
-      </div>
+      <div class="card ok"><h3>Faça</h3><ul class="lista"><li>Mova a negociação sempre que a venda avançar: é o movimento que aciona a integração</li><li>Empresa com CNPJ, buscando antes de criar</li><li>Pessoa física: CPF do Cliente e nenhuma empresa vinculada</li><li>Busque o produto pelo código da Omie e preencha o Tipo de Frete</li><li>Leia as anotações quando a negociação voltar de etapa</li><li>Conclua as tarefas registrando o que aconteceu</li></ul></div>
+      <div class="card red"><h3>Evite</h3><ul class="lista evite"><li>Criar na Omie o pedido de uma negociação do RD: gera pedido duplicado</li><li>Editar ou apagar o número do pedido</li><li>Mover na mão para Pedido Faturado ou Pedido Cancelado</li><li>Marcar como perdida negociação com pedido na Omie</li><li>Mover para Pedido ERP com Item a Definir esperando que passe</li></ul></div>
     </div>
   </div>
 </section>
@@ -547,22 +510,14 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia do funil</span></div>
 
-    <p class="label">13 · Resumo</p>
+    <p class="label">Resumo</p>
     <h2 class="titulo">Quando cada automação roda<br><em>e com quem falar.</em></h2>
-    <table class="tab-etapas">
-      <tr><th>Automação</th><th>Quando roda</th><th>O que você vê no RD</th></tr>
-      <tr><td class="l">Cadastro pela Receita</td><td>Na hora, ao entrar em Qualificação</td><td>Empresa completa</td></tr>
-      <tr><td class="l">Pedido de venda</td><td>Na hora, ao entrar em Pedido ERP</td><td>Número do pedido, nome novo e anotação, ou a negociação de volta com o motivo</td></tr>
-      <tr><td class="l">Andamento do pedido</td><td>A cada 5 min (seg a sex, 7h às 19h) e a cada 15 min fora disso</td><td>Etapa do Pedido Omie, Pedido Faturado e Pedido Cancelado</td></tr>
-      <tr><td class="l">Pedidos lançados na Omie</td><td>A cada 1 min em horário comercial, a cada 15 min fora dele</td><td>Negociação nova em Pedido ERP, na empresa do pedido</td></tr><tr><td class="l">Produtos novos</td><td>A cada 1 min em horário comercial, a cada 15 min fora dele</td><td>Produto novo da Omie no catálogo</td></tr>
-      <tr><td class="l">Estoque</td><td>Todo dia às 6h, 12h e 18h</td><td>Campo Estoque do produto</td></tr>
-      <tr><td class="l">Inatividade e Curva</td><td>Todo dia pela manhã</td><td>Tarefas de inatividade e negociações de contato periódico</td></tr>
-    </table>
+    <table class="tab-etapas"><tr><th>Automação</th><th>Quando roda</th><th>O que você vê no RD</th></tr><tr><td class="l">Cadastro pela Receita</td><td>Na hora, ao entrar em Qualificação</td><td>Empresa completa</td></tr><tr><td class="l">Pedido de venda</td><td>Na hora, ao entrar em Pedido ERP</td><td>Número do pedido e anotação, ou a negociação de volta com o motivo</td></tr><tr><td class="l">Andamento do pedido</td><td>A cada 5 min em horário comercial, a cada 15 min fora</td><td>Etapa do Pedido Omie, Pedido Faturado e Pedido Cancelado</td></tr><tr><td class="l">Pedidos lançados na Omie</td><td>A cada 2 min em horário comercial, a cada 15 min fora</td><td>Negociação nova em Pedido ERP</td></tr><tr><td class="l">Produtos novos</td><td>A cada 2 min em horário comercial, a cada 15 min fora</td><td>Produto novo no catálogo</td></tr><tr><td class="l">Travas</td><td>A cada 2 min</td><td>Alteração desfeita, com anotação</td></tr><tr><td class="l">Produto a definir parado</td><td>De hora em hora, dias úteis</td><td>Tarefa para conferir o cadastro</td></tr><tr><td class="l">Estoque</td><td>Todo dia às 6h, 12h e 18h</td><td>Campo Estoque do produto</td></tr><tr><td class="l">Negociações paradas e Curva</td><td>Dias úteis às 8h e 8h30</td><td>E-mail de negociações paradas e negociações de contato periódico</td></tr></table>
     <div class="grid-2" style="margin-top:16px;">
       <div class="card lime"><h3>Dúvida sobre produto, cliente ou pedido</h3><p>Equipe interna da Oximag: cadastro de produto e cliente na Omie, condição de pagamento e alterações de pedido.</p></div>
       <div class="card"><h3>A automação não fez o que deveria</h3><p>Avise o gestor comercial com o nome da negociação. A Autz recebe um alerta automático de qualquer erro da integração.</p></div>
     </div>
-    <p class="nota" style="margin-top:18px;">© 2026 Autz Soluções Digitais Integradas · CNPJ 54.489.785/0001-37</p>
+    <p class="nota" style="margin-top:18px;">Horário comercial: segunda a sexta, das 7h às 19h. © 2026 Autz Soluções Digitais Integradas · CNPJ 54.489.785/0001-37</p>
   </div>
 </section>
 
