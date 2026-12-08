@@ -180,6 +180,21 @@ tr.tot td{font-weight:700; color:var(--white);}
 }
 *{font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0;}
 .card p.de{margin:6px 0 0; font-size:14px; color:var(--muted,#8aa); text-decoration:line-through;}
+
+.titulo-email{font-size:24px; margin-bottom:12px;}
+.grid-email{display:grid; grid-template-columns:1.55fr 1fr; gap:16px; align-items:start;}
+.card.email{padding:14px 18px;}
+.cab{display:flex; gap:10px; font-size:13px; padding:5px 0; border-bottom:1px solid var(--border-white);}
+.cab .k{flex:none; width:78px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); padding-top:2px;}
+.corpo{margin-top:10px; background:#fff; color:#1c2b2e; border-radius:10px; padding:12px 16px; font-size:12.5px; line-height:1.5;}
+.corpo p{margin:0 0 6px; color:#1c2b2e;}
+.corpo .tit{font-weight:800; font-size:15px; color:#0a5c3a; margin-bottom:8px;}
+.corpo .btn{display:inline-block; background:#1f9d55; color:#fff; font-weight:700; font-size:12px; padding:7px 14px; border-radius:6px; margin:4px 0 6px;}
+.corpo .apoio{font-size:11.5px; color:#55656a;}
+.corpo .dest{font-size:11px; color:#7a8a8e; margin:0;}
+.var{background:rgba(233,255,74,.18); color:inherit; border-radius:3px; padding:0 2px; font-family:ui-monospace,Menlo,monospace; font-size:.92em;}
+.corpo .var{background:#eef7c8;}
+@media (max-width:900px){ .grid-email{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -192,7 +207,7 @@ tr.tot td{font-weight:700; color:var(--white);}
       <div>
         <p class="label">Planejamento de e-mail marketing</p>
         <h1 class="titulo">Dezembro e janeiro<br><em>para trazer os orçamentos de volta.</em></h1>
-        <p class="lede">O que os números do RD mostram hoje, o calendário de e-mails dos dois meses, as landing pages e o que precisamos ajustar juntos para medir resultado.</p>
+        <p class="lede">O que os números do RD mostram hoje, o calendário dos dois meses, a copy de cada e-mail com o que a Vitally precisa validar e o que vamos ajustar juntos para medir resultado.</p>
         <div class="meta"><span>A/c: <strong>Isa, Bruno e Felipe · Vitally</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Dezembro de 2026</span></div>
         <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
       </div>
@@ -332,10 +347,210 @@ tr.tot td{font-weight:700; color:var(--white);}
   </div>
 </section>
 
+<section class="slide" data-titulo="E-mails 1 e 2: em aprovação">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">10 · E-mails 1 e 2 · já no sistema de aprovação</p>
+    <h2 class="titulo">Prontos com o layout do Felipe,<br><em>falta o ok da Vitally.</em></h2>
+    <div class="grid-2">
+      <div class="card ok"><div class="card-head"><h3>E-mail 1 · Orçamentos pendentes</h3><span class="pill amb">ter 09/12</span></div><p>Valores de 2026 antes do reajuste de 2027.<br>Botão "Quero retomar meu orçamento".</p><p class="nota"><a href="https://pages.autz.com.br/vitally-email-orcamentos-pendentes-08-12-2026/" target="_blank">Ver o e-mail</a></p></div>
+      <div class="card ok"><div class="card-head"><h3>E-mail 2 · Resgate de clientes +5% OFF</h3><span class="pill amb">qui 11/12</span></div><p>5% extra sobre as ofertas, válido até 23/12.<br>Botão "Quero usar meus 5% OFF".</p><p class="nota"><a href="https://pages.autz.com.br/vitally-email-resgate-clientes-08-12-2026/" target="_blank">Ver o e-mail</a></p></div>
+    </div>
+    <div class="card amb" style="margin-top:14px;"><h3>Para validar</h3><ul class="lista"><li>Aprovar os dois no sistema de aprovação</li><li>A restrição "não válido para cardio e acessórios" entra no e-mail 2?</li><li>"Compraram antigamente" já tira quem comprou nos últimos 2 meses?</li><li>Qual campo ou tag marca quem pediu orçamento e não fechou?</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 3: Natal Vitally">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 3 · ter 16/12</p>
+    <h2 class="titulo titulo-email">Natal Vitally</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>🎄 Natal Vitally: o combo para equipar sua academia até 23/12</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>10 equipamentos e 300 kg de anilhas em condição especial de Natal.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Academia e studio (base engajada + leads de 2026)</span></div>
+        <div class="corpo"><p class="tit">Comece 2027 com a academia equipada</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Até 23/12, o Natal Vitally tem condições especiais em modelos das linhas Start I, Start II e Start III.</p><p>O destaque é o <b>Combo Start I Closed</b>: 10 equipamentos e 300 kg de anilhas, em até 12x.</p><p>Quem fecha agora garante a fabricação para começar o ano equipado, justamente quando as matrículas sobem.</p><span class="btn">Quero o combo de Natal</span><p class="apoio">Condição válida até 23/12 nos modelos participantes. Frete à parte.</p><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Quero saber do combo de Natal Vitally&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Podemos colocar preço no e-mail (R$ 81.110 ou 12x de R$ 7.975,81) ou só &quot;em até 12x&quot;?</li><li>Quais modelos participam e se há limite de estoque.</li><li>Prazo de fabricação e entrega para quem fecha agora.</li><li>Foto do combo para o banner.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 4: Lembrete +5% OFF">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 4 · qui 18/12</p>
+    <h2 class="titulo titulo-email">Lembrete +5% OFF</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>⏳ <span class="var">*|PRIMEIRO_NOME|*</span>, seus +5% OFF de cliente vão até 23/12</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Faltam poucos dias para usar o desconto extra sobre as ofertas.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Quem recebeu o Resgate +5% e não clicou</span></div>
+        <div class="corpo"><p class="tit">Seu desconto de cliente ainda está aqui</p><p>Oi, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Passando para lembrar: como cliente Vitally, você tem <b>5% de desconto extra sobre os preços promocionais</b> até 23/12.</p><p>Se tem algum equipamento na sua lista para ampliar ou renovar o espaço, este é o momento.</p><span class="btn">Quero usar meus 5% OFF</span><p class="apoio">Válido até 23/12.</p><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Sou cliente Vitally e quero usar meus 5% OFF&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>A restrição da arte (&quot;não válido para cardio e acessórios&quot;, &quot;clientes sem orçamento recente&quot;) entra aqui?</li><li>Mesmo número de WhatsApp do e-mail de Resgate.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 5: Último dia">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 5 · seg 22/12</p>
+    <h2 class="titulo titulo-email">Último dia</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>Último dia amanhã: as condições de Natal terminam em 23/12</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Depois disso, as condições voltam ao normal.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Quem abriu o e-mail 3 ou o 4 e não clicou</span></div>
+        <div class="corpo"><p class="tit">Amanhã é o último dia</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Amanhã, 23/12, terminam as condições do Natal Vitally e os 5% extras para clientes.</p><p>Se o seu projeto está para sair, fale com um consultor hoje e garanta a condição antes do fim.</p><span class="btn">Falar com um consultor</span><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Quero aproveitar as condições de Natal antes de 23/12&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>O comercial atende em 22 e 23/12? Até que horas?</li><li>Depois de 23/12, os preços voltam ao normal ou já entram com reajuste?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 6: Academia pronta para 2027">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 6 · ter 06/01</p>
+    <h2 class="titulo titulo-email">Academia pronta para 2027</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>2027 começou: sua academia está pronta para o pico de matrículas?</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Um checklist rápido antes de equipar ou ampliar.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Academia e studio</span></div>
+        <div class="corpo"><p class="tit">Sua academia pronta para o pico do ano</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Começo de ano é quando mais gente decide treinar. Antes de equipar ou ampliar, vale passar por 4 pontos:</p><p><b>1.</b> Mix de aparelhos para o seu público.<br><b>2.</b> Espaço e circulação (dá para ver no projeto 3D).<br><b>3.</b> Prazo de fabricação e entrega.<br><b>4.</b> O que trocar e o que manter.</p><p>Nossos consultores ajudam a montar isso com você.</p><span class="btn">Quero montar meu projeto</span><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Quero montar o projeto da minha academia para 2027&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Prazo médio de fabricação e entrega em janeiro, para citar no e-mail.</li><li>A fábrica e o comercial voltam quando? O e-mail sai em 06/01.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 7: Catálogo 2027">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 7 · qui 08/01</p>
+    <h2 class="titulo titulo-email">Catálogo 2027</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>📘 Catálogo Vitally 2027: +300 produtos em 6 linhas</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Todos os equipamentos, com laudo biomecânico e projeto 3D.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Base engajada geral</span></div>
+        <div class="corpo"><p class="tit">O Catálogo 2027 chegou</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>O novo catálogo da Vitally reúne mais de 300 produtos em 6 linhas, com os lançamentos da linha LS.</p><p>São mais de 40 anos de fábrica e mais de 26 mil academias equipadas no Brasil.</p><p>Baixe, escolha com calma e chame um consultor quando quiser montar o seu projeto.</p><span class="btn">Baixar o catálogo</span><p class="dest">Botão leva para: PDF do Catálogo 2027 (ou landing page de janeiro)</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Link do PDF do Catálogo 2027 atualizado, com os lançamentos LS.</li><li>Os números seguem valendo: +300 produtos, 6 linhas, +26 mil academias, +40 anos.</li><li>O rascunho de outubro no RD pode ser descartado?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 8: Projeto 3D">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 8 · ter 13/01</p>
+    <h2 class="titulo titulo-email">Projeto 3D</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b><span class="var">*|PRIMEIRO_NOME|*</span>, quer ver sua academia pronta antes de fechar?</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>A gente monta o projeto 3D do seu espaço com os equipamentos do orçamento.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Orçamento enviado e Previsão (2 a 6 meses)</span></div>
+        <div class="corpo"><p class="tit">Veja como vai ficar antes de decidir</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Escolher equipamento fica mais fácil quando você vê o espaço pronto.</p><p>Com as medidas do seu espaço, nosso time monta o <b>projeto 3D</b> com os equipamentos do seu orçamento: posição de cada aparelho, circulação e áreas de treino.</p><p>É só mandar as medidas para o consultor.</p><span class="btn">Quero meu projeto 3D</span><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Quero o projeto 3D do meu orçamento&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>O projeto 3D é sem custo para todos?</li><li>Em quantos dias o 3D fica pronto?</li><li>O que o cliente precisa mandar: planta, medidas, fotos?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 9: Quem já equipou">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 9 · qui 15/01</p>
+    <h2 class="titulo titulo-email">Quem já equipou</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>De Itapemirim (ES) a Bom Conselho (PE): quem já equipou com a Vitally</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Mais de 26 mil academias equipadas. Veja o que dizem nossos clientes.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Academia, studio e condomínio</span></div>
+        <div class="corpo"><p class="tit">Quem equipou, conta</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>A melhor forma de saber como é equipar com a Vitally é ouvir quem já fez.</p><p>Separamos depoimentos de clientes de diferentes estados, como o Gabriel, de Itapemirim (ES), e o Mabio, de Bom Conselho (PE).</p><p>São mais de 26 mil academias equipadas pelo Brasil.</p><span class="btn">Ver os depoimentos</span><p class="apoio">Botão secundário: falar com um consultor.</p><p class="dest">Botão leva para: Vídeos de depoimento no YouTube da Vitally</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Podemos usar os nomes e as cidades dos clientes?</li><li>Links dos vídeos que preferem destacar.</li><li>Tem depoimento de studio ou condomínio para incluir?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 10: Condomínio e clube">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 10 · ter 20/01</p>
+    <h2 class="titulo titulo-email">Condomínio e clube</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>A academia do condomínio que os moradores realmente usam</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Equipamento que dura, seguro para quem treina sozinho e fácil de manter.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Condomínio e clube</span></div>
+        <div class="corpo"><p class="tit">Academia de condomínio é outro projeto</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Na academia do condomínio, muita gente treina sem professor. Por isso o equipamento precisa ser seguro, intuitivo e durar anos com uso de todos.</p><p>A Vitally fabrica no Brasil, com laudo biomecânico, e monta o projeto 3D do espaço para apresentar ao síndico e aos moradores.</p><span class="btn">Quero um projeto para o condomínio</span><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Quero um projeto de academia para o condomínio&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Qual linha a Vitally recomenda para condomínio?</li><li>Podemos citar condomínios já atendidos, com foto?</li><li>Como funciona a reposição de peças para condomínio?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 11: 2 exercícios em 1">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 11 · qui 22/01</p>
+    <h2 class="titulo titulo-email">2 exercícios em 1</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>2 exercícios em 1 aparelho: mais treino no mesmo espaço</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Equipamentos que fazem dois movimentos e os lançamentos da linha LS.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Studio e espaços menores</span></div>
+        <div class="corpo"><p class="tit">Mais exercícios, menos metro quadrado</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Em studio e espaço pequeno, cada metro conta. Alguns equipamentos Vitally fazem dois exercícios em um, como a Flexo Extensora Start II.</p><p>E a linha LS chegou com novidades para glúteo e pernas: Glúteo Horizontal Guiado, Elevação Pélvica 2D e Squat Basic.</p><span class="btn">Ver os equipamentos</span><p class="dest">Botão leva para: Página dos equipamentos no site (ou WhatsApp)</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Lista exata dos equipamentos 2 em 1 que podemos citar.</li><li>Link da página de cada equipamento ou da linha LS.</li><li>Fotos dos aparelhos para o e-mail.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 12: Garantia e assistência">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 12 · ter 27/01</p>
+    <h2 class="titulo titulo-email">Garantia e assistência</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b>Como funciona a garantia e a assistência da Vitally</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Do pedido à montagem: o que acontece depois que você fecha.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Orçamento enviado e Previsão</span></div>
+        <div class="corpo"><p class="tit">Depois da compra, a gente continua junto</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Antes de fechar, é normal querer saber o que acontece depois. Aqui está:</p><p><b>Garantia:</b> [prazo e o que cobre]<br><b>Entrega e montagem:</b> [como funciona e quem monta]<br><b>Peças de reposição:</b> [prazo]<br><b>Assistência técnica:</b> [como acionar]</p><p>Ficou alguma dúvida? Fale com a gente.</p><span class="btn">Tirar minhas dúvidas</span><p class="dest">Botão leva para: WhatsApp (17) 99756-3324 com mensagem pronta: &quot;Quero entender a garantia e a assistência&quot;</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Todos os dados entre colchetes. Este é o e-mail que mais depende da Vitally.</li><li>Existe um canal próprio de pós-venda ou é o mesmo WhatsApp?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="E-mail 13: Seu projeto ainda está de pé?">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
+    <p class="label">E-mail 13 · qui 29/01</p>
+    <h2 class="titulo titulo-email">Seu projeto ainda está de pé?</h2>
+    <div class="grid-email">
+      <div class="card email">
+        <div class="cab"><span class="k">Assunto</span><b><span class="var">*|PRIMEIRO_NOME|*</span>, seu projeto de academia ainda está de pé?</b></div>
+        <div class="cab"><span class="k">Pré-header</span><span>Uma pergunta rápida, com resposta de 1 clique.</span></div>
+        <div class="cab"><span class="k">Público</span><span>Perdidos por "não responde" nos últimos 90 dias (sem "entrou por engano" e duplicados)</span></div>
+        <div class="corpo"><p class="tit">(e-mail só texto, sem banner)</p><p>Olá, <span class="var">*|PRIMEIRO_NOME|*</span>!</p><p>Há um tempo você falou com a Vitally sobre equipar um espaço e a conversa parou por aqui.</p><p>Para não te mandar o que não faz sentido, conta para a gente como está o projeto:</p><p>→ Quero retomar agora<br>→ Ainda vai acontecer, mais para frente<br>→ Não vou seguir</p><span class="btn">(3 links de resposta)</span><p class="dest">Botão leva para: Cada link marca o contato no RD e move o negócio no CRM</p></div>
+      </div>
+      <div class="card amb"><h3>Para validar</h3><ul class="lista"><li>Quem assina: um consultor pelo nome ou Equipe Vitally Fitness?</li><li>O que o comercial faz com cada resposta (retomar, previsão, perdido)?</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-titulo="Ajustes de operação">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
-    <p class="label">10 · Ajustes de operação</p>
+    <p class="label">11 · Ajustes de operação</p>
     <h2 class="titulo">Sem estes ajustes,<br><em>o e-mail não aparece no resultado.</em></h2>
     <div class="grid-2">
       <div class="card lime"><div class="card-head"><h3>Com a Autz</h3><span class="pill lime">Autz</span></div><ul class="lista"><li>Religar a cadência de follow (D0 a D30)</li><li>Limpar bounce antes do primeiro envio grande</li><li>Preencher origem e segmento do negócio</li><li>Fechar os 86 negócios em "Lead Perdido" ainda abertos</li><li>Criar a segmentação de orçamento não fechado</li></ul></div>
@@ -344,22 +559,23 @@ tr.tot td{font-weight:700; color:var(--white);}
   </div>
 </section>
 
-<section class="slide" data-titulo="Para validar">
+<section class="slide" data-titulo="Validações gerais">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
-    <p class="label">11 · Para validar hoje</p>
-    <h2 class="titulo">8 respostas<br><em>que destravam o calendário.</em></h2>
+    <p class="label">12 · Validações gerais</p>
+    <h2 class="titulo">4 respostas que valem<br><em>para todos os e-mails.</em></h2>
     <div class="grid-2">
-      <div class="card amb"><ul class="lista"><li><strong>Reajuste 2027:</strong> é real? Quanto e a partir de quando?</li><li><strong>Ano de fundação:</strong> 1978, 1984 ou 1986? Os materiais divergem.</li><li><strong>WhatsApp do botão:</strong> Atendimento <span style="white-space:nowrap">(99756-3324)</span> ou Vendas <span style="white-space:nowrap">(99641-8917)</span>?</li><li><strong>+5% OFF:</strong> a restrição de cardio e acessórios entra no texto?</li></ul></div>
-      <div class="card amb"><ul class="lista"><li><strong>"Compraram antigamente":</strong> já tira quem comprou nos últimos 2 meses?</li><li><strong>Natal Vitally:</strong> quais produtos e condições usamos no e-mail? Há estoque?</li><li><strong>Garantia:</strong> o que podemos prometer por escrito?</li><li><strong>Janeiro:</strong> tem lançamento, feira ou evento para encaixar?</li></ul></div>
+      <div class="card amb"><ul class="lista"><li><strong>Reajuste 2027:</strong> é real? Quanto e a partir de quando?</li><li><strong>Ano de fundação:</strong> 1978, 1984 ou 1986? Os materiais divergem.</li></ul></div>
+      <div class="card amb"><ul class="lista"><li><strong>WhatsApp do botão:</strong> Atendimento <span style="white-space:nowrap">(99756-3324)</span> ou Vendas <span style="white-space:nowrap">(99641-8917)</span>?</li><li><strong>Janeiro:</strong> tem lançamento, feira ou evento para encaixar no calendário?</li></ul></div>
     </div>
+    <p class="nota">As validações de cada e-mail estão no slide dele. Com as respostas, a Autz fecha a copy, monta o layout e sobe tudo no sistema de aprovação.</p>
   </div>
 </section>
 
 <section class="slide" data-titulo="Como vamos medir">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Vitally · Planejamento</span></div>
-    <p class="label">12 · Como vamos medir</p>
+    <p class="label">13 · Como vamos medir</p>
     <h2 class="titulo">Do e-mail<br><em>até a venda no CRM.</em></h2>
     <div class="etapas">
       <div class="etp auto"><div class="bola">1</div><h3>Entrega</h3><p>Bounce e spam baixos para proteger a base.</p><span class="quem">RD Marketing</span></div>
@@ -377,7 +593,7 @@ tr.tot td{font-weight:700; color:var(--white);}
     <p class="label">Próximos passos</p>
     <h2 class="titulo">Esta semana,<br><em>o calendário começa a rodar.</em></h2>
     <div class="fluxo">
-      <div class="passo"><p class="t">Hoje</p><p>Respondemos as 8 validações juntos.</p></div>
+      <div class="passo"><p class="t">Hoje</p><p>Respondemos as validações gerais e de cada e-mail.</p></div>
       <span class="seta">→</span>
       <div class="passo"><p class="t">Vitally</p><p>Aprova os 2 e-mails que já estão no sistema.</p></div>
       <span class="seta">→</span>
