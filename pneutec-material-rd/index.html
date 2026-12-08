@@ -324,7 +324,7 @@ tr.tot td{font-weight:700; color:var(--white);}
     <div class="fluxo">
       <div class="passo"><span class="num">1</span><span class="onde crm">CRM</span><h3>Contato novo</h3><p>Lead, ligação ou visita vira negociação no RD Station CRM.</p></div>
       <div class="seta" aria-hidden="true">→</div>
-      <div class="passo"><span class="num">2</span><span class="onde erp">JUNSOFT</span><h3>Já é cliente?</h3><p>Consulta pelo CNPJ e traz cadastro, tabela de preço, crédito e histórico.</p></div>
+      <div class="passo"><span class="num">2</span><span class="onde erp">JUNSOFT</span><h3>Já é cliente?</h3><p>Consulta pelo CNPJ e traz cadastro, vendedor da carteira e histórico de notas.</p></div>
       <div class="seta" aria-hidden="true">→</div>
       <div class="passo"><span class="num">3</span><span class="onde crm">CRM</span><h3>Negociação</h3><p>Vendedor monta a proposta com os produtos e o preço da tabela do cliente.</p></div>
       <div class="seta" aria-hidden="true">→</div>
@@ -334,7 +334,7 @@ tr.tot td{font-weight:700; color:var(--white);}
       <div class="seta" aria-hidden="true">→</div>
       <div class="passo"><span class="num">6</span><span class="onde erp">JUNSOFT</span><h3>Faturou</h3><p>Status e valor voltam ao CRM e o pedido entra no funil de pós-venda.</p></div>
     </div>
-    <p class="nota"><strong>Depende da API do Junsoft.</strong> O Danilo está avaliando a documentação. Fechamos o desenho final em cima do que ela libera e, se algum dado não estiver na API, propomos alternativa por escrito (por exemplo, um banco espelho que o Junsoft disponibilize).</p>
+    <p class="nota"><strong>Conferido com a API do Junsoft (v1.3.0).</strong> Cliente, pedido, faturamento, coleta e histórico de notas estão na API. Limite e saldo de crédito não estão: dependem do Junsoft liberar o dado (endpoint ou banco espelho).</p>
   </div>
 </section>
 
@@ -345,11 +345,11 @@ tr.tot td{font-weight:700; color:var(--white);}
     <h2 class="titulo">O CRM cobra o processo,<br><em>não o gestor.</em></h2>
     <div class="grid-3">
       <div class="card"><p class="n">ALÇADA DE DESCONTO</p><h3>Limite por cliente</h3><p>Cada cliente tem sua alçada. Passou do limite, o gestor recebe o aviso e a negociação volta de etapa até a aprovação.</p></div>
-      <div class="card"><p class="n">CRÉDITO</p><h3>Aviso antes do pedido</h3><p>Limite e saldo em aberto do Junsoft aparecem na negociação. Perto do limite, o vendedor vê antes de enviar.</p></div>
+      <div class="card"><p class="n">CRÉDITO</p><h3>Aviso antes do pedido</h3><p>Coleta bloqueada por crédito no Junsoft volta para o CRM. Limite e saldo em aberto não estão na API: aparecem na negociação quando o Junsoft liberar.</p></div>
       <div class="card"><p class="n">180 DIAS SEM COMPRAR</p><h3>Tarefa para o representante</h3><p>Cliente curva A, B ou C parado há 180 dias abre tarefa de visita para quem cuida da carteira.</p></div>
       <div class="card"><p class="n">PÓS-VENDA</p><h3>Funil novo</h3><p>Pedido faturado abre o card: contato depois da entrega, avaliação do serviço e previsão da próxima recapagem.</p></div>
       <div class="card"><p class="n">VISITAS E LIGAÇÕES</p><h3>Tudo registrado</h3><p>Visita e ligação ficam no histórico do cliente, pelo computador ou pelo app do celular.</p></div>
-      <div class="card"><p class="n">COMISSÃO</p><h3>As regras reais da Pneutec</h3><p>Tabela, produto, volume, RCA e vendedor. Calculada no painel, já que o Junsoft só faz faturamento x 3%.</p></div>
+      <div class="card"><p class="n">COMISSÃO</p><h3>As regras reais da Pneutec</h3><p>Tabela, produto, volume, RCA e vendedor. Calculada pela AUTZ a partir das notas do Junsoft, que só guarda o percentual do item.</p></div>
     </div>
   </div>
 </section>
@@ -421,16 +421,18 @@ tr.tot td{font-weight:700; color:var(--white);}
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Pneutec · RD Station + Junsoft</span></div>
     <p class="label">07 · O que será entregue · 2 de 2</p>
-    <h2 class="titulo">Integração com o Junsoft:<br><em>entregue no que a API liberar.</em></h2>
+    <h2 class="titulo">Integração com o Junsoft:<br><em>conferida com a documentação da API.</em></h2>
     <div class="table-scroll"><table class="entrega">
       <tr><th>Item</th><th>O que faz</th><th>Situação</th></tr>
-      <tr><td class="l">Consulta de cliente</td><td>Contato novo verifica no ERP se já é cliente e traz o cadastro</td><td><span class="st wa">Depende da API</span></td></tr>
-      <tr><td class="l">Tabela de preço</td><td>Preço da tabela do cliente na negociação</td><td><span class="st wa">Depende da API</span></td></tr>
-      <tr><td class="l">Pedido de venda</td><td>Negociação ganha vira pedido no Junsoft</td><td><span class="st wa">Depende da API</span></td></tr>
-      <tr><td class="l">Faturamento e crédito</td><td>Status, valor faturado, limite e saldo voltam para o CRM e o painel</td><td><span class="st wa">Depende da API</span></td></tr>
-      <tr><td class="l">Alerta de 180 dias</td><td>Usa a data do último pedido no ERP para abrir a tarefa</td><td><span class="st wa">Depende da API</span></td></tr>
+      <tr><td class="l">Consulta de cliente</td><td>Contato novo verifica no ERP se já é cliente e traz o cadastro e a carteira</td><td><span class="st ok">Coberto pela API</span></td></tr>
+      <tr><td class="l">Tabela de preço</td><td>Preço da tabela do cliente na negociação</td><td><span class="st ok">Coberto pela API</span></td></tr>
+      <tr><td class="l">Pedido de venda</td><td>Negociação ganha vira pedido no Junsoft, com desconto por item. Alçada conferida no CRM antes do envio</td><td><span class="st ok">Coberto pela API</span></td></tr>
+      <tr><td class="l">Faturamento</td><td>Status do pedido, nota emitida e cancelada voltam para o CRM e o painel</td><td><span class="st ok">Coberto pela API</span></td></tr>
+      <tr><td class="l">Coleta de pneus</td><td>Coleta criada, bloqueada e liberada aparece no CRM</td><td><span class="st ok">Coberto pela API</span></td></tr>
+      <tr><td class="l">Alerta de 180 dias</td><td>Usa a data da última nota no ERP para abrir a tarefa</td><td><span class="st ok">Coberto pela API</span></td></tr>
+      <tr><td class="l">Limite e saldo de crédito</td><td>Limite do cliente e títulos em aberto na negociação e no painel</td><td><span class="st wa">Depende do Junsoft</span></td></tr>
     </table></div>
-    <p class="nota"><strong>Nosso compromisso:</strong> depois de ler a documentação do Junsoft junto com o Danilo, entregamos por escrito o que entra, o que fica de fora e a alternativa para cada item. Fora do escopo: licenças RD Station (proposta da RD) e mudanças no próprio Junsoft.</p>
+    <p class="nota"><strong>Nosso compromisso:</strong> o que não está na API fica marcado e ganha alternativa por escrito. Para começar, o Junsoft emite o token de acesso por filial e confirma a licença do módulo de API. Fora do escopo: licenças RD Station (proposta da RD) e mudanças no próprio Junsoft.</p>
   </div>
 </section>
 
@@ -443,10 +445,10 @@ tr.tot td{font-weight:700; color:var(--white);}
       <div class="reu"><p class="n">SEMANA 1</p><h3>Kickoff e processo</h3><ul><li>Acessos e processo comercial</li><li>Regras de alçada e comissão</li></ul></div>
       <div class="reu"><p class="n">SEMANA 2</p><h3>CRM configurado</h3><ul><li>Funis, campos e produtos</li><li>Time e app no celular</li></ul><span class="tag">Em uso</span></div>
       <div class="reu"><p class="n">SEMANA 3</p><h3>Integração Junsoft</h3><ul><li>Cliente e tabela de preço</li><li>Pedido de venda</li></ul></div>
-      <div class="reu"><p class="n">SEMANA 4</p><h3>Retorno do ERP</h3><ul><li>Faturamento e crédito</li><li>Alerta de 180 dias e pós-venda</li></ul></div>
+      <div class="reu"><p class="n">SEMANA 4</p><h3>Retorno do ERP</h3><ul><li>Faturamento e coleta</li><li>Alerta de 180 dias e pós-venda</li></ul></div>
       <div class="reu"><p class="n">SEMANA 5</p><h3>Painel e treinamento</h3><ul><li>Painel do diretor no ar</li><li>Treinamento operacional e gerencial</li></ul></div>
     </div>
-    <p class="nota">As semanas 3 e 4 dependem da API do Junsoft estar validada e liberada. Depois da entrega, 30 dias de acompanhamento no grupo com o time AUTZ.</p>
+    <p class="nota">As semanas 3 e 4 dependem do token da API por filial e da licença do módulo, emitidos pelo Junsoft. Depois da entrega, 30 dias de acompanhamento no grupo com o time AUTZ.</p>
   </div>
 </section>
 
