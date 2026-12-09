@@ -242,7 +242,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <div class="capa-grid">
       <div>
-        <p class="label">Middleware RD Vendas + Protheus · versão 2.1</p>
+        <p class="label">Middleware RD Vendas + Protheus · versão 2.2</p>
         <h1 class="titulo">Do produto no negócio<br>à proposta com <em>todas as parcelas</em>.</h1>
         <p class="lede">Guia da equipe comercial da Delav: o que o vendedor faz em cada etapa do RD Vendas e o que o sistema faz sozinho, do cadastro da empresa pelo CNPJ e da conferência da carteira no Protheus ao preço da tabela e à simulação de financiamento.</p>
         <div class="meta"><span>Cliente: <strong>Delav</strong></span><span>Preparado por: <strong>AUTZ</strong></span><span>Atualizado em: <strong>8 de dezembro de 2026</strong></span></div>
@@ -271,7 +271,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <div class="card"><h3>Preço em cada produto</h3><p>O preço à vista da tabela do vendedor é gravado em cada produto do negócio, e o total da negociação acompanha.</p></div>
       <div class="card"><h3>Catálogo sempre igual ao Protheus</h3><p>Todo dia às 3h os produtos do RD Vendas são conferidos com o Protheus: entram os novos, saem os que deixaram de ser vendidos.</p></div>
     </div>
-    <div class="card lime" style="margin-top:14px;"><div class="card-head"><h3>Trava também por CPF</h3><span class="pill lime">Novo 08/12</span></div><p>Cliente pessoa física: sem empresa no negócio, a carteira é conferida pelo campo CPF do negócio, com as mesmas regras do CNPJ. O campo de reconferência agora se chama "Conferir Doc Novamente".</p></div>
+    <div class="card lime" style="margin-top:14px;"><div class="card-head"><h3>Trava também por CPF</h3><span class="pill lime">Novo 08/12</span></div><p>Cliente pessoa física: a carteira também é conferida pelo campo CPF do negócio, com as mesmas regras do CNPJ. Se o negócio tiver empresa e CPF, os dois são conferidos. O campo de reconferência agora se chama "Conferir Doc Novamente".</p></div>
   </div>
 </section>
 <section class="slide" data-titulo="Visão geral">
@@ -406,40 +406,41 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Trava de carteira <span class="badge-novo">NOVO</span></p>
     <h2 class="titulo">Cada negócio é conferido com a <em>carteira do Protheus</em></h2>
-    <p class="lede">Quando um negócio é criado ou alterado, o sistema primeiro confere se o CNPJ da empresa está ativo na Receita e depois pergunta ao Protheus de quem é o cliente, usando o <strong>CNPJ da empresa</strong> do negócio (ou, sem empresa, o <strong>CPF do negócio</strong>) e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
+    <p class="lede">Quando um negócio é criado ou alterado, o sistema primeiro confere se o CNPJ da empresa está ativo na Receita e depois pergunta ao Protheus de quem é o cliente, usando o <strong>CNPJ da empresa</strong> e o <strong>CPF do negócio</strong> (os dois, quando o negócio tiver os dois) e o e-mail do responsável no RD Vendas. Vale para <strong>todos os funis e todas as etapas</strong>.</p>
     <div class="table-scroll"><table class="res">
       <tr><th>O que o Protheus responde</th><th>O que acontece no negócio</th><th>Campo "Carteira conferida"</th></tr>
       <tr><td class="l">CNPJ inativo na Receita (baixado, inapto, suspenso ou nulo)</td><td><span class="no-t">Negócio marcado como perdido</span>, motivo "CNPJ inativo na Receita", anotação e e-mail ao gestor. É conferido antes da carteira</td><td>CNPJ inativo (situação)</td></tr>
-      <tr><td class="l">Cliente é de outro representante</td><td><span class="no-t">Negócio marcado como perdido</span>, anotação e e-mail ao gestor</td><td>Bloqueado</td></tr>
+      <tr><td class="l">Cliente é de outro representante (pelo CNPJ ou pelo CPF)</td><td><span class="no-t">Negócio marcado como perdido</span>, anotação e e-mail ao gestor</td><td>Bloqueado (CNPJ) ou Bloqueado (CPF)</td></tr>
       <tr><td class="l">Cliente é do próprio vendedor</td><td><span class="ok-t">Segue normal</span>. Se a empresa estiver sem "Vendedor - Delav", o nome do vendedor é gravado nela</td><td>Cliente do representante</td></tr>
       <tr><td class="l">Cliente ainda não está no Protheus</td><td><span class="ok-t">Segue normal</span>, é um cliente novo</td><td>Cliente livre</td></tr>
       <tr><td class="l">Vendedor sem código no Protheus</td><td>Segue normal, com anotação pedindo o cadastro do vendedor</td><td>Não conferido</td></tr>
-      <tr><td class="l">CPF do negócio inválido (dígitos não conferem)</td><td>Segue normal, com anotação pedindo para corrigir o CPF</td><td>CPF inválido</td></tr>
+      <tr><td class="l">CPF do negócio inválido (dígitos não conferem)</td><td>Segue normal, com anotação pedindo para corrigir o CPF. Se houver empresa, o CNPJ é conferido normalmente</td><td>CPF inválido</td></tr>
       <tr><td class="l">Sem empresa e sem CPF no negócio</td><td>Segue normal, com anotação pedindo o CNPJ ou o CPF</td><td>Sem documento</td></tr>
     </table></div>
-    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela roda de novo sozinha se mudar o CNPJ, o CPF ou o responsável do negócio, ou quando a consulta do CNPJ da empresa terminar. Para forçar sem mexer no negócio, marque <span class="campo">Conferir Doc Novamente</span> = Sim. <strong>Testado em 30/11/2026 com CNPJ (8 de 8 travados, 2 de 2 CNPJ baixados encerrados) e em 08/12/2026 com 5 CPFs reais de clientes.</strong> Se o negócio for criado antes de a consulta do CNPJ terminar, ele é conferido de novo assim que a Receita devolver a situação.</p>
+    <p class="nota">A conferência acontece uma vez por documento e responsável. Ela roda de novo sozinha se mudar o CNPJ, o CPF ou o responsável do negócio, ou quando a consulta do CNPJ da empresa terminar. Para forçar sem mexer no negócio, marque <span class="campo">Conferir Doc Novamente</span> = Sim. <strong>Testado em 30/11/2026 com CNPJ (8 de 8 travados, 2 de 2 CNPJ baixados encerrados), em 08/12/2026 com 5 CPFs reais e em 09/12/2026 com 19 casos de CNPJ, CPF e os dois juntos, todos com o resultado esperado.</strong> Se o negócio for criado antes de a consulta do CNPJ terminar, ele é conferido de novo assim que a Receita devolver a situação.</p>
   </div>
 </section>
 <section class="slide" data-titulo="Cliente pessoa física">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Trava · Cliente pessoa física <span class="badge-novo">NOVO</span></p>
-    <h2 class="titulo">Sem empresa, a trava confere pelo <em>CPF do negócio</em></h2>
-    <p class="lede">Para cliente pessoa física, não vincule empresa: preencha o campo <span class="campo">CPF</span> do próprio negócio, só com números. O CNPJ é obrigatório no cadastro de empresa, por isso pessoa física fica sem empresa. A trava sempre usa <strong>um documento só</strong>, nesta ordem:</p>
+    <h2 class="titulo">A trava confere também o <em>CPF do negócio</em></h2>
+    <p class="lede">Para cliente pessoa física, preencha o campo <span class="campo">CPF</span> do próprio negócio, só com números. Se o negócio também tiver empresa com CNPJ, a trava confere <strong>os dois documentos</strong> e bloqueia se <strong>qualquer um</strong> for de cliente de outro representante.</p>
     <div class="table-scroll"><table class="res">
       <tr><th>Como o negócio está</th><th>Documento conferido</th><th>Resultado</th></tr>
       <tr><td class="l">Empresa com CNPJ, CPF vazio</td><td>CNPJ da empresa</td><td><span class="ok-t">Normal</span>, como sempre foi</td></tr>
-      <tr><td class="l">Empresa com CNPJ <strong>e</strong> CPF preenchido</td><td>CNPJ da empresa</td><td>O CPF é <strong>ignorado</strong>. Não dá erro, mas se o CPF for de cliente de outro representante o negócio não é travado</td></tr>
+      <tr><td class="l">Empresa com CNPJ <strong>e</strong> CPF preenchido</td><td>CNPJ da empresa <strong>e</strong> CPF do negócio</td><td><span class="ok-t">Segue normal</span> se os dois forem do representante ou livres. <span class="no-t">Perdido</span> se o CNPJ <strong>ou</strong> o CPF for de outro representante</td></tr>
+      <tr><td class="l">Empresa com CNPJ e CPF com dígito errado</td><td>CNPJ da empresa</td><td>CNPJ conferido normalmente. Se ele não travar, o negócio <strong>segue aberto</strong> com a anotação "CPF inválido": corrija o CPF ou apague, se o cliente for só a empresa</td></tr>
       <tr><td class="l">Empresa com CNPJ inativo e CPF preenchido</td><td>CNPJ da empresa</td><td><span class="no-t">Perdido</span> por "CNPJ inativo na Receita", mesmo com CPF</td></tr>
       <tr><td class="l">Sem empresa, CPF válido</td><td>CPF do negócio</td><td><span class="ok-t">Conferido</span>: do representante, livre ou <span class="no-t">bloqueado</span>, igual ao CNPJ</td></tr>
       <tr><td class="l">Sem empresa, CPF com dígito errado</td><td>Nenhum</td><td>Anotação "CPF inválido"; ao corrigir, confere sozinho</td></tr>
       <tr><td class="l">Sem empresa e sem CPF (ou CPF só no contato)</td><td>Nenhum</td><td>Anotação "Negociação sem documento"; ao preencher, confere sozinho</td></tr>
     </table></div>
     <div class="grid-2" style="margin-top:14px;">
-      <div class="card"><h3>Zeros à esquerda</h3><p>O campo CPF é numérico e a tela some com o zero inicial (046.995.109-57 aparece como 4699510957). Pode digitar assim: o sistema completa os 11 números antes de consultar.</p></div>
-      <div class="card"><h3>Só o CPF do negócio vale</h3><p>O CPF do contato não é lido pela trava. Se o cliente comprar como empresa, vincule a empresa com CNPJ e deixe o CPF do negócio vazio.</p></div>
+      <div class="card"><h3>Zeros à esquerda</h3><p>O campo CPF é numérico e a tela some com o zero inicial (012.345.678-90 aparece como 1234567890). Pode digitar assim: o sistema completa os 11 números antes de consultar.</p></div>
+      <div class="card"><h3>Só o CPF do negócio vale</h3><p>O CPF do contato não é lido pela trava. Preencha o CPF no campo do negócio. Vincular uma empresa não libera um CPF de outro representante: os dois documentos são conferidos.</p></div>
     </div>
-    <p class="nota">Testado em 08/12/2026 com 5 CPFs reais de clientes da carteira (Claudio, Murilo, Luca e Sandro): cada um conferido como do próprio representante e bloqueado quando consultado por outro vendedor.</p>
+    <p class="nota">A anotação de bloqueio diz qual documento travou (ex.: "Documento que travou: CPF 012.345.678-90"). Incluir o CPF num negócio já conferido só pelo CNPJ dispara nova conferência sozinho. Testado em 08/12/2026 com 5 CPFs reais e em 09/12/2026 com 19 casos (CNPJ, CPF e os dois juntos), todos com o resultado esperado.</p>
   </div>
 </section>
 <section class="slide" data-titulo="Negócio travado">
@@ -496,21 +497,21 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Delav · Playbook da proposta</span></div>
     <p class="label">Ficha técnica · Trava de carteira</p>
     <h2 class="titulo">O que muda no negócio em cada resposta do Protheus</h2>
-    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa, e também quando a consulta do CNPJ mostra a empresa inativa (todos os negócios em andamento dela são conferidos de novo). Negócio ganho, perdido ou pausado não é conferido. <strong>Ordem:</strong> 1º situação na Receita, 2º carteira. <strong>Consulta:</strong> CNPJ da empresa do negócio (sem empresa: CPF do negócio) + e-mail do responsável no RD Vendas. <strong>Reconferir:</strong> <span class="campo">Conferir Doc Novamente</span> = Sim no negócio força uma nova conferência e volta para "Não" sozinho.</p>
+    <p class="lede"><strong>Gatilho:</strong> negócio em andamento criado ou alterado, em qualquer funil e etapa, e também quando a consulta do CNPJ mostra a empresa inativa (todos os negócios em andamento dela são conferidos de novo). Negócio ganho, perdido ou pausado não é conferido. <strong>Ordem:</strong> 1º situação na Receita, 2º carteira. <strong>Consulta:</strong> CNPJ da empresa e CPF do negócio (os dois, quando houver os dois) + e-mail do responsável no RD Vendas. Basta um deles ser de outro representante para travar. <strong>Reconferir:</strong> <span class="campo">Conferir Doc Novamente</span> = Sim no negócio força uma nova conferência e volta para "Não" sozinho.</p>
     <div class="table-scroll"><table class="ficha">
       <tr><th>Resposta</th><th>Status e motivo</th><th>Campo "Carteira conferida"</th><th>Anotação criada no negócio</th></tr>
       <tr><td class="l">CNPJ inativo na Receita</td><td><span class="no-t">Perdido</span>, motivo "CNPJ inativo na Receita", na etapa onde estava</td><td>CNPJ inativo (Baixada) | CNPJ ... | e-mail | data</td><td><span class="q">Negociação encerrada: o CNPJ 33.700.394/0001-40 está com situação cadastral "Baixada" na Receita Federal. Confira o CNPJ da empresa ou consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
-      <tr><td class="l">Cliente de outro representante</td><td><span class="no-t">Perdido</span>, motivo "Cliente de outro representante", na etapa onde estava</td><td>Bloqueado | CNPJ ou CPF ... | e-mail | data</td><td><span class="q">Cliente vinculado com outro representante, consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
+      <tr><td class="l">Cliente de outro representante</td><td><span class="no-t">Perdido</span>, motivo "Cliente de outro representante", na etapa onde estava</td><td>Bloqueado (CPF) | CNPJ ... + CPF ... | e-mail | data</td><td><span class="q">Cliente vinculado com outro representante, consulte a equipe Delav.</span> + e-mail ao gestor</td></tr>
       <tr><td class="l">Cliente do próprio vendedor</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente do representante | ...</td><td>Nenhuma. Grava o nome do vendedor em "Vendedor - Delav" da empresa, se estiver vazio</td></tr>
       <tr><td class="l">Cliente não está no Protheus</td><td><span class="ok-t">Segue em andamento</span></td><td>Cliente livre | ...</td><td>Nenhuma</td></tr>
       <tr><td class="l">Vendedor não cadastrado ou sem código</td><td>Segue em andamento</td><td>Não conferido | ...</td><td><span class="q">Carteira não conferida no Protheus: (motivo) Confira se o e-mail do responsável (...) está cadastrado como representante no Protheus, com código de vendedor. Depois de corrigir, marque "Conferir Doc Novamente" = Sim no negócio.</span></td></tr>
-      <tr><td class="l">Protheus recusou o documento</td><td>Segue em andamento</td><td>CPF inválido no Protheus | ... (ou CNPJ)</td><td><span class="q">CPF inválido: o Protheus recusou o CPF 046.995.109-58 como inválido. Corrija o CPF no campo CPF do negócio. Depois de corrigir, marque "Conferir Doc Novamente" = Sim no negócio.</span></td></tr>
-      <tr><td class="l">CPF do negócio inválido</td><td>Segue em andamento</td><td>CPF inválido | 04699510958</td><td><span class="q">CPF inválido: o CPF 046.995.109-58 preenchido no negócio não é válido (precisa ter 11 números e os dígitos verificadores precisam conferir). Corrija o CPF no negócio ou, se for empresa, preencha o CNPJ na empresa. A conferência roda sozinha depois da correção.</span></td></tr>
+      <tr><td class="l">Protheus recusou o documento</td><td>Segue em andamento</td><td>CPF inválido no Protheus | ... (ou CNPJ)</td><td><span class="q">CPF inválido: o Protheus recusou o CPF 012.345.678-91 como inválido. Corrija o CPF no campo CPF do negócio. Depois de corrigir, marque "Conferir Doc Novamente" = Sim no negócio.</span></td></tr>
+      <tr><td class="l">CPF do negócio inválido</td><td>Segue em andamento</td><td>CPF inválido | 01234567891</td><td><span class="q">CPF inválido: o CPF 012.345.678-91 preenchido no negócio não é válido (precisa ter 11 números e os dígitos verificadores precisam conferir). Corrija o CPF no negócio ou, se for empresa, preencha o CNPJ na empresa. A conferência roda sozinha depois da correção.</span></td></tr>
       <tr><td class="l">Sem empresa e sem CPF</td><td>Segue em andamento</td><td>Sem documento</td><td><span class="q">Negociação sem documento: é necessário adicionar o CNPJ na empresa ou o CPF no negócio para ter uma negociação. Depois de preencher, a conferência da carteira roda sozinha.</span></td></tr>
       <tr><td class="l">Token do Protheus recusado</td><td>Segue em andamento</td><td>Erro técnico HTTP 401 | ...</td><td><span class="q">Carteira não conferida: a integração perdeu o acesso ao Protheus (token recusado). A AUTZ foi avisada.</span> + alerta à AUTZ</td></tr>
       <tr><td class="l">Protheus fora do ar ou limite</td><td>Segue em andamento</td><td>Erro técnico HTTP ...</td><td><span class="q">Carteira não conferida: falha técnica ao consultar o Protheus (HTTP ...). A AUTZ foi avisada. Para conferir de novo, marque "Conferir Doc Novamente" = Sim no negócio.</span> + alerta à AUTZ</td></tr>
     </table></div>
-    <p class="nota">O campo "Carteira conferida" guarda o documento e o e-mail conferidos. A conferência roda de novo quando muda o CNPJ, o CPF ou o responsável, quando a consulta do CNPJ da empresa termina, ou quando o vendedor marca <span class="campo">Conferir Doc Novamente</span> = Sim (o campo volta para "Não" sozinho). Por isso, reabrir um negócio bloqueado e transferir para o dono do cliente libera o negócio.</p>
+    <p class="nota">O campo "Carteira conferida" guarda o resultado, os documentos conferidos (os dois, quando houver CNPJ e CPF), o e-mail do responsável e a data. Com dois documentos, vale a ordem: outro representante, erro técnico, documento recusado, vendedor sem código, CPF inválido; fica "Cliente do representante" se um dos dois for dele e "Cliente livre" se os dois forem livres. A conferência roda de novo quando muda o CNPJ, o CPF ou o responsável, quando a consulta do CNPJ da empresa termina, ou quando o vendedor marca <span class="campo">Conferir Doc Novamente</span> = Sim (o campo volta para "Não" sozinho). Por isso, reabrir um negócio bloqueado e transferir para o dono do cliente libera o negócio.</p>
   </div>
 </section>
 <section class="slide" data-titulo="E-mails enviados">
@@ -586,6 +587,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <tr><td class="l">CPF digitado errado</td><td>"CPF inválido: o CPF ... não é válido"</td><td>Corrigir o campo CPF do negócio; a conferência roda sozinha</td><td>Vendedor</td></tr>
       <tr><td class="l">CPF preenchido no contato, e não no negócio</td><td>"Negociação sem documento"</td><td>A trava lê só o campo CPF do <strong>negócio</strong>. Copiar o CPF para ele</td><td>Vendedor</td></tr>
       <tr><td class="l">CPF de cliente de outro representante</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Igual ao CNPJ: consultar a equipe Delav; se for seguir, reabrir e transferir para o dono do cliente</td><td>Gestor Delav</td></tr>
+      <tr><td class="l">Empresa do vendedor (ou livre) com CPF de cliente de outro representante</td><td>Negócio perdido, anotação e e-mail ao gestor</td><td>Vincular uma empresa não libera o CPF. Consultar a equipe Delav e, se for seguir, transferir para o dono do cliente</td><td>Gestor Delav</td></tr>
       <tr><td class="l">Limite de consultas de CNPJ</td><td>Nada para o vendedor; a consulta tenta de novo sozinha</td><td>Aguardar; na 5ª falha a AUTZ é avisada</td><td>AUTZ</td></tr>
       <tr><td class="l">Protheus ou RD fora do ar</td><td>Alerta por e-mail</td><td>Acompanhar e reprocessar</td><td>AUTZ e TI Delav</td></tr>
     </table></div>
@@ -618,7 +620,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
       <div class="item"><span class="num">6</span><div><h3>Cadastre uma empresa só com o CNPJ</h3><p>Em até 2 minutos os dados da Receita aparecem e o campo "Retorno da consulta CNPJ" mostra o que foi preenchido.</p></div></div>
       <div class="item"><span class="num">7</span><div><h3>Teste a trava com um cliente de outro vendedor</h3><p>Crie um negócio nessa empresa com um vendedor que não é o dono: ele vira perdido, com anotação, e o gestor recebe o e-mail.</p></div></div>
       <div class="item"><span class="num">8</span><div><h3>Teste um CNPJ baixado</h3><p>Cadastre uma empresa com CNPJ inativo e crie um negócio nela: ele é encerrado com o motivo "CNPJ inativo na Receita".</p></div></div>
-      <div class="item"><span class="num">9</span><div><h3>Teste um cliente pessoa física</h3><p>Crie um negócio sem empresa e preencha o campo CPF do negócio: com um CPF da carteira do vendedor fica "Cliente do representante"; com um dígito errado chega a anotação "CPF inválido", e ao corrigir a conferência roda sozinha.</p></div></div>
+      <div class="item"><span class="num">9</span><div><h3>Teste um cliente pessoa física</h3><p>Crie um negócio sem empresa e preencha o campo CPF do negócio: com um CPF da carteira do vendedor fica "Cliente do representante"; com um dígito errado chega a anotação "CPF inválido", e ao corrigir a conferência roda sozinha. Depois vincule uma empresa ao negócio e troque o CPF por um de cliente de outro representante: o negócio precisa ser travado.</p></div></div>
     </div>
   </div>
 </section>
