@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Arquitetura da integração · Bio Infinity | Autz</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#00272C;--bg2:#001e23;--surface:#00323A;--surface2:#003D47;--lime:#E9FF4A;--lime2:#D2E132;--white:#fff;--gray:#7a9fa8;--gray2:#4a7078;--blue:#60a5fa;--amber:#fbbf24;--green:#4ade80;--red:#E8593C;--border:rgba(233,255,74,.15);--bw:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Poppins',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
+.logo{height:22px;width:auto;flex:none;align-self:center}
+.cliente{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);text-align:right}
+.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin:0 0 6px}
+h1{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:800;margin:0 0 6px}
+h3{font-size:16px;font-weight:700;margin:0}
+.lede{color:var(--gray);font-size:15px;max-width:72ch;margin:0 0 8px}
+.lede strong{color:var(--white);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--gray);border-top:1px solid var(--bw);padding-top:12px;margin-top:16px}
+.meta strong{color:var(--white);font-weight:600}
+section{margin-top:44px}
+.sec-lede{color:var(--gray);font-size:14px;margin:0 0 18px;max-width:72ch}
+.painel{background:var(--bg2);border:1px solid var(--bw);border-radius:16px;padding:14px}
+.dois{display:grid;gap:16px}
+svg.visao,svg.raias{width:100%;height:auto;display:block;margin:0 auto}
+svg.raias{max-width:640px}
+.visao .sis{fill:var(--surface);stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.visao .sis.ip{fill:var(--surface2);stroke:var(--lime);stroke-width:2}
+.visao .sis.menor{fill:var(--surface)}
+.visao .bw8{fill:none;stroke:var(--gray);stroke-width:1.5;stroke-dasharray:6 5}
+.visao .ico{fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sis-t{font-size:24px;font-weight:700;fill:var(--white)}
+.sis-t2{font-size:20px;font-weight:700;fill:var(--white)}
+.sis-t2.cinza{fill:var(--gray)}
+.sis-s{font-size:18px;fill:var(--gray)}
+.sis-s.lime,.chips{fill:var(--lime)}
+.chips{font-size:19px;font-weight:700}
+.nota{font-size:15px;fill:var(--gray)}
+.seta{stroke:var(--lime);stroke-width:2.5;fill:none}
+.seta.fina{stroke-width:1.5}
+.seta.volta{stroke-dasharray:5 4}
+.liga{stroke:var(--gray);stroke-width:1.5;fill:none}
+.liga.trac{stroke-dasharray:5 5}
+.raias .raia{stroke:rgba(255,255,255,.1);stroke-width:2;stroke-dasharray:3 6}
+.raias .cab{fill:var(--surface);stroke:rgba(255,255,255,.14)}
+.raias .cab-ip{fill:var(--surface2);stroke:var(--lime)}
+.cab-t{font-size:17px;font-weight:700;fill:var(--white)}
+.f-tit{font-size:20px;font-weight:600;fill:var(--white)}
+.f-num{fill:var(--lime);font-weight:800}
+.f-det{font-size:18px;fill:var(--gray)}
+.f-lbl{fill:var(--white);font-weight:600}
+.orig{fill:var(--lime)}
+.store{fill:var(--surface);stroke:var(--gray);stroke-dasharray:4 4}
+.store-t{font-size:15px;fill:var(--gray)}
+.raias .fluxo{transition:opacity .2s}
+.raias:hover .fluxo{opacity:.45}.raias .fluxo:hover{opacity:1}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--gray);margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:0;border-top:2.5px solid var(--lime)}
+.leg i.t{border-top:2px dashed var(--gray)}
+.leg i.d{border-top:2.5px dashed var(--lime)}
+.grid{display:grid;gap:12px}
+.flx,.fase,.risco,.card{background:var(--surface);border:1px solid var(--bw);border-radius:12px;padding:16px}
+.flx header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{flex:none;min-width:38px;height:26px;border-radius:7px;background:rgba(233,255,74,.12);color:var(--lime);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.dir{font-size:13px;color:var(--white);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seta-i{color:var(--lime)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin:0 0 8px}
+dt{color:var(--gray)}dd{margin:0}
+.obs{font-size:13px;color:var(--gray);margin:0}
+.fase-cab{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.fase-n{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--lime);color:var(--lime);font-weight:800;display:flex;align-items:center;justify-content:center}
+.prazo{font-size:12px;color:var(--gray);margin:0}
+.fase ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fase li{display:grid;gap:3px;font-size:13px;border-top:1px solid var(--bw);padding-top:8px}
+.resp{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid}
+.r-autz{color:var(--lime);border-color:rgba(233,255,74,.4)}
+.r-totvs{color:var(--blue);border-color:rgba(96,165,250,.4)}
+.r-cli{color:var(--green);border-color:rgba(74,222,128,.4)}
+.r-outro{color:var(--gray);border-color:var(--gray2)}
+.val{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:v}
+.val li{display:flex;gap:10px;align-items:flex-start;font-size:13px;background:var(--surface);border:1px solid var(--bw);border-radius:10px;padding:10px 12px}
+.val .i{color:var(--amber);margin-top:2px}
+.card h3{margin-bottom:10px}
+.risco p{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.r-t{font-weight:600;margin-bottom:6px!important}.r-t .i{color:var(--amber);margin-top:2px}
+.r-m{color:var(--gray)}.r-m .i{color:var(--green);margin-top:2px}
+.prin{display:grid;gap:10px;counter-reset:p}
+.prin li{font-size:14px;color:var(--gray)}.prin li strong{color:var(--white)}
+footer{margin-top:48px;border-top:1px solid var(--bw);padding-top:14px;font-size:12px;color:var(--gray2)}
+.entra{animation:sobe .5s ease both}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.entra{animation:none}}
+@media (min-width:640px){.wrap{padding:28px 24px 80px}h1{font-size:38px}.grid.g2{grid-template-columns:1fr 1fr}.cliente{font-size:12px}}
+@media (min-width:960px){.grid.g3{grid-template-columns:repeat(3,1fr)}.dois{grid-template-columns:1fr 1.15fr;align-items:start}.painel{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">Bio Infinity · Integração RD CRM x Protheus</span></div>
+<header>
+<p class="label">Arquitetura da integração</p>
+<h1>RD CRM e Protheus conversando pelo iPaaS da TOTVS</h1>
+<p class="lede">Desenho feito a partir da reunião de 08/12/2026. <strong>O Protheus manda em cliente, preço, estoque e pedido; o RD manda no processo comercial.</strong> A nova integração é construída em paralelo, testada num funil sandbox e só depois substitui a atual.</p>
+<p class="lede">Tudo marcado como <strong>validar</strong> ainda depende de confirmação do time da Bio Infinity ou da TOTVS.</p>
+<div class="meta"><span>Cliente: <strong>Bio Infinity</strong></span><span>Parceiros: <strong>TOTVS e Autz</strong></span><span>Versão: <strong>1, 09/12/2026</strong></span><span>Status: <strong>desenho, nada construído</strong></span></div>
+</header>
+
+<section aria-labelledby="h-visao">
+<p class="label">Visão geral</p>
+<h2 id="h-visao">Quem fala com quem</h2>
+<p class="sec-lede">Setas lime mostram para onde vão os dados. Os números são os fluxos detalhados mais abaixo.</p>
+<div class="dois">
+<div class="painel"><svg class="visao" viewBox="0 0 520 820" role="img" aria-labelledby="t-visao d-visao">
+<title id="t-visao">Visão geral da integração</title>
+<desc id="d-visao">RD CRM no topo, iPaaS TOTVS no meio e Protheus embaixo, com o WMS ligado ao Protheus. À direita, o storage do PDF da proposta e a integração atual da BW8, tracejada, que convive até a validação.</desc>
+<defs>
+<marker id="pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker>
+<marker id="pc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a9fa8"/></marker>
+</defs>
+<rect class="sis" x="12" y="12" width="352" height="124" rx="14"/>
+<g transform="translate(30 32)" class="ico"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></g>
+<text class="sis-t" x="64" y="52">RD Station CRM</text>
+<text class="sis-s" x="30" y="84">funis, negócios, produtos,</text>
+<text class="sis-s" x="30" y="105">tarefas e proposta</text>
+<text class="sis-s lime" x="30" y="126">F12 clone entre funis</text>
+<rect class="sis ip" x="12" y="300" width="352" height="134" rx="14"/>
+<g transform="translate(30 320)" class="ico"><path d="M4 7h10M4 17h10M14 4l3 3-3 3M14 14l3 3-3 3M20 7v10"/></g>
+<text class="sis-t" x="64" y="340">iPaaS TOTVS</text>
+<text class="sis-s" x="30" y="372">fluxos, filas, chamadas em lote</text>
+<text class="sis-s" x="30" y="394">log, alerta e "Retorno Protheus"</text>
+<text class="sis-s lime" x="30" y="420">licença Standard temporária</text>
+<rect class="sis" x="12" y="600" width="352" height="112" rx="14"/>
+<g transform="translate(30 620)" class="ico"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text class="sis-t" x="64" y="640">Protheus</text>
+<text class="sis-s" x="30" y="672">fonte da verdade: cliente, preço,</text>
+<text class="sis-s" x="30" y="694">estoque, pedido e faturamento</text>
+<rect class="sis menor" x="96" y="752" width="184" height="54" rx="12"/>
+<text class="sis-t2" x="188" y="785" text-anchor="middle">WMS</text>
+<line class="liga" x1="188" y1="714" x2="188" y2="750" marker-end="url(#pc)" marker-start="url(#pc)"/>
+<text class="nota" x="200" y="738">já integrado</text>
+<line class="seta" x1="90" y1="140" x2="90" y2="296" marker-end="url(#pv)"/>
+<text class="chips" x="104" y="196">F4 F7</text><text class="chips" x="104" y="220">F8</text>
+<text class="nota" x="104" y="244">RD envia</text>
+<line class="seta" x1="300" y1="296" x2="300" y2="140" marker-end="url(#pv)"/>
+<text class="chips" x="286" y="186" text-anchor="end">F1 F3 F5</text><text class="chips" x="286" y="210" text-anchor="end">F6 F7 F9</text><text class="chips" x="286" y="234" text-anchor="end">F10 F11</text>
+<text class="nota" x="286" y="258" text-anchor="end">RD recebe</text>
+<line class="seta" x1="90" y1="438" x2="90" y2="596" marker-end="url(#pv)"/>
+<text class="chips" x="104" y="500">F4 F8</text>
+<text class="nota" x="104" y="524">grava no ERP</text>
+<line class="seta" x1="300" y1="596" x2="300" y2="438" marker-end="url(#pv)"/>
+<text class="chips" x="286" y="490" text-anchor="end">F1 F2 F3</text><text class="chips" x="286" y="514" text-anchor="end">F5 F6 F9</text><text class="chips" x="286" y="538" text-anchor="end">F10</text>
+<text class="nota" x="286" y="562" text-anchor="end">lê do ERP em lote</text>
+<rect class="sis menor" x="384" y="330" width="126" height="74" rx="12"/>
+<text class="sis-t2" x="447" y="360" text-anchor="middle">Storage</text>
+<text class="nota" x="447" y="384" text-anchor="middle">PDF proposta</text>
+<line class="seta" x1="366" y1="367" x2="380" y2="367" marker-end="url(#pv)"/>
+<text class="chips" x="374" y="352" text-anchor="middle">F7</text>
+<rect class="bw8" x="384" y="150" width="126" height="140" rx="12"/>
+<text class="sis-t2 cinza" x="447" y="180" text-anchor="middle">BW8</text>
+<text class="nota" x="447" y="206" text-anchor="middle">integração</text>
+<text class="nota" x="447" y="226" text-anchor="middle">atual, convive</text>
+<text class="nota" x="447" y="246" text-anchor="middle">até validar,</text>
+<text class="nota" x="447" y="266" text-anchor="middle">depois sai</text>
+<path class="liga trac" d="M447 150 V74 H368"/>
+<path class="liga trac" d="M506 290 V656 H368"/>
+</svg>
+<div class="leg"><span><i></i>fluxo novo</span><span><i class="t"></i>convivência / ligação existente</span></div></div>
+<div class="card">
+<h3>Princípios</h3>
+<ol class="prin">
+<li><strong>Fonte da verdade no Protheus.</strong> Cadastro, tabela de preço, estoque e pedido nascem ou são confirmados lá.</li>
+<li><strong>Chamadas em lote.</strong> Uma chamada busca o estoque de todos os produtos, por exemplo, para economizar requisições do iPaaS.</li>
+<li><strong>Sem desligar nada antes da hora.</strong> A integração atual roda até a nova passar nos testes com 30 a 50 pedidos.</li>
+<li><strong>Todo erro volta para o RD</strong> em texto claro (campo "Retorno Protheus", anotação e tarefa) e gera alerta para a Autz.</li>
+<li><strong>Vendedor vê só o preço do cliente.</strong> As outras tabelas ficam no iPaaS, fora da tela do RD.</li>
+<li><strong>Proposta por link.</strong> O PDF vai para um storage e o RD recebe só o link, o que evita a espera de 5 a 20 minutos de hoje.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h-raias">
+<p class="label">Os 12 fluxos</p>
+<h2 id="h-raias">Direção, gatilho e chave de cada fluxo</h2>
+<p class="sec-lede">O ponto marca a origem do dado e a seta, o destino. Passe o dedo ou o mouse sobre uma linha para destacá-la.</p>
+<div class="painel"><svg class="raias" viewBox="0 0 520 1528" role="img" aria-labelledby="t-raias d-raias">
+<title id="t-raias">Os 12 fluxos entre RD CRM, iPaaS e Protheus</title><desc id="d-raias">Cada linha é um fluxo, com a seta indo da origem para o destino dos dados, o gatilho e a chave.</desc>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker></defs>
+<line class="raia" x1="70" y1="70" x2="70" y2="1520"/>
+<rect class="cab" x="8" y="14" width="124" height="44" rx="10"/>
+<text class="cab-t" x="70" y="42" text-anchor="middle">RD CRM</text>
+<line class="raia" x1="260" y1="70" x2="260" y2="1520"/>
+<rect class="cab cab-ip" x="198" y="14" width="124" height="44" rx="10"/>
+<text class="cab-t" x="260" y="42" text-anchor="middle">iPaaS TOTVS</text>
+<line class="raia" x1="450" y1="70" x2="450" y2="1520"/>
+<rect class="cab" x="388" y="14" width="124" height="44" rx="10"/>
+<text class="cab-t" x="450" y="42" text-anchor="middle">Protheus</text>
+<g class="fluxo" id="svg-f1">
+<text class="f-tit" x="10" y="110"><tspan class="f-num">F1</tspan>  Produtos</text>
+<circle class="orig" cx="450" cy="136" r="5"/>
+<line class="seta" x1="442" y1="136" x2="78" y2="136" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="168"><tspan class="f-lbl">Gatilho</tspan> Agendado diário</text>
+<text class="f-det" x="10" y="192"><tspan class="f-lbl">Chave</tspan> código Protheus (SKU)</text>
+</g>
+<g class="fluxo" id="svg-f2">
+<text class="f-tit" x="10" y="228"><tspan class="f-num">F2</tspan>  Tabelas de preço</text>
+<circle class="orig" cx="450" cy="254" r="5"/>
+<line class="seta" x1="442" y1="254" x2="268" y2="254" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="286"><tspan class="f-lbl">Gatilho</tspan> Agendado + sob demanda</text>
+<text class="f-det" x="10" y="310"><tspan class="f-lbl">Chave</tspan> tabela + produto</text>
+</g>
+<g class="fluxo" id="svg-f3">
+<text class="f-tit" x="10" y="346"><tspan class="f-num">F3</tspan>  Clientes</text>
+<circle class="orig" cx="450" cy="372" r="5"/>
+<line class="seta" x1="442" y1="372" x2="78" y2="372" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="404"><tspan class="f-lbl">Gatilho</tspan> Agendado diário + sob demanda</text>
+<text class="f-det" x="10" y="428"><tspan class="f-lbl">Chave</tspan> CNPJ x cliente + loja</text>
+</g>
+<g class="fluxo" id="svg-f4">
+<text class="f-tit" x="10" y="464"><tspan class="f-num">F4</tspan>  Cliente novo</text>
+<circle class="orig" cx="70" cy="490" r="5"/>
+<line class="seta" x1="78" y1="490" x2="442" y2="490" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="522"><tspan class="f-lbl">Gatilho</tspan> Empresa criada no RD</text>
+<text class="f-det" x="10" y="546"><tspan class="f-lbl">Chave</tspan> CNPJ</text>
+</g>
+<g class="fluxo" id="svg-f5">
+<text class="f-tit" x="10" y="582"><tspan class="f-num">F5</tspan>  Preço na negociação</text>
+<circle class="orig" cx="450" cy="608" r="5"/>
+<line class="seta" x1="442" y1="608" x2="78" y2="608" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="640"><tspan class="f-lbl">Gatilho</tspan> Produto incluído no negócio</text>
+<text class="f-det" x="10" y="664"><tspan class="f-lbl">Chave</tspan> tabela do cliente + produto</text>
+</g>
+<g class="fluxo" id="svg-f6">
+<text class="f-tit" x="10" y="700"><tspan class="f-num">F6</tspan>  Estoque</text>
+<circle class="orig" cx="450" cy="726" r="5"/>
+<line class="seta" x1="442" y1="726" x2="78" y2="726" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="758"><tspan class="f-lbl">Gatilho</tspan> Agendado (15 a 30 min)</text>
+<text class="f-det" x="10" y="782"><tspan class="f-lbl">Chave</tspan> produto + filial</text>
+</g>
+<g class="fluxo" id="svg-f7">
+<text class="f-tit" x="10" y="818"><tspan class="f-num">F7</tspan>  Proposta em PDF</text>
+<path class="seta" d="M76 836 H254"  marker-end="url(#ponta)"/>
+<path class="seta volta" d="M254 852 H78" marker-end="url(#ponta)"/>
+<rect class="store" x="280" y="830" width="150" height="28" rx="7"/>
+<text class="store-t" x="355" y="849" text-anchor="middle">storage do PDF</text>
+<line class="seta fina" x1="264" y1="844" x2="276" y2="844" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="876"><tspan class="f-lbl">Gatilho</tspan> Vendedor pede a proposta</text>
+<text class="f-det" x="10" y="900"><tspan class="f-lbl">Chave</tspan> negociação + nº proposta</text>
+</g>
+<g class="fluxo" id="svg-f8">
+<text class="f-tit" x="10" y="936"><tspan class="f-num">F8</tspan>  Pedido</text>
+<circle class="orig" cx="70" cy="962" r="5"/>
+<line class="seta" x1="78" y1="962" x2="442" y2="962" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="994"><tspan class="f-lbl">Gatilho</tspan> Negócio ganho (webhook)</text>
+<text class="f-det" x="10" y="1018"><tspan class="f-lbl">Chave</tspan> ID negociação = nº pedido RD</text>
+</g>
+<g class="fluxo" id="svg-f9">
+<text class="f-tit" x="10" y="1054"><tspan class="f-num">F9</tspan>  Status do pedido</text>
+<circle class="orig" cx="450" cy="1080" r="5"/>
+<line class="seta" x1="442" y1="1080" x2="78" y2="1080" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="1112"><tspan class="f-lbl">Gatilho</tspan> Agendado</text>
+<text class="f-det" x="10" y="1136"><tspan class="f-lbl">Chave</tspan> nº pedido Protheus</text>
+</g>
+<g class="fluxo" id="svg-f10">
+<text class="f-tit" x="10" y="1172"><tspan class="f-num">F10</tspan>  Pedido duplicado</text>
+<circle class="orig" cx="450" cy="1198" r="5"/>
+<line class="seta" x1="442" y1="1198" x2="78" y2="1198" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="1230"><tspan class="f-lbl">Gatilho</tspan> Agendado</text>
+<text class="f-det" x="10" y="1254"><tspan class="f-lbl">Chave</tspan> pedido sem nº RD</text>
+</g>
+<g class="fluxo" id="svg-f11">
+<text class="f-tit" x="10" y="1290"><tspan class="f-num">F11</tspan>  Retorno de erro</text>
+<circle class="orig" cx="260" cy="1316" r="5"/>
+<line class="seta" x1="252" y1="1316" x2="78" y2="1316" marker-end="url(#ponta)"/>
+<text class="f-det" x="10" y="1348"><tspan class="f-lbl">Gatilho</tspan> A cada falha</text>
+<text class="f-det" x="10" y="1372"><tspan class="f-lbl">Chave</tspan> ID negociação</text>
+</g>
+<g class="fluxo" id="svg-f12">
+<text class="f-tit" x="10" y="1408"><tspan class="f-num">F12</tspan>  Clone entre funis</text>
+<path class="seta" d="M76 1426 C160 1408,160 1460,80 1442" fill="none" marker-end="url(#ponta)"/>
+<text class="f-det" x="174" y="1440">venda para pós-venda</text>
+<text class="f-det" x="10" y="1466"><tspan class="f-lbl">Gatilho</tspan> Negócio ganho</text>
+<text class="f-det" x="10" y="1490"><tspan class="f-lbl">Chave</tspan> ID negociação original</text>
+</g>
+</svg>
+<div class="leg"><span><i></i>dado indo da origem para o destino</span><span><i class="d"></i>link voltando para o RD (F7)</span></div></div>
+</section>
+
+<section aria-labelledby="h-leg">
+<p class="label">Legenda dos fluxos</p>
+<h2 id="h-leg">O que cada fluxo faz</h2>
+<div class="grid g2 g3"><article class="flx" id="f1"><header><span class="num">F1</span><h3>Produtos</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Agendado diário</dd><dt>Chave</dt><dd>código Protheus (SKU)</dd></dl><p class="obs">Embalagens (ex.: 356-1) não aparecem para o vendedor.</p></article>
+<article class="flx" id="f2"><header><span class="num">F2</span><h3>Tabelas de preço</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> iPaaS</p><dl><dt>Gatilho</dt><dd>Agendado + sob demanda</dd><dt>Chave</dt><dd>tabela + produto</dd></dl><p class="obs">18 a 32 tabelas por rede e região. Contratos não reajustam. Fica no iPaaS, não no produto do RD.</p></article>
+<article class="flx" id="f3"><header><span class="num">F3</span><h3>Clientes</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Agendado diário + sob demanda</dd><dt>Chave</dt><dd>CNPJ x cliente + loja</dd></dl><p class="obs">Nome no RD com o CNPJ na frente. Leva tabela e condição de pagamento.</p></article>
+<article class="flx" id="f4"><header><span class="num">F4</span><h3>Cliente novo</h3></header><p class="dir">RD CRM <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> Protheus</p><dl><dt>Gatilho</dt><dd>Empresa criada no RD</dd><dt>Chave</dt><dd>CNPJ</dd></dl><p class="obs">Hoje é e-mail para o pós-venda. Automático ou só solicitação com aviso: VALIDAR.</p></article>
+<article class="flx" id="f5"><header><span class="num">F5</span><h3>Preço na negociação</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Produto incluído no negócio</dd><dt>Chave</dt><dd>tabela do cliente + produto</dd></dl><p class="obs">Vendedor vê só o preço da tabela do cliente. Sem tabela: lança no pré-venda, não integra.</p></article>
+<article class="flx" id="f6"><header><span class="num">F6</span><h3>Estoque</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Agendado (15 a 30 min)</dd><dt>Chave</dt><dd>produto + filial</dd></dl><p class="obs">Substitui a extensão de Chrome. Número de série fica no WMS/Protheus.</p></article>
+<article class="flx" id="f7"><header><span class="num">F7</span><h3>Proposta em PDF</h3></header><p class="dir">RD CRM <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> storage, link no RD CRM</p><dl><dt>Gatilho</dt><dd>Vendedor pede a proposta</dd><dt>Chave</dt><dd>negociação + nº proposta</dd></dl><p class="obs">Modelo atual da Bio Infinity. O PDF vai para o storage e volta só o link (rápido).</p></article>
+<article class="flx" id="f8"><header><span class="num">F8</span><h3>Pedido</h3></header><p class="dir">RD CRM <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> Protheus</p><dl><dt>Gatilho</dt><dd>Negócio ganho (webhook)</dd><dt>Chave</dt><dd>ID negociação = nº pedido RD</dd></dl><p class="obs">Entra com bloqueio de alçada. Valor cheio x valor da nota sem IPI. Volta o nº do pedido Protheus.</p></article>
+<article class="flx" id="f9"><header><span class="num">F9</span><h3>Status do pedido</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Agendado</dd><dt>Chave</dt><dd>nº pedido Protheus</dd></dl><p class="obs">Move o pós-venda: bloqueios, WMS, faturado, coletado, entregue. Hoje funciona pela BW8.</p></article>
+<article class="flx" id="f10"><header><span class="num">F10</span><h3>Pedido duplicado</h3></header><p class="dir">Protheus <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Agendado</dd><dt>Chave</dt><dd>pedido sem nº RD</dd></dl><p class="obs">Pedido duplicado no Protheus cria o negócio no pós-venda. Já funciona e continua.</p></article>
+<article class="flx" id="f11"><header><span class="num">F11</span><h3>Retorno de erro</h3></header><p class="dir">iPaaS <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>A cada falha</dd><dt>Chave</dt><dd>ID negociação</dd></dl><p class="obs">Campo &quot;Retorno Protheus&quot;, anotação e tarefa: cliente, produto ou tabela faltando.</p></article>
+<article class="flx" id="f12"><header><span class="num">F12</span><h3>Clone entre funis</h3></header><p class="dir">RD CRM <svg class="i seta-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> RD CRM</p><dl><dt>Gatilho</dt><dd>Negócio ganho</dd><dt>Chave</dt><dd>ID negociação original</dd></dl><p class="obs">O ganho fica no funil de venda e a cópia segue no pós-venda, sincronizada.</p></article></div>
+</section>
+
+<section aria-labelledby="h-fases">
+<p class="label">Plano</p>
+<h2 id="h-fases">Fases de 0 a 5 e quem faz o quê</h2>
+<p class="sec-lede">Prazos da reunião: 2 a 4 semanas de reconstrução depois da liberação do iPaaS e mais 2 a 4 semanas de testes.</p>
+<div class="leg" style="margin:0 0 14px"><span class="resp r-autz">AUTZ</span><span class="resp r-totvs">TOTVS</span><span class="resp r-cli">Cliente</span></div>
+<div class="grid g2 g3"><article class="fase"><div class="fase-cab"><span class="fase-n">0</span><div><h3>Preparação</h3><p class="prazo">semana de 08/12</p></div></div><ul><li><span class="resp r-totvs">TOTVS</span><span>Licença iPaaS Standard temporária pelo Fluig</span></li><li><span class="resp r-autz">AUTZ + TOTVS</span><span>E-mail de formalização com escopo e premissas, incluindo Antônio</span></li><li><span class="resp r-totvs">TOTVS + AUTZ</span><span>Contatos e grupo de trabalho</span></li><li><span class="resp r-cli">Cliente</span><span>Usuário admin do RD para a AUTZ</span></li><li><span class="resp r-autz">AUTZ</span><span>Desenho da arquitetura (esta página)</span></li></ul></article>
+<article class="fase"><div class="fase-cab"><span class="fase-n">1</span><div><h3>Levantamento técnico</h3><p class="prazo">após os acessos</p></div></div><ul><li><span class="resp r-autz">AUTZ</span><span>Inventário do RD: funis, campos, produtos, automações e apps da BW8</span></li><li><span class="resp r-cli">Cliente</span><span>Endpoints REST do Protheus (padrão e customizados) e documentação do IPI</span></li><li><span class="resp r-cli">Cliente</span><span>Acesso do iPaaS à base de teste do Protheus</span></li><li><span class="resp r-cli">Cliente</span><span>Modelo atual da proposta</span></li><li><span class="resp r-autz">AUTZ + Cliente</span><span>Priorizar fluxos críticos e definir critérios de aceite</span></li></ul></article>
+<article class="fase"><div class="fase-cab"><span class="fase-n">2</span><div><h3>Reconstrução em sandbox</h3><p class="prazo">2 a 4 semanas</p></div></div><ul><li><span class="resp r-autz">AUTZ</span><span>Conectores RD CRM e Protheus (teste) no iPaaS</span></li><li><span class="resp r-autz">AUTZ</span><span>Funil sandbox e campos novos</span></li><li><span class="resp r-autz">AUTZ</span><span>Fluxos F1 a F12, tarefas automáticas e alertas</span></li><li><span class="resp r-cli">Cliente</span><span>Apoio de Gustavo e Isis nas dúvidas de Protheus</span></li></ul></article>
+<article class="fase"><div class="fase-cab"><span class="fase-n">3</span><div><h3>Testes e validação</h3><p class="prazo">2 a 4 semanas</p></div></div><ul><li><span class="resp r-autz">AUTZ + Cliente</span><span>30 a 50 pedidos teste ponta a ponta</span></li><li><span class="resp r-cli">Cliente</span><span>Validar preço, estoque, proposta, alçada, status e erros</span></li><li><span class="resp r-autz">AUTZ + TOTVS</span><span>Medir a volumetria e definir o plano definitivo do iPaaS</span></li><li><span class="resp r-autz">AUTZ + Cliente</span><span>Ajuste final de funis e etapas com o comercial</span></li></ul></article>
+<article class="fase"><div class="fase-cab"><span class="fase-n">4</span><div><h3>Virada para produção</h3><p class="prazo">data a combinar</p></div></div><ul><li><span class="resp r-autz">AUTZ + Cliente</span><span>iPaaS apontado para o Protheus de produção</span></li><li><span class="resp r-autz">AUTZ + Cliente</span><span>Plano de virada com volta atrás</span></li><li><span class="resp r-autz">AUTZ / Cliente</span><span>Desligar apps, webhooks e extensão da BW8</span></li><li><span class="resp r-autz">AUTZ</span><span>Treinamento e entrada dos vendedores de campo (30+ usuários)</span></li><li><span class="resp r-totvs">TOTVS + Cliente</span><span>Plano iPaaS definitivo</span></li></ul></article>
+<article class="fase"><div class="fase-cab"><span class="fase-n">5</span><div><h3>Próximos degraus</h3><p class="prazo">fora do escopo atual</p></div></div><ul><li><span class="resp r-outro">A definir</span><span>RD Conversas com status do pedido no WhatsApp</span></li><li><span class="resp r-outro">A definir</span><span>Portal B2B para hospitais</span></li><li><span class="resp r-outro">A definir</span><span>App do vendedor de campo</span></li><li><span class="resp r-outro">A definir</span><span>Integrações de importação, contabilidade e financeiro</span></li></ul></article></div>
+</section>
+
+<section aria-labelledby="h-val">
+<p class="label">Validar</p>
+<h2 id="h-val">Pontos em aberto</h2>
+<p class="sec-lede">Não ficaram claros na reunião. Nada disso foi assumido no desenho.</p>
+<div class="grid g2">
+<div><h3 style="margin-bottom:10px">Com a Bio Infinity (Gabriel, Gustavo, Isis, Arthur)</h3><ol class="val"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Quais funis ficam (revenda, visita, licitação) e as etapas finais</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Endpoints REST do Protheus e APIs customizadas existentes</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Chave do cliente no Protheus (código + loja) e CNPJ por loja</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Filtro dos produtos que aparecem (embalagens, sem preço)</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Número real de tabelas de preço e se tabela nova aparece sozinha</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Regra do número sequencial da proposta (RD ou Protheus)</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>IPI no pedido: RD envia valor cheio e o Protheus calcula?</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Estoque por filial (001 e 002) e frequência aceitável</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Onde guardar os PDFs das propostas</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Cliente novo: cadastro automático ou solicitação com aviso</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Venda compartilhada interno x campo: campo ou relatório no RD?</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Frequência do status do pedido e se o Protheus/WMS dispara evento</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Quais dados do pedido (transportadora, pesos, volumes) o vendedor vê</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Instalação e treinamento de equipamentos: tarefa da equipe técnica?</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Cotações das plataformas (Bionexo, Apoio): manual ou integração?</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Qual código de filial é Itajaí e qual é São Paulo</span></li></ol></div>
+<div><h3 style="margin-bottom:10px">Com a TOTVS (Emerson, Plinio)</h3><ol class="val"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Prazo da licença temporária e limite de requisições do Standard</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Conector pronto para RD CRM e Protheus ou HTTP genérico</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Acesso do iPaaS ao Protheus (cloud TOTVS ou on-premise, VPN, IP fixo)</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Titularidade da conta iPaaS e acesso da AUTZ</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Condições depois da recuperação (sustentação, portal B2B, Conversas)</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Pedido do código-fonte ao fornecedor anterior: se, quando e por quem</span></li></ol></div>
+</div>
+</section>
+
+<section aria-labelledby="h-risco">
+<p class="label">Riscos e dependências</p>
+<h2 id="h-risco">O que pode atrasar e como evitar</h2>
+<div class="grid g2 g3"><div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Licença do iPaaS atrasar ou vir com limite baixo</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Leituras em lote e volumetria medida no sandbox antes de fechar o plano</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Sem acesso ao código e ao servidor da integração atual</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Inventário do RD e documentação do Protheus com o Gustavo</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Integração atual ser desligada antes da hora</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Nova integração pronta para assumir e plano de volta atrás; desligamento só após a validação</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pedido em dobro na convivência</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Sandbox só na base de teste do Protheus; em produção, virada única</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Acesso de rede do iPaaS ao Protheus</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Levantar na fase 1 com Gustavo e TOTVS</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Endpoints customizados (IPI, nº RD, status WMS) sem documentação</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Documentação da TOTVS e testes com a Isis (fiscal)</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Limites da API do RD (arquivo lento, limite de chamadas)</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Link em vez de arquivo e filas no iPaaS</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pedido com 50 itens incluído 1 a 1 no RD</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Levar o pedido de melhoria à RD; paliativo: duplicar pedido no Protheus (F10)</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pessoas-chave com pouco tempo (Gustavo, Isis)</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Agenda semanal fixa no grupo</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Mudança fiscal (CBS/IBS) e fim da regra de IPI</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Regra fica no Protheus, não no iPaaS</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Base de teste desatualizada</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Pedir atualização antes da fase 3</p></div>
+<div class="risco"><p class="r-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Escopo crescer sem limite</p><p class="r-m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>E-mail de formalização com o que fica para depois</p></div></div>
+</section>
+
+<footer>Autz, parceira TOTVS na unidade RD Station, nível Diamante. Documento de trabalho, versão 1 de 09/12/2026.</footer>
+</div>
+</body>
+</html>
