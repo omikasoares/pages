@@ -1,1 +1,8 @@
-{"published_at": "2026-12-01T13:56:56-03:00", "tipo": "proposta", "expira": true, "publicado_por": "Claude (processo AUTZ)"}
+{
+  "published_at": "2026-12-01T13:56:56-03:00",
+  "tipo": "proposta",
+  "expira": true,
+  "status": "expirada",
+  "expirada_em": "2026-12-08T23:47:05.846068-03:00",
+  "publicado_por": "Claude (processo AUTZ)"
+}
