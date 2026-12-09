@@ -2,6 +2,7 @@
   "published_at": "2026-12-02T10:21:34-03:00",
   "tipo": "proposta",
   "expira": true,
-  "publicado_por": "Claude (processo AUTZ)",
-  "republicada": "2026-12-02, a pedido do Mika (Enrico pediu a proposta atualizada)"
+  "status": "expirada",
+  "expirada_em": "2026-12-09T14:02:38.316894-03:00",
+  "publicado_por": "Claude (processo AUTZ)"
 }
