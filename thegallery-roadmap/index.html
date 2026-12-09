@@ -205,6 +205,21 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 ul.lista.pend li::before{content:"○"; color:var(--amber);}
 @media (max-width:760px){ .sem{grid-template-columns:1fr; gap:6px;} }
 @media (min-width:761px) and (max-height:820px){ .sem{padding:8px 14px;} .sem p{font-size:13px;} }
+
+.wk{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; min-width:0;}
+.wk .card-head{margin-bottom:8px;}
+.wk h3{font-size:15px;} .wk h3 small{font-size:12px; font-weight:500; color:var(--gray); margin-left:6px;}
+.wk ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;}
+.wk li{font-size:13.5px; padding-left:22px; position:relative;}
+.wk li.f::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700;}
+.wk li.p::before{content:"○"; position:absolute; left:0; color:var(--amber); font-weight:700;}
+.wk li.f{color:rgba(255,255,255,.75);}
+.wk.ok{box-shadow:inset 0 2px 0 var(--green);} .wk.now{box-shadow:inset 0 2px 0 var(--lime); border-color:rgba(233,255,74,.35);} .wk.prox{box-shadow:inset 0 2px 0 var(--amber);}
+.legenda{display:flex; gap:18px; font-size:12.5px; color:var(--gray); margin:-6px 0 14px;}
+.legenda b{font-weight:700;} .legenda .g{color:var(--green);} .legenda .a{color:var(--amber);}
+.slide.ativo .grid-2 > *{animation:entra .5s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-2 > *:nth-child(2){animation-delay:.08s} .slide.ativo .grid-2 > *:nth-child(3){animation-delay:.16s} .slide.ativo .grid-2 > *:nth-child(4){animation-delay:.24s}
+@media (min-width:761px) and (max-height:820px){ .wk{padding:10px 14px;} .wk li{font-size:12.5px;} }
 </style>
 </head>
 <body>
@@ -231,120 +246,23 @@ ul.lista.pend li::before{content:"○"; color:var(--amber);}
   </div>
 </section>
 
-<section class="slide" data-titulo="Visão geral">
+<section class="slide" data-titulo="Semanas 1 a 4">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">01 · Visão geral</p>
-    <h2 class="titulo">Sete semanas de implantação<br><em>e o fechamento em janeiro.</em></h2>
-    <div class="semanas">
-      <div class="sem ok"><div class="q">Semana 1<small>09 a 15/11</small></div><p>Kickoff, acessos e mapeamento do Linx, AlterVision e RD</p><span class="pill ok">feito</span></div>
-      <div class="sem ok"><div class="q">Semana 2<small>16 a 22/11</small></div><p>Vendas do Linx no RD Vendas, histórico de 2026 e régua de recompra</p><span class="pill ok">feito</span></div>
-      <div class="sem ok"><div class="q">Semanas 3 e 4<small>23/11 a 06/12</small></div><p>Trocas e devoluções, apresentação de status e 11 e-mails da régua criados</p><span class="pill ok">feito</span></div>
-      <div class="sem now"><div class="q">Semana 5<small>07 a 13/12</small></div><p>Fluxo da loja em cada venda, dashboard, vendedoras no CRM e preparação do site</p><span class="pill lime">esta semana</span></div>
-      <div class="sem prox"><div class="q">Semana 6<small>14 a 20/12</small></div><p>RD Atendimento no WhatsApp, e-mails da régua no ar e campanhas</p><span class="pill amb">próxima</span></div>
-      <div class="sem prox"><div class="q">Semana 7<small>21 a 23/12</small></div><p>Treinamento da equipe e entrega da implantação</p><span class="pill amb">entrega 23/12</span></div>
-      <div class="sem prox"><div class="q">Janeiro<small>08 a 22/01/2027</small></div><p>Reunião de indicadores e dashboard gerencial com AlterVision</p><span class="pill amb">fase 2</span></div>
-    </div>
+    <p class="label">Semanas 1 a 4 · 09/11 a 06/12</p>
+    <h2 class="titulo">O que já está <em>concluído.</em></h2>
+    <p class="legenda"><span><b class="g">✓</b> concluído</span><span><b class="a">○</b> a fazer</span></p>
+    <div class="grid-2"><div class="wk ok"><div class="card-head"><h3>Semana 1<small>09 a 15/11</small></h3><span class="pill ok">concluída</span></div><ul><li class="f">Kickoff e definição das regras (CPF como chave, sync de hora em hora)</li><li class="f">Acessos ao Linx Microvix, AlterVision e RD</li><li class="f">Mapeamento das vendas, clientes e produtos do Linx</li></ul></div><div class="wk ok"><div class="card-head"><h3>Semana 2<small>16 a 22/11</small></h3><span class="pill ok">concluída</span></div><ul><li class="f">Vendas do Linx entrando no RD Vendas de hora em hora</li><li class="f">Histórico de 2026 carregado e conferido com o Linx</li><li class="f">Cliente com aniversário, marcas, 1ª e última compra e total gasto</li><li class="f">Régua de recompra no RD Marketing (90, 180 e 270 dias)</li></ul></div><div class="wk ok"><div class="card-head"><h3>Semana 3<small>23 a 29/11</small></h3><span class="pill ok">concluída</span></div><ul><li class="f">Apresentação de status da implementação</li><li class="f">Copy dos e-mails da régua de recompra e aniversário</li></ul></div><div class="wk ok"><div class="card-head"><h3>Semana 4<small>30/11 a 06/12</small></h3><span class="pill ok">concluída</span></div><ul><li class="f">Trocas, devoluções e cancelamentos ajustando a venda no RD</li><li class="f">Alerta automático de falha na integração</li><li class="f">11 e-mails da régua criados e enviados para aprovação</li></ul></div></div>
   </div>
 </section>
 
-<section class="slide" data-titulo="Já está pronto">
+<section class="slide" data-titulo="Semanas 5 a 7 e janeiro">
   <div class="slide-inner">
     <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">02 · Semanas 1 a 4</p>
-    <h2 class="titulo">O que já está pronto<br><em>e rodando sozinho.</em></h2>
-    <div class="grid-2">
-      <div class="card ok"><div class="card-head"><h3>Linx Microvix → RD Vendas</h3><span class="pill ok">no ar · 20/11</span></div><ul class="lista"><li>Toda venda do caixa vira negociação ganha, de hora em hora</li><li>Cliente com CPF, aniversário, marcas compradas, 1ª e última compra e total gasto</li><li>Produtos por SKU com marca, linha e coleção</li><li>Histórico de 2026 carregado e conferido com o Linx</li></ul></div>
-      <div class="card ok"><div class="card-head"><h3>Trocas, devoluções e cancelamentos</h3><span class="pill ok">no ar · 01/12</span></div><ul class="lista"><li>Troca no Linx ajusta a venda original no RD</li><li>Venda cancelada vira negociação perdida</li><li>Alerta automático se a integração falhar</li></ul></div>
-      <div class="card ok"><div class="card-head"><h3>Régua de recompra no RD Marketing</h3><span class="pill ok">no ar · 22/11</span></div><ul class="lista"><li>Cada cliente classificado por tempo sem comprar: até 90, 90, 180 e 270 dias</li><li>Atualiza todo dia às 8h</li></ul></div>
-      <div class="card ok"><div class="card-head"><h3>E-mails da régua</h3><span class="pill amb">aguardando vocês</span></div><ul class="lista"><li>11 e-mails prontos: recompra, inativos e aniversário</li><li>Faltam fotos da loja, remetente e as condições de cada oferta para ligar</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-titulo="Semana 5">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">03 · Semana 5 · 07 a 13/12 · esta semana</p>
-    <h2 class="titulo">Fluxo da loja no RD<br><em>e a base para o atendimento.</em></h2>
-    <div class="grid-2">
-      <div class="card ok"><div class="card-head"><h3>Feito</h3><span class="pill ok">07 a 09/12</span></div><ul class="lista"><li>Fluxo da AlterVision em cada venda: grupos e entradas na loja na hora da compra</li><li>Primeira versão do dashboard da loja: vendas, vendedoras, marcas, clientes e fluxo</li><li>Reunião de alinhamento de 09/12</li></ul></div>
-      <div class="card lime"><div class="card-head"><h3>Em andamento</h3><span class="pill lime">até 13/12</span></div><ul class="lista pend"><li>Cadastrar as vendedoras no CRM e ligar cada venda à vendedora</li><li>Proposta da AUTZ para o WhatsApp com carteira por vendedora</li><li>Código de monitoramento do RD no site</li><li>Configuração do domínio de e-mail para os envios</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-titulo="Semana 6">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">04 · Semana 6 · 14 a 20/12</p>
-    <h2 class="titulo">WhatsApp no RD<br><em>e a régua no ar.</em></h2>
-    <div class="grid-2">
-      <div class="card lime"><div class="card-head"><h3>RD Atendimento</h3><span class="pill amb">próxima</span></div><ul class="lista"><li>WhatsApp conectado no modelo definido com vocês</li><li>Carteira de clientes por vendedora</li><li>Modelos de mensagem: aniversário, pós-venda e cliente sumido</li><li>Botão de WhatsApp do RD no site, que guarda o contato antes da conversa</li></ul></div>
-      <div class="card lime"><div class="card-head"><h3>RD Marketing</h3><span class="pill amb">próxima</span></div><ul class="lista"><li>E-mails da régua aprovados e ligados</li><li>Segmentações por mês de compra, marca, gênero e tempo sem comprar</li><li>Primeira campanha pronta para usar (ex.: cashback para quem comprou em novembro)</li><li>Meta, Google e Instagram ligados ao RD</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-titulo="Semana 7 · Entrega">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">05 · Semana 7 · 21 a 23/12</p>
-    <h2 class="titulo">Treinamento<br><em>e entrega da implantação.</em></h2>
-    <div class="grid-2">
-      <div class="card lime"><div class="card-head"><h3>Vendedoras</h3><span class="pill amb">treinamento</span></div><ul class="lista"><li>Abrir o cliente e ver o que ele comprou, quando e de qual marca</li><li>Montar a agenda de pós-venda, aniversário e cliente sumido</li><li>Atender e disparar mensagens pelo RD Atendimento</li></ul></div>
-      <div class="card lime"><div class="card-head"><h3>Gestão</h3><span class="pill amb">treinamento</span></div><ul class="lista"><li>Dashboard da loja e relatórios do RD Vendas</li><li>Como criar segmentações e campanhas no RD Marketing</li><li>Acompanhamento da régua e dos resultados</li></ul></div>
-    </div>
-    <p class="nota">Entrega da implantação em <strong>23/12/2026</strong>, com 30 dias de acompanhamento depois da entrega.</p>
-  </div>
-</section>
-
-<section class="slide" data-titulo="Janeiro">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">06 · Fase 2 · 08 a 22/01/2027</p>
-    <h2 class="titulo">Fluxo da loja × vendas<br><em>num painel só.</em></h2>
-    <div class="grid-3">
-      <div class="card"><h3>Reunião de indicadores</h3><p>Definir com vocês o que entra no painel gerencial e o que sai.</p></div>
-      <div class="card"><h3>Dashboard gerencial</h3><p>Vendas do Linx, fluxo da AlterVision e dados do RD: conversão, faturamento por hora e por marca.</p></div>
-      <div class="card"><h3>Ajustes finais</h3><p>Correções do que aparecer no uso de dezembro e no acompanhamento.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-titulo="O que vocês pediram">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">07 · Pedidos da reunião de 09/12</p>
-    <h2 class="titulo">O que vocês pediram<br><em>e onde fica.</em></h2>
-    <table>
-      <tr><th>Pedido</th><th>Onde fica</th><th>Quando</th></tr>
-      <tr><td class="l">Ver o que o cliente comprou no pós-venda</td><td>No RD Vendas, cada cliente tem todas as compras, marcas, total gasto e última compra</td><td>já pronto</td></tr>
-      <tr><td class="l">Aniversário do cliente</td><td>Data no cadastro, régua de aniversário e lista no dashboard</td><td>já pronto · e-mails na semana 6</td></tr>
-      <tr><td class="l">Cliente sumido</td><td>Classificação por 90, 180 e 270 dias sem comprar, atualizada todo dia</td><td>já pronto</td></tr>
-      <tr><td class="l">Campanha por mês de compra e valor</td><td>Segmentação no RD Marketing (ex.: cashback de novembro)</td><td>semana 6</td></tr>
-      <tr><td class="l">Campanha por gênero</td><td>Campo de sexo do Linx já está no cliente; vira filtro no RD Marketing</td><td>semana 6</td></tr>
-      <tr><td class="l">Cada vendedora com a própria carteira no WhatsApp</td><td>Proposta da AUTZ esta semana, configuração na semana 6</td><td>semanas 5 e 6</td></tr>
-    </table>
-  </div>
-</section>
-
-<section class="slide" data-titulo="O que precisamos de vocês">
-  <div class="slide-inner">
-    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">The Gallery · Roadmap da implementação</span></div>
-    <p class="label">08 · Para manter a entrega em 23/12</p>
-    <h2 class="titulo">O que precisamos<br><em>de vocês.</em></h2>
-    <table>
-      <tr><th>Item</th><th>Quem</th><th>Para</th></tr>
-      <tr><td class="l">E-mail e celular de cada vendedora</td><td>Mariza</td><td>semana 5</td></tr>
-      <tr><td class="l">Contato de quem cuida do site</td><td>Renan</td><td>semana 5</td></tr>
-      <tr><td class="l">Acesso ao domínio do e-mail (DNS)</td><td>Renan</td><td>semana 5</td></tr>
-      <tr><td class="l">Acessos de Instagram, Google Ads e Google Analytics</td><td>Renan e marketing do shopping</td><td>semana 6</td></tr>
-      <tr><td class="l">Fotos da loja para os e-mails</td><td>Renan</td><td>semana 6</td></tr>
-      <tr><td class="l">Remetente e condições das ofertas da régua</td><td>Cate e Mariza</td><td>semana 6</td></tr>
-      <tr><td class="l">Aprovação dos e-mails da régua</td><td>Cate e Mariza</td><td>semana 6</td></tr>
-    </table>
-    <p class="nota">Combinamos tudo pelo grupo do projeto no WhatsApp.</p>
+    <p class="label">Semanas 5 a 7 · 07 a 23/12 · e janeiro</p>
+    <h2 class="titulo">O que falta <em>até a entrega.</em></h2>
+    <p class="legenda"><span><b class="g">✓</b> concluído</span><span><b class="a">○</b> a fazer</span></p>
+    <div class="grid-2"><div class="wk now"><div class="card-head"><h3>Semana 5<small>07 a 13/12</small></h3><span class="pill lime">esta semana</span></div><ul><li class="f">Fluxo da AlterVision em cada venda (grupos e entradas na hora da compra)</li><li class="f">Dashboard da loja: vendas, vendedoras, marcas, clientes e fluxo</li><li class="f">Reunião de alinhamento de 09/12</li><li class="p">Vendedoras cadastradas no CRM e cada venda ligada à vendedora</li><li class="p">Proposta do WhatsApp com carteira por vendedora</li><li class="p">Código de monitoramento do RD no site</li><li class="p">Domínio de e-mail configurado para os envios</li></ul></div><div class="wk prox"><div class="card-head"><h3>Semana 6<small>14 a 20/12</small></h3><span class="pill amb">próxima</span></div><ul><li class="p">WhatsApp conectado no RD Atendimento, com carteira por vendedora</li><li class="p">Modelos de mensagem: aniversário, pós-venda e cliente sumido</li><li class="p">Botão de WhatsApp do RD no site</li><li class="p">E-mails da régua aprovados e ligados</li><li class="p">Segmentações por mês de compra, marca, gênero e tempo sem comprar</li><li class="p">Meta, Google e Instagram ligados ao RD</li></ul></div><div class="wk prox"><div class="card-head"><h3>Semana 7<small>21 a 23/12</small></h3><span class="pill amb">entrega 23/12</span></div><ul><li class="p">Treinamento das vendedoras: histórico do cliente, agenda de pós-venda e atendimento</li><li class="p">Treinamento da gestão: dashboard, relatórios e campanhas</li><li class="p">Entrega da implantação</li></ul></div><div class="wk prox"><div class="card-head"><h3>Janeiro<small>08 a 22/01/2027</small></h3><span class="pill amb">fase 2</span></div><ul><li class="p">Reunião de indicadores</li><li class="p">Dashboard gerencial: Linx, AlterVision e RD num painel só</li><li class="p">Ajustes do uso de dezembro</li></ul></div></div>
   </div>
 </section>
 
