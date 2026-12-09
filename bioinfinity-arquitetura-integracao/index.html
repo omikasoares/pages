@@ -99,6 +99,29 @@ footer{margin-top:48px;border-top:1px solid var(--bw);padding-top:14px;font-size
 .entra{animation:sobe .5s ease both}
 @keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.entra{animation:none}}
+
+svg.visao-m{display:block}svg.visao-d{display:none}
+.m-t{font-size:20px;font-weight:700;fill:var(--white)}
+.m-s{font-size:15px;fill:var(--gray)}.m-s.lime{fill:var(--lime)}
+.m-p{font-size:16px;font-weight:700;fill:var(--white)}.m-p.cinza{fill:var(--gray)}
+.m-c{font-size:15px;font-weight:700;fill:var(--lime)}
+.m-n{font-size:13px;fill:var(--gray)}
+@media (min-width:640px){svg.visao-m{display:none}svg.visao-d{display:block}}
+html,body{overflow-x:hidden}
+h1,h2,.lede,.meta{overflow-wrap:anywhere}
+.visao-wrap{max-width:720px;margin:0 auto}
+svg.matriz{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.visao .pill{fill:var(--bg2);stroke:rgba(233,255,74,.45);stroke-width:1.5}
+.pill-t{font-size:17px;font-weight:700;fill:var(--white)}
+.pill-s{font-size:15px;font-weight:600;fill:var(--lime)}
+.matriz .zebra{fill:rgba(255,255,255,.025)}
+.matriz .raia{stroke:rgba(255,255,255,.1);stroke-width:2;stroke-dasharray:3 6}
+.matriz .cab{fill:var(--surface);stroke:rgba(255,255,255,.14)}
+.matriz .cab-ip{fill:var(--surface2);stroke:var(--lime)}
+.m-nome{font-size:18px;font-weight:600;fill:var(--white)}
+.prin-h{margin:22px 0 12px}
+ol.prin{list-style:none;padding:0;margin:0}
+ol.prin li{background:var(--surface);border:1px solid var(--bw);border-radius:12px;padding:14px 16px}
 @media (min-width:640px){.wrap{padding:28px 24px 80px}h1{font-size:38px}.grid.g2{grid-template-columns:1fr 1fr}.cliente{font-size:12px}}
 @media (min-width:960px){.grid.g3{grid-template-columns:repeat(3,1fr)}.dois{grid-template-columns:1fr 1.15fr;align-items:start}.painel{padding:20px}}
 </style>
@@ -117,66 +140,92 @@ footer{margin-top:48px;border-top:1px solid var(--bw);padding-top:14px;font-size
 <section aria-labelledby="h-visao">
 <p class="label">Visão geral</p>
 <h2 id="h-visao">Quem fala com quem</h2>
-<p class="sec-lede">Setas lime mostram para onde vão os dados. Os números são os fluxos detalhados mais abaixo.</p>
-<div class="dois">
-<div class="painel"><svg class="visao" viewBox="0 0 520 820" role="img" aria-labelledby="t-visao d-visao">
+<p class="sec-lede">Três grupos de fluxos ligam os sistemas: cadastros, negociação e pedido e pós-venda. A matriz e os cartões mais abaixo detalham cada fluxo.</p>
+<div class="painel visao-wrap"><svg class="visao visao-d" viewBox="0 0 640 800" role="img" aria-labelledby="t-visao d-visao">
 <title id="t-visao">Visão geral da integração</title>
-<desc id="d-visao">RD CRM no topo, iPaaS TOTVS no meio e Protheus embaixo, com o WMS ligado ao Protheus. À direita, o storage do PDF da proposta e a integração atual da BW8, tracejada, que convive até a validação.</desc>
+<desc id="d-visao">RD CRM no topo, iPaaS TOTVS no meio e Protheus embaixo, ligados por três grupos de fluxos: cadastros, negociação e pedido e pós-venda. O WMS fica ligado ao Protheus. À direita, o storage do PDF da proposta e a integração atual da BW8, tracejada, que convive até a validação.</desc>
 <defs>
-<marker id="pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker>
-<marker id="pc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a9fa8"/></marker>
+<marker id="pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker>
+<marker id="pc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a9fa8"/></marker>
 </defs>
-<rect class="sis" x="12" y="12" width="352" height="124" rx="14"/>
-<g transform="translate(30 32)" class="ico"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></g>
-<text class="sis-t" x="64" y="52">RD Station CRM</text>
-<text class="sis-s" x="30" y="84">funis, negócios, produtos,</text>
-<text class="sis-s" x="30" y="105">tarefas e proposta</text>
-<text class="sis-s lime" x="30" y="126">F12 clone entre funis</text>
-<rect class="sis ip" x="12" y="300" width="352" height="134" rx="14"/>
-<g transform="translate(30 320)" class="ico"><path d="M4 7h10M4 17h10M14 4l3 3-3 3M14 14l3 3-3 3M20 7v10"/></g>
-<text class="sis-t" x="64" y="340">iPaaS TOTVS</text>
-<text class="sis-s" x="30" y="372">fluxos, filas, chamadas em lote</text>
-<text class="sis-s" x="30" y="394">log, alerta e "Retorno Protheus"</text>
-<text class="sis-s lime" x="30" y="420">licença Standard temporária</text>
-<rect class="sis" x="12" y="600" width="352" height="112" rx="14"/>
-<g transform="translate(30 620)" class="ico"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
-<text class="sis-t" x="64" y="640">Protheus</text>
-<text class="sis-s" x="30" y="672">fonte da verdade: cliente, preço,</text>
-<text class="sis-s" x="30" y="694">estoque, pedido e faturamento</text>
-<rect class="sis menor" x="96" y="752" width="184" height="54" rx="12"/>
-<text class="sis-t2" x="188" y="785" text-anchor="middle">WMS</text>
-<line class="liga" x1="188" y1="714" x2="188" y2="750" marker-end="url(#pc)" marker-start="url(#pc)"/>
-<text class="nota" x="200" y="738">já integrado</text>
-<line class="seta" x1="90" y1="140" x2="90" y2="296" marker-end="url(#pv)"/>
-<text class="chips" x="104" y="196">F4 F7</text><text class="chips" x="104" y="220">F8</text>
-<text class="nota" x="104" y="244">RD envia</text>
-<line class="seta" x1="300" y1="296" x2="300" y2="140" marker-end="url(#pv)"/>
-<text class="chips" x="286" y="186" text-anchor="end">F1 F3 F5</text><text class="chips" x="286" y="210" text-anchor="end">F6 F7 F9</text><text class="chips" x="286" y="234" text-anchor="end">F10 F11</text>
-<text class="nota" x="286" y="258" text-anchor="end">RD recebe</text>
-<line class="seta" x1="90" y1="438" x2="90" y2="596" marker-end="url(#pv)"/>
-<text class="chips" x="104" y="500">F4 F8</text>
-<text class="nota" x="104" y="524">grava no ERP</text>
-<line class="seta" x1="300" y1="596" x2="300" y2="438" marker-end="url(#pv)"/>
-<text class="chips" x="286" y="490" text-anchor="end">F1 F2 F3</text><text class="chips" x="286" y="514" text-anchor="end">F5 F6 F9</text><text class="chips" x="286" y="538" text-anchor="end">F10</text>
-<text class="nota" x="286" y="562" text-anchor="end">lê do ERP em lote</text>
-<rect class="sis menor" x="384" y="330" width="126" height="74" rx="12"/>
-<text class="sis-t2" x="447" y="360" text-anchor="middle">Storage</text>
-<text class="nota" x="447" y="384" text-anchor="middle">PDF proposta</text>
-<line class="seta" x1="366" y1="367" x2="380" y2="367" marker-end="url(#pv)"/>
-<text class="chips" x="374" y="352" text-anchor="middle">F7</text>
-<rect class="bw8" x="384" y="150" width="126" height="140" rx="12"/>
-<text class="sis-t2 cinza" x="447" y="180" text-anchor="middle">BW8</text>
-<text class="nota" x="447" y="206" text-anchor="middle">integração</text>
-<text class="nota" x="447" y="226" text-anchor="middle">atual, convive</text>
-<text class="nota" x="447" y="246" text-anchor="middle">até validar,</text>
-<text class="nota" x="447" y="266" text-anchor="middle">depois sai</text>
-<path class="liga trac" d="M447 150 V74 H368"/>
-<path class="liga trac" d="M506 290 V656 H368"/>
+<rect class="sis" x="12" y="12" width="420" height="96" rx="14"/>
+<g transform="translate(32 32)" class="ico"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></g>
+<text class="sis-t" x="66" y="52">RD Station CRM</text>
+<text class="sis-s" x="32" y="86">funis, negócios, produtos, tarefas, proposta</text>
+<rect class="sis ip" x="12" y="316" width="420" height="112" rx="14"/>
+<g transform="translate(32 336)" class="ico"><path d="M4 7h10M4 17h10M14 4l3 3-3 3M14 14l3 3-3 3M20 7v10"/></g>
+<text class="sis-t" x="66" y="356">iPaaS TOTVS</text>
+<text class="sis-s" x="32" y="388">fluxos, filas, chamadas em lote, alertas</text>
+<text class="sis-s lime" x="32" y="412">licença Standard temporária</text>
+<rect class="sis" x="12" y="596" width="420" height="96" rx="14"/>
+<g transform="translate(32 616)" class="ico"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text class="sis-t" x="66" y="636">Protheus</text>
+<text class="sis-s" x="32" y="670">cliente, preço, estoque, pedido, nota</text>
+<rect class="sis menor" x="130" y="732" width="184" height="54" rx="12"/>
+<text class="sis-t2" x="222" y="766" text-anchor="middle">WMS</text>
+<line class="liga" x1="222" y1="694" x2="222" y2="730" marker-end="url(#pc)" marker-start="url(#pc)"/>
+<text class="nota" x="234" y="718">já integrado</text>
+<line class="seta" x1="82" y1="112" x2="82" y2="312" marker-end="url(#pv)" marker-start="url(#pv)"/>
+<line class="seta" x1="82" y1="432" x2="82" y2="592" marker-end="url(#pv)" marker-start="url(#pv)"/>
+<rect class="pill" x="18" y="181.0" width="128" height="62" rx="12"/>
+<text class="pill-t" x="82" y="209.0" text-anchor="middle">Cadastros</text><text class="pill-s" x="82" y="231.0" text-anchor="middle">F1 a F4</text>
+<line class="seta" x1="222" y1="112" x2="222" y2="312" marker-end="url(#pv)" marker-start="url(#pv)"/>
+<line class="seta" x1="222" y1="432" x2="222" y2="592" marker-end="url(#pv)" marker-start="url(#pv)"/>
+<rect class="pill" x="158" y="181.0" width="128" height="62" rx="12"/>
+<text class="pill-t" x="222" y="209.0" text-anchor="middle">Negociação</text><text class="pill-s" x="222" y="231.0" text-anchor="middle">F5 a F7</text>
+<line class="seta" x1="362" y1="112" x2="362" y2="312" marker-end="url(#pv)" marker-start="url(#pv)"/>
+<line class="seta" x1="362" y1="432" x2="362" y2="592" marker-end="url(#pv)" marker-start="url(#pv)"/>
+<rect class="pill" x="298" y="171.0" width="128" height="82" rx="12"/>
+<text class="pill-t" x="362" y="199.0" text-anchor="middle">Pedido e</text><text class="pill-t" x="362" y="221.0" text-anchor="middle">pós-venda</text>
+<text class="pill-s" x="362" y="243.0" text-anchor="middle">F8 a F12</text>
+<rect class="sis menor" x="478" y="330" width="122" height="84" rx="12"/>
+<text class="sis-t2" x="539" y="364" text-anchor="middle">Storage</text>
+<text class="nota" x="539" y="390" text-anchor="middle">PDF proposta</text>
+<line class="seta" x1="436" y1="372" x2="474" y2="372" marker-end="url(#pv)"/>
+<text class="chips" x="455" y="358" text-anchor="middle">F7</text>
+<rect class="bw8" x="478" y="470" width="150" height="150" rx="12"/>
+<text class="sis-t2 cinza" x="553" y="504" text-anchor="middle">BW8</text>
+<text class="nota" x="553" y="532" text-anchor="middle">integração atual</text>
+<text class="nota" x="553" y="554" text-anchor="middle">convive até</text>
+<text class="nota" x="553" y="576" text-anchor="middle">a validação,</text>
+<text class="nota" x="553" y="598" text-anchor="middle">depois sai</text>
+<path class="liga trac" d="M553 620 V644 H434"/>
+<path class="liga trac" d="M620 470 V60 H434"/>
+</svg><svg class="visao visao-m" viewBox="0 0 360 700" role="img" aria-label="Visão geral da integração no celular: RD CRM, três grupos de fluxos, iPaaS TOTVS, storage do PDF, Protheus, WMS e BW8 em convivência">
+<defs><marker id="pvm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker><marker id="pcm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a9fa8"/></marker></defs>
+<rect class="sis" x="6" y="8" width="348" height="72" rx="12"/>
+<g transform="translate(20 22)" class="ico"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></g>
+<text class="m-t" x="52" y="40">RD Station CRM</text>
+<text class="m-s" x="20" y="66">funis, negócios, produtos, proposta</text>
+<line class="seta" x1="26" y1="84" x2="26" y2="250" marker-end="url(#pvm)" marker-start="url(#pvm)"/>
+<rect class="pill" x="48" y="96" width="306" height="42" rx="10"/><text class="m-p" x="62" y="123">Cadastros</text><text class="m-c" x="340" y="123" text-anchor="end">F1 a F4</text>
+<rect class="pill" x="48" y="146" width="306" height="42" rx="10"/><text class="m-p" x="62" y="173">Negociação</text><text class="m-c" x="340" y="173" text-anchor="end">F5 a F7</text>
+<rect class="pill" x="48" y="196" width="306" height="42" rx="10"/><text class="m-p" x="62" y="223">Pedido e pós-venda</text><text class="m-c" x="340" y="223" text-anchor="end">F8 a F12</text>
+<rect class="sis ip" x="6" y="254" width="348" height="84" rx="12"/>
+<g transform="translate(20 268)" class="ico"><path d="M4 7h10M4 17h10M14 4l3 3-3 3M14 14l3 3-3 3M20 7v10"/></g>
+<text class="m-t" x="52" y="286">iPaaS TOTVS</text>
+<text class="m-s" x="20" y="310">fluxos, filas, lote, alertas</text>
+<text class="m-s lime" x="20" y="330">licença Standard temporária</text>
+<line class="seta" x1="270" y1="342" x2="270" y2="364" marker-end="url(#pvm)"/>
+<rect class="sis menor" x="196" y="368" width="158" height="46" rx="10"/>
+<text class="m-p" x="275" y="390" text-anchor="middle">Storage</text>
+<text class="m-n" x="275" y="407" text-anchor="middle">PDF da proposta (F7)</text>
+<line class="seta" x1="26" y1="342" x2="26" y2="472" marker-end="url(#pvm)" marker-start="url(#pvm)"/>
+<rect class="sis" x="6" y="476" width="348" height="70" rx="12"/>
+<g transform="translate(20 490)" class="ico"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text class="m-t" x="52" y="508">Protheus</text>
+<text class="m-s" x="20" y="532">cliente, preço, estoque, pedido</text>
+<line class="liga" x1="180" y1="548" x2="180" y2="574" marker-end="url(#pcm)" marker-start="url(#pcm)"/>
+<text class="m-n" x="192" y="566">já integrado</text>
+<rect class="sis menor" x="110" y="578" width="140" height="42" rx="10"/>
+<text class="m-p" x="180" y="605" text-anchor="middle">WMS</text>
+<rect class="bw8" x="6" y="636" width="348" height="58" rx="10"/>
+<text class="m-p cinza" x="20" y="660">BW8, integração atual</text>
+<text class="m-n" x="20" y="682">convive até a validação, depois sai</text>
 </svg>
-<div class="leg"><span><i></i>fluxo novo</span><span><i class="t"></i>convivência / ligação existente</span></div></div>
-<div class="card">
-<h3>Princípios</h3>
-<ol class="prin">
+<div class="leg"><span><i></i>fluxo novo (nos dois sentidos)</span><span><i class="t"></i>convivência / ligação existente</span></div></div>
+<h3 class="prin-h">Princípios</h3>
+<ol class="prin grid g2 g3">
 <li><strong>Fonte da verdade no Protheus.</strong> Cadastro, tabela de preço, estoque e pedido nascem ou são confirmados lá.</li>
 <li><strong>Chamadas em lote.</strong> Uma chamada busca o estoque de todos os produtos, por exemplo, para economizar requisições do iPaaS.</li>
 <li><strong>Sem desligar nada antes da hora.</strong> A integração atual roda até a nova passar nos testes com 30 a 50 pedidos.</li>
@@ -184,115 +233,67 @@ footer{margin-top:48px;border-top:1px solid var(--bw);padding-top:14px;font-size
 <li><strong>Vendedor vê só o preço do cliente.</strong> As outras tabelas ficam no iPaaS, fora da tela do RD.</li>
 <li><strong>Proposta por link.</strong> O PDF vai para um storage e o RD recebe só o link, o que evita a espera de 5 a 20 minutos de hoje.</li>
 </ol>
-</div>
-</div>
 </section>
 
 <section aria-labelledby="h-raias">
 <p class="label">Os 12 fluxos</p>
-<h2 id="h-raias">Direção, gatilho e chave de cada fluxo</h2>
-<p class="sec-lede">O ponto marca a origem do dado e a seta, o destino. Passe o dedo ou o mouse sobre uma linha para destacá-la.</p>
-<div class="painel"><svg class="raias" viewBox="0 0 520 1528" role="img" aria-labelledby="t-raias d-raias">
-<title id="t-raias">Os 12 fluxos entre RD CRM, iPaaS e Protheus</title><desc id="d-raias">Cada linha é um fluxo, com a seta indo da origem para o destino dos dados, o gatilho e a chave.</desc>
-<defs><marker id="ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker></defs>
-<line class="raia" x1="70" y1="70" x2="70" y2="1520"/>
-<rect class="cab" x="8" y="14" width="124" height="44" rx="10"/>
-<text class="cab-t" x="70" y="42" text-anchor="middle">RD CRM</text>
-<line class="raia" x1="260" y1="70" x2="260" y2="1520"/>
-<rect class="cab cab-ip" x="198" y="14" width="124" height="44" rx="10"/>
-<text class="cab-t" x="260" y="42" text-anchor="middle">iPaaS TOTVS</text>
-<line class="raia" x1="450" y1="70" x2="450" y2="1520"/>
-<rect class="cab" x="388" y="14" width="124" height="44" rx="10"/>
-<text class="cab-t" x="450" y="42" text-anchor="middle">Protheus</text>
-<g class="fluxo" id="svg-f1">
-<text class="f-tit" x="10" y="110"><tspan class="f-num">F1</tspan>  Produtos</text>
-<circle class="orig" cx="450" cy="136" r="5"/>
-<line class="seta" x1="442" y1="136" x2="78" y2="136" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="168"><tspan class="f-lbl">Gatilho</tspan> Agendado diário</text>
-<text class="f-det" x="10" y="192"><tspan class="f-lbl">Chave</tspan> código Protheus (SKU)</text>
-</g>
-<g class="fluxo" id="svg-f2">
-<text class="f-tit" x="10" y="228"><tspan class="f-num">F2</tspan>  Tabelas de preço</text>
-<circle class="orig" cx="450" cy="254" r="5"/>
-<line class="seta" x1="442" y1="254" x2="268" y2="254" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="286"><tspan class="f-lbl">Gatilho</tspan> Agendado + sob demanda</text>
-<text class="f-det" x="10" y="310"><tspan class="f-lbl">Chave</tspan> tabela + produto</text>
-</g>
-<g class="fluxo" id="svg-f3">
-<text class="f-tit" x="10" y="346"><tspan class="f-num">F3</tspan>  Clientes</text>
-<circle class="orig" cx="450" cy="372" r="5"/>
-<line class="seta" x1="442" y1="372" x2="78" y2="372" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="404"><tspan class="f-lbl">Gatilho</tspan> Agendado diário + sob demanda</text>
-<text class="f-det" x="10" y="428"><tspan class="f-lbl">Chave</tspan> CNPJ x cliente + loja</text>
-</g>
-<g class="fluxo" id="svg-f4">
-<text class="f-tit" x="10" y="464"><tspan class="f-num">F4</tspan>  Cliente novo</text>
-<circle class="orig" cx="70" cy="490" r="5"/>
-<line class="seta" x1="78" y1="490" x2="442" y2="490" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="522"><tspan class="f-lbl">Gatilho</tspan> Empresa criada no RD</text>
-<text class="f-det" x="10" y="546"><tspan class="f-lbl">Chave</tspan> CNPJ</text>
-</g>
-<g class="fluxo" id="svg-f5">
-<text class="f-tit" x="10" y="582"><tspan class="f-num">F5</tspan>  Preço na negociação</text>
-<circle class="orig" cx="450" cy="608" r="5"/>
-<line class="seta" x1="442" y1="608" x2="78" y2="608" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="640"><tspan class="f-lbl">Gatilho</tspan> Produto incluído no negócio</text>
-<text class="f-det" x="10" y="664"><tspan class="f-lbl">Chave</tspan> tabela do cliente + produto</text>
-</g>
-<g class="fluxo" id="svg-f6">
-<text class="f-tit" x="10" y="700"><tspan class="f-num">F6</tspan>  Estoque</text>
-<circle class="orig" cx="450" cy="726" r="5"/>
-<line class="seta" x1="442" y1="726" x2="78" y2="726" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="758"><tspan class="f-lbl">Gatilho</tspan> Agendado (15 a 30 min)</text>
-<text class="f-det" x="10" y="782"><tspan class="f-lbl">Chave</tspan> produto + filial</text>
-</g>
-<g class="fluxo" id="svg-f7">
-<text class="f-tit" x="10" y="818"><tspan class="f-num">F7</tspan>  Proposta em PDF</text>
-<path class="seta" d="M76 836 H254"  marker-end="url(#ponta)"/>
-<path class="seta volta" d="M254 852 H78" marker-end="url(#ponta)"/>
-<rect class="store" x="280" y="830" width="150" height="28" rx="7"/>
-<text class="store-t" x="355" y="849" text-anchor="middle">storage do PDF</text>
-<line class="seta fina" x1="264" y1="844" x2="276" y2="844" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="876"><tspan class="f-lbl">Gatilho</tspan> Vendedor pede a proposta</text>
-<text class="f-det" x="10" y="900"><tspan class="f-lbl">Chave</tspan> negociação + nº proposta</text>
-</g>
-<g class="fluxo" id="svg-f8">
-<text class="f-tit" x="10" y="936"><tspan class="f-num">F8</tspan>  Pedido</text>
-<circle class="orig" cx="70" cy="962" r="5"/>
-<line class="seta" x1="78" y1="962" x2="442" y2="962" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="994"><tspan class="f-lbl">Gatilho</tspan> Negócio ganho (webhook)</text>
-<text class="f-det" x="10" y="1018"><tspan class="f-lbl">Chave</tspan> ID negociação = nº pedido RD</text>
-</g>
-<g class="fluxo" id="svg-f9">
-<text class="f-tit" x="10" y="1054"><tspan class="f-num">F9</tspan>  Status do pedido</text>
-<circle class="orig" cx="450" cy="1080" r="5"/>
-<line class="seta" x1="442" y1="1080" x2="78" y2="1080" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="1112"><tspan class="f-lbl">Gatilho</tspan> Agendado</text>
-<text class="f-det" x="10" y="1136"><tspan class="f-lbl">Chave</tspan> nº pedido Protheus</text>
-</g>
-<g class="fluxo" id="svg-f10">
-<text class="f-tit" x="10" y="1172"><tspan class="f-num">F10</tspan>  Pedido duplicado</text>
-<circle class="orig" cx="450" cy="1198" r="5"/>
-<line class="seta" x1="442" y1="1198" x2="78" y2="1198" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="1230"><tspan class="f-lbl">Gatilho</tspan> Agendado</text>
-<text class="f-det" x="10" y="1254"><tspan class="f-lbl">Chave</tspan> pedido sem nº RD</text>
-</g>
-<g class="fluxo" id="svg-f11">
-<text class="f-tit" x="10" y="1290"><tspan class="f-num">F11</tspan>  Retorno de erro</text>
-<circle class="orig" cx="260" cy="1316" r="5"/>
-<line class="seta" x1="252" y1="1316" x2="78" y2="1316" marker-end="url(#ponta)"/>
-<text class="f-det" x="10" y="1348"><tspan class="f-lbl">Gatilho</tspan> A cada falha</text>
-<text class="f-det" x="10" y="1372"><tspan class="f-lbl">Chave</tspan> ID negociação</text>
-</g>
-<g class="fluxo" id="svg-f12">
-<text class="f-tit" x="10" y="1408"><tspan class="f-num">F12</tspan>  Clone entre funis</text>
-<path class="seta" d="M76 1426 C160 1408,160 1460,80 1442" fill="none" marker-end="url(#ponta)"/>
-<text class="f-det" x="174" y="1440">venda para pós-venda</text>
-<text class="f-det" x="10" y="1466"><tspan class="f-lbl">Gatilho</tspan> Negócio ganho</text>
-<text class="f-det" x="10" y="1490"><tspan class="f-lbl">Chave</tspan> ID negociação original</text>
-</g>
+<h2 id="h-raias">De onde sai e para onde vai cada fluxo</h2>
+<p class="sec-lede">O ponto marca a origem do dado e a seta, o destino. Gatilho e chave de cada fluxo estão nos cartões logo abaixo.</p>
+<div class="painel"><svg class="matriz" viewBox="0 0 530 696" role="img" aria-labelledby="t-mat d-mat">
+<title id="t-mat">Matriz dos 12 fluxos</title><desc id="d-mat">Cada linha é um fluxo; a seta vai do sistema de origem ao de destino dos dados.</desc>
+<defs><marker id="pm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker></defs>
+<rect class="cab" x="218" y="16" width="100" height="44" rx="10"/>
+<text class="cab-t" x="268" y="44" text-anchor="middle">RD CRM</text>
+<line class="raia" x1="268" y1="70" x2="268" y2="690"/>
+<rect class="cab cab-ip" x="328" y="16" width="100" height="44" rx="10"/>
+<text class="cab-t" x="378" y="44" text-anchor="middle">iPaaS</text>
+<line class="raia" x1="378" y1="70" x2="378" y2="690"/>
+<rect class="cab" x="428" y="16" width="100" height="44" rx="10"/>
+<text class="cab-t" x="478" y="44" text-anchor="middle">Protheus</text>
+<line class="raia" x1="478" y1="70" x2="478" y2="690"/>
+<rect class="zebra" x="0" y="71.0" width="530" height="50"/>
+<text class="m-nome" x="8" y="102"><tspan class="f-num">F1</tspan> Produtos</text>
+<circle class="orig" cx="478" cy="96" r="5"/>
+<line class="seta" x1="468" y1="96" x2="278" y2="96" marker-end="url(#pm)"/>
+<text class="m-nome" x="8" y="152"><tspan class="f-num">F2</tspan> Tabelas de preço</text>
+<circle class="orig" cx="478" cy="146" r="5"/>
+<line class="seta" x1="468" y1="146" x2="388" y2="146" marker-end="url(#pm)"/>
+<rect class="zebra" x="0" y="171.0" width="530" height="50"/>
+<text class="m-nome" x="8" y="202"><tspan class="f-num">F3</tspan> Clientes</text>
+<circle class="orig" cx="478" cy="196" r="5"/>
+<line class="seta" x1="468" y1="196" x2="278" y2="196" marker-end="url(#pm)"/>
+<text class="m-nome" x="8" y="252"><tspan class="f-num">F4</tspan> Cliente novo</text>
+<circle class="orig" cx="268" cy="246" r="5"/>
+<line class="seta" x1="278" y1="246" x2="468" y2="246" marker-end="url(#pm)"/>
+<rect class="zebra" x="0" y="271.0" width="530" height="50"/>
+<text class="m-nome" x="8" y="302"><tspan class="f-num">F5</tspan> Preço na negociação</text>
+<circle class="orig" cx="478" cy="296" r="5"/>
+<line class="seta" x1="468" y1="296" x2="278" y2="296" marker-end="url(#pm)"/>
+<text class="m-nome" x="8" y="352"><tspan class="f-num">F6</tspan> Estoque</text>
+<circle class="orig" cx="478" cy="346" r="5"/>
+<line class="seta" x1="468" y1="346" x2="278" y2="346" marker-end="url(#pm)"/>
+<rect class="zebra" x="0" y="371.0" width="530" height="50"/>
+<text class="m-nome" x="8" y="402"><tspan class="f-num">F7</tspan> Proposta em PDF</text>
+<line class="seta" x1="276" y1="390" x2="370" y2="390" marker-end="url(#pm)"/>
+<line class="seta volta" x1="370" y1="403" x2="276" y2="403" marker-end="url(#pm)"/>
+<text class="m-nome" x="8" y="452"><tspan class="f-num">F8</tspan> Pedido</text>
+<circle class="orig" cx="268" cy="446" r="5"/>
+<line class="seta" x1="278" y1="446" x2="468" y2="446" marker-end="url(#pm)"/>
+<rect class="zebra" x="0" y="471.0" width="530" height="50"/>
+<text class="m-nome" x="8" y="502"><tspan class="f-num">F9</tspan> Status do pedido</text>
+<circle class="orig" cx="478" cy="496" r="5"/>
+<line class="seta" x1="468" y1="496" x2="278" y2="496" marker-end="url(#pm)"/>
+<text class="m-nome" x="8" y="552"><tspan class="f-num">F10</tspan> Pedido duplicado</text>
+<circle class="orig" cx="478" cy="546" r="5"/>
+<line class="seta" x1="468" y1="546" x2="278" y2="546" marker-end="url(#pm)"/>
+<rect class="zebra" x="0" y="571.0" width="530" height="50"/>
+<text class="m-nome" x="8" y="602"><tspan class="f-num">F11</tspan> Retorno de erro</text>
+<circle class="orig" cx="378" cy="596" r="5"/>
+<line class="seta" x1="368" y1="596" x2="278" y2="596" marker-end="url(#pm)"/>
+<text class="m-nome" x="8" y="652"><tspan class="f-num">F12</tspan> Clone entre funis</text>
+<path class="seta" d="M274 638 C338 620,338 668,278 654" marker-end="url(#pm)"/>
 </svg>
-<div class="leg"><span><i></i>dado indo da origem para o destino</span><span><i class="d"></i>link voltando para o RD (F7)</span></div></div>
+<div class="leg"><span><i></i>dado indo da origem para o destino</span><span><i class="d"></i>link da proposta voltando para o RD (F7)</span><span>F12: cópia dentro do próprio RD</span></div></div>
 </section>
 
 <section aria-labelledby="h-leg">
