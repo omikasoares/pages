@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autz · Design System 3 · Editorial e cinético</title>
+<meta name="description" content="Design system DS3 do site da Autz: tipografia, cores, componentes, ícones, fundos, movimento e comportamento mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets-ds3/ds3.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo" aria-label="Autz, início"><img src="assets-ds3/autz-logo-petroleo.png" alt="Autz" width="1900" height="778"></a>
+    <ul class="nav-links">
+      <li><button type="button" id="megaBtn" aria-expanded="false" aria-controls="mega">Soluções <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li><a href="#">Sobre</a></li>
+      <li><a href="#">Carreiras</a></li>
+    </ul>
+    <div class="nav-right">
+      <nav class="lang" aria-label="Idioma"><a href="#" aria-current="true" lang="pt-BR">PT</a><span>|</span><a href="#" lang="en">EN</a><span>|</span><a href="#" lang="es">ES</a></nav>
+      <a class="btn btn-sm" href="#contato"><span class="lbl">Falar com um consultor</span></a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><i></i></button>
+    </div>
+  </div>
+  <div class="mega" id="mega" role="region" aria-label="Soluções">
+    <div class="wrap mega-grid" data-mega></div>
+  </div>
+</header>
+
+<!-- Menu de celular -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <ul>
+    <li><button type="button" class="mi" style="--i:0" id="mSolBtn" aria-expanded="false" aria-controls="mSol">Soluções <span aria-hidden="true">+</span></button>
+      <div class="msub" id="mSol"><div data-msol></div></div></li>
+    <li><a class="mi" style="--i:1" href="#metodo">Método</a></li>
+    <li><a class="mi" style="--i:2" href="#cases">Cases</a></li>
+    <li><a class="mi" style="--i:3" href="#insights">Insights</a></li>
+    <li><a class="mi" style="--i:4" href="#">Sobre</a></li>
+    <li><a class="mi" style="--i:5" href="#">Carreiras</a></li>
+  </ul>
+  <div class="mnav-foot">
+    <img src="assets-ds3/autz-logo-petroleo.png" alt="Autz" width="1900" height="778" style="height:28px;width:auto">
+    <nav class="lang" aria-label="Idioma"><a href="#" aria-current="true">PT</a><span>|</span><a href="#">EN</a><span>|</span><a href="#">ES</a></nav>
+    <a class="btn btn-lg" href="#contato"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></a>
+  </div>
+</div>
+
+<main id="conteudo">
+
+<!-- ================= 00 HERO ================= -->
+<section class="hero sec" id="topo">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="glow" aria-hidden="true"></div><div class="glow2" aria-hidden="true"></div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap hero-body">
+    <p class="kicker t-h6 fx" style="--d:100ms"><span class="dot"></span>Consultoria de Marketing, Vendas e Tecnologia</p>
+    <h1 class="t-hero" aria-label="Inteligência, Confiança e Execução."><span class="l" aria-hidden="true"><span class="w" style="--i:0">Inteligência,</span></span><span class="l" aria-hidden="true"><span class="w" style="--i:1">Confiança</span></span><span class="l" aria-hidden="true"><span class="w amp" style="--i:2">&amp;</span> <span class="w" style="--i:3">Execução<span class="dotl"></span></span></span></h1>
+    <div class="hero-grid">
+      <h2 class="t-h3" aria-label="Sua empresa já tem as ferramentas. A gente faz elas venderem juntas.">
+        <span aria-hidden="true">
+        <span class="w" style="--d0:700ms;--i:0">Sua</span> <span class="w" style="--d0:700ms;--i:1">empresa</span> <span class="w" style="--d0:700ms;--i:2">já</span> <span class="w" style="--d0:700ms;--i:3">tem</span> <span class="w" style="--d0:700ms;--i:4">as</span> <span class="w" style="--d0:700ms;--i:5">ferramentas.</span>
+        <span class="w muted" style="--d0:700ms;--i:6">A</span> <span class="w muted" style="--d0:700ms;--i:7">gente</span> <span class="w muted" style="--d0:700ms;--i:8">faz</span> <span class="w muted" style="--d0:700ms;--i:9">elas</span> <span class="w hl" style="--d0:700ms;--i:10">venderem</span> <span class="w hl" style="--d0:700ms;--i:11">juntas.</span>
+        </span>
+      </h2>
+      <div>
+        <p class="sub-p fx" style="--d:1700ms">Conectamos marketing, vendas e tecnologia, com estratégia, dados e inteligência artificial, para transformar o que a sua empresa já tem em uma operação comercial previsível.</p>
+        <div class="hero-cta fx" style="--d:1900ms">
+          <a class="btn btn-lg magnet" href="#contato"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></a>
+          <a class="btn btn-lg btn-sec magnet" href="#contato"><span class="lbl">Diagnosticar minha operação</span></a>
+        </div>
+        <p class="cred fx" style="--d:2050ms">Parceira TOTVS · Nível Diamante</p>
+      </div>
+    </div>
+  </div>
+  <div class="marquee fx" style="--d:2200ms" aria-label="Entregas da Autz">
+    <div class="marquee-track" data-marquee="Captação|Segmentação|Automação e e-mail|Nutrição|CRM e cadência|Atendimento e WhatsApp|Agentes de IA|Gestão do time|IA para Negócios|Integrações com ERP|Dados e dashboards"></div>
+  </div>
+  <span class="scroll-hint" aria-hidden="true">ROLE</span>
+</section>
+
+<!-- Sumário -->
+<section class="sec alt tight" style="padding-bottom:calc(var(--sec-y)*.6)">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <p class="t-h6 muted" style="margin:0">Manifesto · Design system 3, editorial e cinético</p>
+    <p class="scrub-txt" data-scrub>Cada ferramenta sozinha é uma ilha. O marketing atrai o cliente num sistema. O vendedor negocia no WhatsApp. O pedido nasce no ERP. A diretoria pede o número numa planilha. O resultado é cliente perdido, follow-up esquecido e decisão no achismo. Sem ilhas: a Autz conecta tudo no mesmo fluxo.</p>
+    <nav class="toc" aria-label="Sumário">
+      <a href="#tipo"><b>01</b>Tipografia</a><a href="#cores"><b>02</b>Cores</a><a href="#comp"><b>03</b>Componentes</a><a href="#icones"><b>04</b>Ícones</a><a href="#fundos"><b>05</b>Fundos</a><a href="#mov"><b>06</b>Movimento</a><a href="#espaco"><b>07</b>Espaçamento</a><a href="#mobile"><b>08</b>Mobile</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= 01 TIPOGRAFIA ================= -->
+<section class="sec" id="tipo">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>01</b> Tipografia</span>
+      <h2 class="t-h1"><span class="ln"><span>Uma fonte.</span></span><span class="ln"><span style="--i:1">Muita voz.</span></span></h2>
+      <p class="sec-desc">Poppins em 400, 500, 600, 700 e 800. Títulos grandes, pesados e com tracking negativo; corpo arejado. Tudo em clamp(): cresce com a tela, sem saltos. Valores abaixo em 360, 768 e 1440 px.</p>
+    </header>
+    <div data-type></div>
+  </div>
+</section>
+
+<!-- ================= 02 CORES ================= -->
+<section class="sec alt" id="cores">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>02</b> Cores</span>
+      <h2 class="t-h1"><span class="ln"><span>Branco de base.</span></span><span class="ln"><span style="--i:1">Lime de <span class="hl">sinal</span>.</span></span></h2>
+      <p class="sec-desc">O site é claro: branco e cinza #F4F6F6 na maior parte, texto em petróleo. Petróleo como fundo só na faixa de IA, no CTA final e no rodapé. O lime marca só o que importa (ação principal, ponto da marca, linha que conecta) e, no claro, nunca é texto: vira fundo de botão, marca-texto ou linha com contorno petróleo. Clique numa amostra para copiar o HEX.</p>
+    </header>
+    <div data-colors></div>
+    <h3 class="t-h4" style="margin:0 0 16px">Combinações aprovadas (contraste calculado ao vivo)</h3>
+    <div class="pairs" data-pairs></div>
+  </div>
+</section>
+
+<!-- ================= 03 COMPONENTES ================= -->
+<section class="sec" id="comp">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>03</b> Componentes</span>
+      <h2 class="t-h1"><span class="ln"><span>Peças que</span></span><span class="ln"><span style="--i:1">se encaixam.</span></span></h2>
+      <p class="sec-desc">Todos com o texto real da home. Cada bloco mostra o componente vivo, os estados e a regra de uso.</p>
+    </header>
+
+    <!-- Botões -->
+    <div class="sub-head"><h3 class="t-h3" style="margin:0">Botões</h3><span class="idx">03.1</span></div>
+    <div class="btn-matrix">
+      <div class="btn-row"><div><b>Primário</b><div class="spec">lime · texto rola · seta avança</div></div>
+        <div class="states">
+          <div><a class="btn" href="#"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></a><span class="spec">padrão</span></div>
+          <div><a class="btn is-hover" href="#" tabindex="-1"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></a><span class="spec">hover</span></div>
+          <div><a class="btn is-focus" href="#" tabindex="-1"><span class="lbl">Falar com um consultor</span></a><span class="spec">foco</span></div>
+          <div><a class="btn is-active" href="#" tabindex="-1"><span class="lbl">Falar com um consultor</span></a><span class="spec">pressionado</span></div>
+          <div><button class="btn" disabled><span class="lbl">Falar com um consultor</span></button><span class="spec">desativado</span></div>
+          <div><button class="btn is-loading" type="button"><span class="lbl">Enviando</span></button><span class="spec">carregando</span></div>
+        </div></div>
+      <div class="btn-row"><div><b>Secundário</b><div class="spec">contorno · enche de branco</div></div>
+        <div class="states">
+          <div><a class="btn btn-sec" href="#"><span class="lbl">Diagnosticar minha operação</span></a><span class="spec">padrão</span></div>
+          <div><a class="btn btn-sec is-hover" href="#" tabindex="-1"><span class="lbl">Diagnosticar minha operação</span></a><span class="spec">hover</span></div>
+          <div><a class="btn btn-sec is-focus" href="#" tabindex="-1"><span class="lbl">Diagnosticar minha operação</span></a><span class="spec">foco</span></div>
+          <div><button class="btn btn-sec" disabled><span class="lbl">Diagnosticar minha operação</span></button><span class="spec">desativado</span></div>
+        </div></div>
+      <div class="btn-row"><div><b>Link e ícone</b><div class="spec">sublinhado recolhe no hover</div></div>
+        <div class="states">
+          <div><a class="link-arrow" href="#">Ver todas as soluções<i data-i="arr"></i></a><span class="spec">link</span></div>
+          <div><button class="btn-icon" aria-label="Anterior"><i data-i="left"></i></button><span class="spec">ícone</span></div>
+          <div><button class="btn-icon" aria-label="Próximo" disabled><i data-i="right"></i></button><span class="spec">desativado</span></div>
+          <div><a class="btn btn-sm" href="#"><span class="lbl">Pequeno</span></a><span class="spec">sm 40</span></div>
+          <div><a class="btn" href="#"><span class="lbl">Médio</span></a><span class="spec">md 52</span></div>
+          <div><a class="btn btn-lg" href="#"><span class="lbl">Grande</span></a><span class="spec">lg 60</span></div>
+        </div></div>
+    </div>
+    <div class="panel dark" style="margin-top:24px">
+      <div class="row-wrap">
+        <a class="btn" href="#"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></a>
+        <a class="btn btn-sec" href="#"><span class="lbl">Diagnosticar minha operação</span></a>
+        <a class="btn is-focus" href="#" tabindex="-1"><span class="lbl">Foco no escuro</span></a>
+        <span class="spec">Na faixa petróleo (IA, CTA final): primário lime com borda lime, hover enche de branco; secundário enche de branco.</span>
+      </div>
+    </div>
+    <div class="row-wrap" style="margin-top:16px"><a class="btn btn-dark" href="#"><span class="lbl">Botão petróleo</span><i data-i="arr"></i></a><span class="spec">Alternativa em blocos claros com muito lime ao redor (ex.: formulário).</span></div>
+
+    <!-- Navbar -->
+    <div class="sub"><div class="sub-head"><h3 class="t-h3" style="margin:0">Navbar, idioma e mega menu</h3><span class="idx">03.2</span></div>
+      <div class="cols2">
+        <div class="stack">
+          <p class="muted">A navbar no topo desta página é o componente real. Transparente sobre o hero, ganha fundo com desfoque depois de 40 px e se esconde ao rolar para baixo (volta ao subir). Seletor PT | EN | ES com o idioma atual sublinhado em lime e aria-current.</p>
+          <ul class="muted" style="padding-left:18px;margin:0">
+            <li>Desktop (1024+): links, mega menu de Soluções no clique ou hover, idioma e CTA.</li>
+            <li>Celular: logo + botão de menu. Menu em tela cheia abre em círculo a partir do botão, itens sobem em sequência.</li>
+            <li>Teclado: aria-expanded no botão, Esc fecha e devolve o foco, Tab fica preso dentro do menu aberto.</li>
+          </ul>
+          <div class="row-wrap"><button class="btn btn-sec btn-sm" type="button" data-open-mnav><span class="lbl">Abrir menu de celular</span></button><button class="btn btn-sec btn-sm" type="button" data-open-mega><span class="lbl">Abrir mega menu</span></button></div>
+        </div>
+        <div class="mega-preview" aria-label="Prévia do mega menu">
+          <div class="nav-mini"><img src="assets-ds3/autz-logo-petroleo.png" alt="Autz" width="1900" height="778"><span class="hide-m"><b style="box-shadow:inset 0 -3px 0 var(--c-lime)">Soluções</b><span>Método</span><span>Cases</span></span><span class="ml"><span class="lang" style="display:flex"><a aria-current="true">PT</a><span>|</span><a>EN</a><span>|</span><a>ES</a></span></span></div>
+          <div class="mega"><div class="wrap mega-grid" data-mega></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Setores -->
+<section class="sec alt" id="setores">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <div class="sub-head"><h3 class="t-h3" style="margin:0">Card de setor</h3><span class="idx">03.3</span></div>
+    <div class="cols2" style="margin-bottom:48px;align-items:end">
+      <h2 class="t-h2" style="margin:0"><span class="ln"><span>Três setores.</span></span><span class="ln"><span style="--i:1">Uma operação.</span></span></h2>
+      <div><p class="muted" style="color:var(--c-txt-light-2)">Você pode começar por qualquer um. O valor aparece quando eles trabalham juntos.</p><a class="link-arrow" href="#">Ver todas as soluções<i data-i="arr"></i></a></div>
+    </div>
+    <div class="setores" data-setores></div>
+    <p class="note">Card inteiro é um link. Hover: sobe 4 px, borda lime, fundo petróleo sobe de baixo (700 ms, out-expo), ícone se redesenha, botão de seta entra com mola. Celular: 1 coluna, altura automática.</p>
+
+    <!-- Cases -->
+    <div class="sub" id="cases"><div class="sub-head"><h3 class="t-h3" style="margin:0">Card de case e bento</h3><span class="idx">03.4</span></div>
+      <div class="car-head"><h2 class="t-h2" style="margin:0"><span class="ln"><span>Cases</span></span></h2><a class="link-arrow" href="#">Ver todos os cases<i data-i="arr"></i></a></div>
+      <div class="bento">
+        <a class="case big fade-up" href="#">
+          <span class="seg">Indústria <i>/</i> Tecnologia</span>
+          <h3>Indústria de máquinas troca horas de planilha por simulação de financiamento em segundos, dentro do CRM</h3>
+          <div class="vis" aria-hidden="true">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" fill="none">
+              <g stroke="rgba(0,39,44,.25)"><rect x="20" y="20" width="160" height="140" rx="8" fill="#fff"/><path d="M36 48h100M36 72h128M36 96h80M36 120h110"/></g>
+              <rect x="230" y="40" width="150" height="100" rx="10" fill="#fff" stroke="#00272C"/>
+              <path d="M246 64h60" stroke="#00272C" stroke-width="2"/><path d="M246 88h110M246 108h80" stroke="rgba(0,39,44,.3)"/>
+              <path d="M180 90 C 205 90, 205 90, 230 90" stroke="#00272C" stroke-dasharray="4 6"/>
+              <circle r="6" fill="#E9FF4A" stroke="#00272C"><animateMotion dur="2.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".65 0 .35 1" path="M180 90 C 205 90, 205 90, 230 90"/></circle>
+              <rect x="244" y="118" width="96" height="16" rx="8" fill="#E9FF4A" stroke="#00272C"/>
+              <text x="254" y="130" fill="#00272C" font-family="Poppins" font-size="10" font-weight="600">simulação pronta</text>
+            </svg>
+          </div>
+          <div class="num"><em></em>Segundos<small>por simulação; antes eram horas</small></div>
+        </a>
+        <a class="case fade-up" style="--i:1" href="#"><span class="seg">Varejo <i>/</i> Marketing</span><h3>E-commerce vende R$ 1,25 mi em 12 meses com relacionamento automatizado</h3><div class="num"><em></em>R$ 1,25 mi<small>em 12 meses</small></div></a>
+        <a class="case fade-up" style="--i:2" href="#"><span class="seg">Educação <i>/</i> Vendas</span><h3>Disparo de WhatsApp fica 86% mais barato</h3><div class="num"><em></em>86%<small>menos custo por disparo</small></div></a>
+        <a class="case fade-up" style="--i:3" href="#"><span class="seg">Indústria B2B <i>/</i> Tecnologia</span><h3>CRM e ERP integrados: o cancelamento volta ao comercial em 1 minuto</h3><div class="num"><em></em>1 min<small>do ERP ao CRM</small></div></a>
+        <a class="case fade-up" style="--i:4" href="#"><span class="seg">Saúde <i>/</i> Vendas</span><h3>Agente de IA agenda, remarca e cancela consultas direto no sistema</h3><div class="num"><em></em>3<small>ações feitas pelo agente, sem fila</small></div></a>
+      </div>
+      <p class="note">Cases anônimos: segmento + setor + resultado, sem nome nem logo. Números de exemplo, a validar antes de publicar. Celular: 1 coluna; tablet: grande em cima, 2 x 2 embaixo; desktop: 1 grande + 4 menores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa escura de destaque -->
+<section class="band sec dark" id="faixa">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <canvas class="lines" id="bandCanvas" aria-hidden="true"></canvas>
+  <div class="band-in wrap">
+    <div>
+      <div class="sub-head" style="border-top:0;padding-top:0;margin-bottom:24px"><span class="idx">03.5 · Faixa escura de destaque</span><span class="badge pulse">Novo</span></div>
+      <p class="t-h6 hl" style="margin-bottom:16px">IA para Negócios</p>
+      <h2 class="t-h2" style="margin:0 0 24px"><span class="ln"><span>A IA que a sua empresa contratou</span></span><span class="ln"><span style="--i:1">ainda não virou resultado?</span></span></h2>
+      <p class="muted fade-up">Licença de ChatGPT ou Claude sem processo vira chat de curiosidade. A Autz mapeia onde a IA gera ganho, configura a IA da sua empresa com o conhecimento do seu negócio, conecta aos seus sistemas, treina as equipes e mede o resultado.</p>
+      <div class="row-wrap fade-up" style="--i:1">
+        <a class="btn" href="#"><span class="lbl">Conhecer IA para Negócios</span><i data-i="arr"></i></a>
+        <a class="btn btn-sec" href="#"><span class="lbl">Diagnóstico de maturidade em IA</span></a>
+      </div>
+    </div>
+    <div class="chatcmp" aria-label="Comparação: chat genérico e agente conectado">
+      <div class="chat fade-up"><div class="h">Chat genérico <span class="badge soft">sem dado</span></div>
+        <div class="msg u">Quais clientes estão parados no funil há mais de 10 dias?</div>
+        <div class="msg a muted">Não tenho acesso ao seu funil. Você pode exportar uma planilha e colar aqui.</div></div>
+      <div class="chat good fade-up" style="--i:1"><div class="h">Agente conectado ao CRM <span class="badge out">com dado</span></div>
+        <div class="msg u">Quais clientes estão parados no funil há mais de 10 dias?</div>
+        <div class="msg a"><span data-type-msg="São 14 negociações. As 3 maiores somam R$ 182 mil; já criei as tarefas de follow-up para os vendedores."></span>
+          <div class="data"><span>CRM</span><span>ERP</span><span>Agenda</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Insights, formulário, FAQ -->
+<section class="sec" id="insights">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <div class="sub-head"><h3 class="t-h3" style="margin:0">Card de insight e carrossel</h3><span class="idx">03.6</span></div>
+    <div class="car-head">
+      <h2 class="t-h2" style="margin:0"><span class="ln"><span>Insights</span></span></h2>
+      <div class="car-ctrl"><button class="btn-icon" type="button" data-car="prev" aria-label="Anterior"><i data-i="left"></i></button><button class="btn-icon" type="button" data-car="next" aria-label="Próximo"><i data-i="right"></i></button></div>
+    </div>
+    <div class="carousel" id="carousel" tabindex="0" aria-label="Insights, role para o lado" data-insights></div>
+    <div class="car-prog" aria-hidden="true"><i id="carProg"></i></div>
+    <p class="note">Arraste, use as setas ou o teclado. Snap por card. Capas em SVG geradas da marca (sem banco de imagem). Títulos de exemplo.</p>
+
+    <div class="sub"><div class="sub-head"><h3 class="t-h3" style="margin:0">Badges</h3><span class="idx">03.7</span></div>
+      <div class="row-wrap"><span class="badge">Novo</span><span class="badge pulse">Novo</span><span class="badge out">Novo</span><span class="badge soft">Artigo</span><span class="badge ok">Enviado</span><span class="badge warn">Em análise</span><span class="badge err">Erro</span>
+        <span class="badge dark">Novo</span><span class="panel dark" style="padding:10px 14px;display:inline-flex;gap:8px"><span class="badge">Novo</span><span class="badge out">Novo</span><span class="badge soft">Artigo</span></span></div>
+      <p class="note">"Novo" sempre em caixa alta, 11 px, tracking 0,12 em. Em fundo claro: lime com texto petróleo e contorno de 1 px, ou petróleo com texto lime.</p>
+    </div>
+
+    <!-- Números -->
+  </div>
+</section>
+
+<section class="sec alt" id="numeros">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <div class="sub-head"><h3 class="t-h3" style="margin:0">Contador de números</h3><span class="idx">03.8</span></div>
+    <h2 class="t-h2" style="margin:0 0 48px"><span class="ln"><span>Nosso crescimento</span></span><span class="ln"><span style="--i:1">em números</span></span></h2>
+    <div class="nums">
+      <div class="numc"><div class="v"><span data-count="130" data-prefix="+">0</span></div><p>implementações entregues</p></div>
+      <div class="numc"><div class="v"><small>R$</small><span data-count="1.5" data-dec="1" data-suffix=" mi">0</span></div><p>por ano em produtos sob gestão</p></div>
+      <div class="numc"><div class="v"><span data-count="40" data-prefix="+">0</span></div><p>agências apoiadas</p></div>
+      <div class="numc"><div class="v"><small>Top</small><span data-count="5" data-from="40">40</span></div><p>em MRR entre os parceiros do ecossistema</p></div>
+    </div>
+    <p class="note">Dados Autz, 2026. Count-up em 1,8 s com out-expo quando 40% do bloco entra na tela; "Top 5" conta para baixo.</p>
+
+    <div class="sub" style="margin-top:64px"><div class="sub-head"><h3 class="t-h3" style="margin:0">Faixa de parceiros oficiais</h3><span class="idx">03.9</span></div>
+      <div class="parc">
+        <div><p class="t-h6" style="margin:0 0 6px">Parceiros oficiais</p><p class="note" style="margin:0">Logo depois dos números. Únicos lugares onde a marca RD Station aparece: aqui e no rodapé.</p></div>
+        <div class="parc-logos">
+          <div class="plogo rd"><img src="assets-ds3/rd-station-parceiro-diamante-2026.png" alt="RD Station: Parceiro Diamante 2026" width="600" height="241" loading="lazy"></div>
+          <div class="plogo totvs"><img src="assets-ds3/totvs-recorte.png" alt="TOTVS" width="447" height="135" loading="lazy"></div>
+          <div class="plogo gp"><img src="assets-ds3/google-partner-recorte.png" alt="Google Partner" width="272" height="192" loading="lazy"></div>
+        </div>
+      </div>
+      <p class="note">Selos oficiais sem alteração: RD Station em card próprio (arte colorida, sem filtro), TOTVS recortado, Google Partner sobre o próprio fundo cinza. Sem hover de cor, só elevação de 2 px.</p>
+    </div>
+
+    <div class="sub"><div class="sub-head"><h3 class="t-h3" style="margin:0">Card de história</h3><span class="idx">03.10</span></div>
+      <div class="hist">
+        <div>
+          <h2 class="t-h2" style="margin:0 0 20px"><span class="ln"><span>De implementação</span></span><span class="ln"><span style="--i:1">a consultoria com IA</span></span></h2>
+          <p style="color:var(--c-txt-light-2);max-width:54ch">Começamos implementando CRM e automação em Ribeirão Preto e chegamos ao nível Diamante, entre as 5 maiores parceiras em receita recorrente. Hoje conectamos marketing, vendas, dados e inteligência artificial.</p>
+          <a class="link-arrow" href="#">Conheça a Autz<i data-i="arr"></i></a>
+        </div>
+        <img class="hist-logo" src="assets-ds3/autz-logo-petroleo.png" alt="Autz" width="1900" height="778" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="form">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <div class="sub-head"><h3 class="t-h3" style="margin:0">Inputs e formulário</h3><span class="idx">03.11</span></div>
+    <div class="cols2">
+      <div>
+        <h2 class="t-h2" style="margin:0 0 16px"><span class="ln"><span>Onde a sua operação</span></span><span class="ln"><span style="--i:1">está perdendo vendas?</span></span></h2>
+        <p style="color:var(--c-txt-light-2)">Em 30 minutos de conversa você sai com um raio-x da operação e as três primeiras ações que mais geram resultado.</p>
+        <div class="stack" style="margin-top:32px">
+          <p class="t-h6" style="margin:0">Estados</p>
+          <div class="field"><label for="s1">Padrão</label><input class="input" id="s1" placeholder="Seu nome"></div>
+          <div class="field"><label for="s2">Foco</label><input class="input is-focus" id="s2" value="Mariana Souza"></div>
+          <div class="field err"><label for="s3">Erro</label><input class="input" id="s3" value="mariana@" aria-invalid="true" aria-describedby="s3h"><span class="hint" id="s3h">Confira o e-mail: falta o domínio.</span></div>
+          <div class="field ok"><label for="s4">Válido</label><input class="input" id="s4" value="mariana@empresa.com.br"><span class="hint">Tudo certo.</span></div>
+          <div class="field"><label for="s5">Desativado</label><input class="input" id="s5" value="Brasil" disabled></div>
+        </div>
+      </div>
+      <form class="form panel" id="demoForm" novalidate style="background:var(--c-claro);border:0">
+        <div class="field"><label for="f-nome">Nome</label><input class="input" id="f-nome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"><span class="hint"></span></div>
+        <div class="field"><label for="f-email">E-mail corporativo</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br"><span class="hint"></span></div>
+        <div class="field"><label for="f-tel">WhatsApp</label><input class="input" id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999"><span class="hint">Opcional</span></div>
+        <div class="field"><label for="f-setor">Por onde quer começar?</label><select class="select" id="f-setor" name="setor"><option>Marketing</option><option>Vendas</option><option>Tecnologia</option><option>Ainda não sei</option></select><span class="hint"></span></div>
+        <div class="field full"><label for="f-msg">Conte o seu cenário</label><textarea class="textarea" id="f-msg" name="msg" placeholder="Quais sistemas vocês usam hoje e onde a operação trava?"></textarea></div>
+        <label class="check full"><input type="checkbox" required id="f-ok"> Aceito receber o contato da Autz e li a política de privacidade.</label>
+        <div class="full row-wrap"><button class="btn btn-dark btn-lg" type="submit"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></button></div>
+        <div class="form-msg full" id="formMsg" role="status"><i data-i="check"></i> Recebemos. Um consultor fala com você em até 1 dia útil.</div>
+      </form>
+    </div>
+
+    <div class="sub"><div class="sub-head"><h3 class="t-h3" style="margin:0">Acordeão de FAQ</h3><span class="idx">03.12</span></div>
+      <div class="faq" data-faq>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false" type="button">Preciso trocar as ferramentas que já uso?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" role="region"><div><p>Não. Começamos pelo diagnóstico do que a sua empresa já tem e só sugerimos ferramenta nova quando ela resolve um problema real. Na maior parte dos casos, o ganho vem de conectar o que já existe.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false" type="button">Quanto tempo leva uma implementação?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" role="region"><div><p>De 4 a 6 semanas, conforme o escopo, mais 30 dias de acompanhamento de perto depois do go-live.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false" type="button">A IA vai usar os dados da minha empresa com segurança?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" role="region"><div><p>Sim. Configuramos a IA com acesso só ao que cada equipe precisa, com regras claras de uso e sem expor dado sensível para fora da operação.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false" type="button">Vocês atendem agências?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" role="region"><div><p>Sim. Damos suporte técnico white label para agências que vendem a estratégia e precisam de quem implemente.</p></div></div></div>
+      </div>
+      <p class="note">Um item aberto por vez. Altura anima com grid-template-rows (600 ms, out-expo), sinal de + gira para virar −. aria-expanded no botão.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="metodo">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sub-head"><h3 class="t-h3" style="margin:0">Linha do método</h3><span class="idx">03.13</span></div>
+    <div class="cols2" style="margin-bottom:56px;align-items:end">
+      <h2 class="t-h2" style="margin:0"><span class="ln"><span>Método Sem Ilhas</span></span></h2>
+      <p class="muted" style="margin:0">Diagnóstico antes de proposta. Método antes de ferramenta.</p>
+    </div>
+    <div class="metodo" id="metodoLine">
+      <div class="track"><i></i></div>
+      <div class="etapa"><span class="pt"></span><span class="k">01</span><h3>Diagnóstico</h3><p>Mapeamos processos, ferramentas e dados antes de qualquer proposta.</p></div>
+      <div class="etapa"><span class="pt"></span><span class="k">02</span><h3>Plano estratégico</h3><p>Prioridades, metas e o desenho da operação conectada.</p></div>
+      <div class="etapa"><span class="pt"></span><span class="k">03</span><h3>Implementação</h3><p>Configuração, integrações e automações em ciclos curtos.</p></div>
+      <div class="etapa"><span class="pt"></span><span class="k">04</span><h3>Treinamento e go-live</h3><p>Time treinado e operação no ar, com acompanhamento de perto.</p></div>
+      <div class="etapa"><span class="pt"></span><span class="k">05</span><h3>Performance contínua</h3><p>Rotina de indicadores e ajustes para o resultado crescer.</p></div>
+    </div>
+    <p class="note" style="margin-top:32px">A linha se preenche conforme a rolagem; cada etapa acende quando a linha passa por ela. Desktop: horizontal. Celular: vertical.</p>
+    <a class="link-arrow" href="#" style="margin-top:16px">Conhecer o método<i data-i="arr"></i></a>
+  </div>
+</section>
+
+<!-- ================= 04 ÍCONES ================= -->
+<section class="sec" id="icones">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>04</b> Ícones</span>
+      <h2 class="t-h1"><span class="ln"><span>Traço fino,</span></span><span class="ln"><span style="--i:1">três setores.</span></span></h2>
+      <p class="sec-desc">Grade de 24 px, traço 1,5 px, pontas e cantos arredondados, sem preenchimento. Cor herdada (currentColor). Passe o mouse para ver o traço se redesenhar.</p>
+    </header>
+    <div class="icons" data-icons></div>
+    <div class="ico-rules"><span class="badge soft">24 x 24</span><span class="badge soft">stroke 1,5</span><span class="badge soft">round cap / join</span><span class="badge soft">currentColor</span><span class="badge soft">tamanhos 24 · 32 · 48 · 56</span></div>
+  </div>
+</section>
+
+<!-- ================= 05 FUNDOS ================= -->
+<section class="sec alt" id="fundos">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>05</b> Fundos</span>
+      <h2 class="t-h1"><span class="ln"><span>Nada de fundo</span></span><span class="ln"><span style="--i:1">chapado.</span></span></h2>
+      <p class="sec-desc">Seis fundos vivos, todos com a paleta da marca. Movimento lento (8 a 24 s), em loop suave, e pausado fora da tela.</p>
+    </header>
+    <div class="bgs">
+      <div class="bg"><canvas data-bg="islands" data-theme="light"></canvas><div class="lbl"><b>Ilhas conectadas</b><span>Hero. Canvas, pontos que se ligam por proximidade.</span></div></div>
+      <div class="bg bg-grid"><div class="lbl"><b>Grade em varredura</b><span>Tecnologia, seções técnicas. CSS puro.</span></div></div>
+      <div class="bg bg-aurora"><i></i><i></i><i></i><div class="lbl"><b>Aurora lime</b><span>Topo de páginas de setor. Blur + grão.</span></div></div>
+      <div class="bg bg-ripple dark"><span class="rg" style="--i:0"></span><span class="rg" style="--i:1"></span><span class="rg" style="--i:2"></span><span class="rg" style="--i:3"></span><span class="core"></span><div class="lbl"><b>Ponto da marca (escuro)</b><span>Faixa de IA e CTA final. Ondas do ponto lime.</span></div></div>
+      <div class="bg bg-topo"><svg viewBox="0 0 400 300" fill="none" stroke="rgba(0,39,44,.22)" data-topo></svg><div class="lbl"><b>Curvas de nível</b><span>Método e Insights. Mapa de ilhas em deriva.</span></div></div>
+      <div class="bg bg-dots" id="bgLight" style="background:var(--c-claro)"><svg viewBox="0 0 400 300" fill="none" aria-hidden="true"><path class="dash" d="M40 220 C 120 120, 220 260, 360 80" stroke="#00272C" stroke-width="1.5"/><circle cx="40" cy="220" r="6" fill="#00272C"/><circle cx="360" cy="80" r="7" fill="#E9FF4A" stroke="#00272C"/></svg><div class="lbl"><b>Pontilhado</b><span>Seções cinza. Spot segue o cursor.</span></div></div>
+    </div>
+    <div class="marquee outline rev" style="margin-top:64px;border:0" aria-hidden="true"><div class="marquee-track" data-marquee="Marketing|Vendas|Tecnologia|Sem ilhas." style="--mq-d:30s"></div></div>
+  </div>
+</section>
+
+<!-- ================= 06 MOVIMENTO ================= -->
+<section class="sec" id="mov">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>06</b> Movimento</span>
+      <h2 class="t-h1"><span class="ln"><span>O movimento</span></span><span class="ln"><span style="--i:1">conta a história.</span></span></h2>
+      <p class="sec-desc">Nada linear em interação. Entradas saem rápido e pousam devagar (out-expo). Trocas de estado usam in-out. Mola só em detalhes pequenos. Só transform, opacity e filter: nada que force layout.</p>
+    </header>
+    <div class="tbl-wrap"><table class="tok-tbl" data-ease></table></div>
+    <div class="mot-grid" style="margin-top:48px">
+      <div class="mot"><div class="row"><h3>Entrada: fade + blur</h3><button class="replay" type="button">Repetir</button></div><div class="stage"><div class="demo-box a-fade"></div></div><span class="spec">1000 ms · out-expo · y 16 px · blur 14 px → 0</span></div>
+      <div class="mot"><div class="row"><h3>Entrada: palavra por palavra</h3><button class="replay" type="button">Repetir</button></div><div class="stage"><div class="a-words"><span class="w" style="--i:0">Sem</span> <span class="w" style="--i:1">ilhas<span class="hl">.</span></span></div></div><span class="spec">900 ms · out-expo · intervalo 110 ms</span></div>
+      <div class="mot"><div class="row"><h3>Entrada: máscara</h3><button class="replay" type="button" data-mask>Repetir</button></div><div class="stage"><div class="a-mask"><span class="ln in"><span>Revela de baixo</span></span></div></div><span class="spec">1000 ms · out-expo · y 108% → 0, overflow hidden</span></div>
+      <div class="mot"><div class="row"><h3>Entrada: escala com mola</h3><button class="replay" type="button">Repetir</button></div><div class="stage"><span class="badge a-scale">Novo</span></div><span class="spec">700 ms · back (1.56) · só badges e ícones</span></div>
+      <div class="mot"><div class="row"><h3>Scroll: linha que conecta</h3><button class="replay" type="button">Repetir</button></div><div class="stage"><div class="a-line"></div></div><span class="spec">1200 ms · in-out · scaleX 0 → 1 (trilho lime e pontes)</span></div>
+      <div class="mot"><div class="row"><h3>Hover</h3><span class="spec">passe o mouse</span></div><div class="stage"><div class="hover-demo"><a class="btn btn-sm" href="#"><span class="lbl">Texto rola</span><i data-i="arr"></i></a><button class="btn-icon" aria-label="Exemplo"><i data-i="right"></i></button></div></div><span class="spec">160 a 500 ms · snap / out-expo</span></div>
+      <div class="mot"><div class="row"><h3>Loop: órbita</h3><span class="spec">8 s e 12 s</span></div><div class="stage"><div class="loop-orbit"><i></i><i></i></div></div><span class="spec">loops são lentos e pausam fora da tela</span></div>
+      <div class="mot"><div class="row"><h3>Loop: marquee</h3><span class="spec">40 s</span></div><div class="stage" style="place-items:stretch;align-content:center"><div class="marquee" style="border:0"><div class="marquee-track" data-marquee="Captação|CRM e cadência|Agentes de IA|Integrações com ERP" style="--mq-d:20s"></div></div></div><span class="spec">linear só aqui (velocidade constante), pausa no hover</span></div>
+      <div class="mot"><div class="row"><h3>Loop: sinal</h3><span class="spec">2,4 s</span></div><div class="stage"><span class="kicker" style="display:flex;gap:12px;align-items:center;font-size:13px"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:var(--c-lime);animation:ping 2.4s var(--e-out) infinite"></span>Ao vivo</span></div><span class="spec">ping out-expo · para status e o kicker do hero</span></div>
+    </div>
+    <div class="rules" style="margin-top:48px">
+      <div class="rule"><h4>Entradas</h4><p>Disparadas por IntersectionObserver (limite 15%, uma vez). Escalonamento de 80 a 110 ms entre itens, no máximo 6 itens por grupo.</p></div>
+      <div class="rule"><h4>Scroll</h4><p>Trilho lime, linha do método e texto que acende: rAF com leitura única de getBoundingClientRect por quadro. Sem pin no celular.</p></div>
+      <div class="rule"><h4>Hover</h4><p>Só com ponteiro fino (hover: hover). Botões magnéticos no hero, deslocamento máximo de 6 px.</p></div>
+      <div class="rule"><h4>Loops</h4><p>Lentos (8 a 40 s), sempre com pausa fora da tela (canvas para o rAF) e desligados em prefers-reduced-motion.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 ESPAÇAMENTO ================= -->
+<section class="sec alt" id="espaco">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>07</b> Espaço e forma</span>
+      <h2 class="t-h1"><span class="ln"><span>Respiro é</span></span><span class="ln"><span style="--i:1">parte da marca.</span></span></h2>
+      <p class="sec-desc">Espaçamento, raios, bordas e sombras. Base 4 px. Seções com 72 a 160 px de respiro vertical. Grade de 4, 8 e 12 colunas, container de 1280 px e margem lateral de 28 a 64 px.</p>
+    </header>
+    <div class="cols2">
+      <div><h3 class="t-h4" style="margin:0 0 16px">Escala de espaço</h3><div class="space-list" data-space></div></div>
+      <div class="stack">
+        <h3 class="t-h4" style="margin:0">Grade</h3>
+        <div class="layout-demo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="spec">4 col (até 767) · 8 col (768 a 1023) · 12 col (1024+) · gutter 16 / 24 / 32 px</p>
+        <h3 class="t-h4" style="margin:24px 0 0">Sombras (mínimas)</h3>
+        <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="tile" style="border-radius:12px;box-shadow:none"><b>0</b><span class="spec">padrão: borda, sem sombra</span></div>
+          <div class="tile" style="border-radius:12px;box-shadow:var(--sh-1)"><b>sh-1</b><span class="spec">0 1px 0</span></div>
+          <div class="tile" style="border-radius:12px;box-shadow:var(--sh-2)"><b>sh-2</b><span class="spec">hover de card</span></div>
+        </div>
+      </div>
+    </div>
+    <h3 class="t-h4" style="margin:56px 0 16px">Raios</h3>
+    <div class="tiles">
+      <div class="tile" style="border-radius:2px"><b>xs · 2</b><span class="spec">tags de dado, checkbox</span></div>
+      <div class="tile" style="border-radius:6px"><b>sm · 6</b><span class="spec">inputs</span></div>
+      <div class="tile" style="border-radius:12px"><b>md · 12</b><span class="spec">capas, painéis</span></div>
+      <div class="tile" style="border-radius:20px"><b>lg · 20</b><span class="spec">cards de setor e case</span></div>
+      <div class="tile" style="border-radius:999px;min-height:72px;text-align:center;align-items:center"><b>pill</b><span class="spec">botões, badges</span></div>
+    </div>
+    <h3 class="t-h4" style="margin:56px 0 16px">Bordas e linhas</h3>
+    <div class="tiles">
+      <div class="tile" style="border-color:var(--line-light)"><b>line-light</b><span class="spec">rgba(0,39,44,.12) · divisórias</span></div>
+      <div class="tile" style="border-color:var(--line-light-2)"><b>line-light-2</b><span class="spec">rgba(0,39,44,.24) · inputs</span></div>
+      <div class="tile" style="background:var(--c-petroleo);color:#fff;border-color:var(--line-dark)"><b>line-dark</b><span class="spec" style="color:var(--c-txt-dark-2)">rgba(122,159,168,.18)</span></div>
+      <div class="tile" style="background:var(--c-petroleo);color:#fff;border-color:var(--line-dark-2)"><b>line-dark-2</b><span class="spec" style="color:var(--c-txt-dark-2)">rgba(122,159,168,.34)</span></div>
+      <div class="tile" style="background:var(--c-petroleo);color:#fff;border:2px solid var(--c-lime)"><b>lime 2 px</b><span class="spec" style="color:var(--c-txt-dark-2)">só trilho, foco e hover ativo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 MOBILE ================= -->
+<section class="sec" id="mobile">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head"><span class="bridge"></span><span class="node"></span>
+      <span class="sec-num"><b>08</b> Mobile</span>
+      <h2 class="t-h1"><span class="ln"><span>Primeiro</span></span><span class="ln"><span style="--i:1">no celular.</span></span></h2>
+      <p class="sec-desc">CSS escrito de 360 px para cima. Sem rolagem horizontal de 360 a 1440 px. A tela atual está marcada em lime.</p>
+    </header>
+    <div class="bp" data-bp>
+      <div data-min="0"><b>0</b><span>base · celular</span></div>
+      <div data-min="480"><b>480</b><span>celular grande</span></div>
+      <div data-min="768"><b>768</b><span>tablet</span></div>
+      <div data-min="1024"><b>1024</b><span>desktop</span></div>
+      <div data-min="1280"><b>1280</b><span>desktop largo</span></div>
+    </div>
+    <div class="tbl-wrap"><table class="tok-tbl">
+      <thead><tr><th>Componente</th><th>Celular</th><th>Tablet</th><th>Desktop</th></tr></thead>
+      <tbody>
+        <tr><td>Navbar</td><td>logo + botão de menu, menu em tela cheia</td><td>igual ao celular</td><td>links, mega menu, idioma, CTA</td></tr>
+        <tr><td>Hero</td><td>assinatura em 3 linhas, texto em coluna, botões empilham, ilhas sem rótulo</td><td>1 linha, coluna única</td><td>2 colunas, ilhas com rótulo, dica de rolagem</td></tr>
+        <tr><td>Card de setor</td><td>1 coluna</td><td>1 coluna</td><td>3 colunas</td></tr>
+        <tr><td>Bento de cases</td><td>1 coluna</td><td>grande em cima + 2 x 2</td><td>1 grande + 4 menores</td></tr>
+        <tr><td>Insights</td><td>84% da tela por card, arrastar</td><td>2,2 cards</td><td>3,4 cards + setas</td></tr>
+        <tr><td>Linha do método</td><td>vertical</td><td>vertical</td><td>horizontal</td></tr>
+        <tr><td>Números</td><td>1 por linha</td><td>2 x 2</td><td>4 em linha</td></tr>
+        <tr><td>Formulário</td><td>1 coluna, input 16 px (sem zoom no iOS)</td><td>2 colunas</td><td>2 colunas</td></tr>
+        <tr><td>Rodapé</td><td>blocos empilhados</td><td>empilhados</td><td>4 colunas</td></tr>
+      </tbody></table></div>
+    <div class="rules" style="margin-top:48px">
+      <div class="rule"><h4>Versão leve dos efeitos pesados</h4><ul><li>Canvas do hero: 28 pontos no celular (70 no desktop), sem rótulos, 30 fps, pausa fora da tela.</li><li>Sem botão magnético nem spot que segue o cursor em toque.</li><li>Blur de entrada cai de 14 px para 8 px abaixo de 768 px.</li><li>Navbar com desfoque só depois de rolar.</li></ul></div>
+      <div class="rule"><h4>prefers-reduced-motion</h4><ul><li>Entradas aparecem prontas, sem blur nem deslocamento.</li><li>Marquee para e vira lista.</li><li>Canvas desenha 1 quadro estático.</li><li>Contadores mostram o valor final.</li><li>Trilho lime fica cheio.</li></ul>
+        <label class="rm-toggle" style="margin-top:16px"><input type="checkbox" id="rmToggle"> Simular movimento reduzido</label></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="sec dark" id="contato" style="overflow:hidden">
+  <div class="rail"><div class="rail-fill"></div></div>
+  <canvas class="lines" data-bg="islands" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6" aria-hidden="true"></canvas>
+  <div class="wrap cta-final" style="position:relative">
+    <h2 class="t-display"><span class="ln"><span>Sem</span></span><span class="ln"><span style="--i:1">ilhas<span class="hl">.</span></span></span></h2>
+    <div>
+      <h3 class="t-h3" style="margin:0 0 16px">Onde a sua operação está perdendo vendas?</h3>
+      <p class="muted">Em 30 minutos de conversa você sai com um raio-x da operação e as três primeiras ações que mais geram resultado.</p>
+      <a class="btn btn-lg magnet" href="#form"><span class="lbl">Falar com um consultor</span><i data-i="arr"></i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="assets-ds3/autz-logo-branco.png" alt="Autz" width="1900" height="778" style="height:34px;width:auto">
+        <p class="sig">Inteligência, Confiança &amp; Execução</p>
+        <p class="muted" style="font-size:14px">Consultoria de Marketing, Vendas e Tecnologia.<br>Ribeirão Preto/SP e Batatais/SP</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Soluções</h4><ul><li><a href="#">Marketing</a></li><li><a href="#">Vendas</a></li><li><a href="#">Tecnologia</a></li><li><a href="#">IA para Negócios</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#">Método Sem Ilhas</a></li><li><a href="#">Cases</a></li><li><a href="#">Insights</a></li><li><a href="#">Sobre</a></li><li><a href="#">Carreiras</a></li><li><a href="#">Contato</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="#">WhatsApp +55 (16) 99289-6549</a></li><li><a href="mailto:contato@autz.com.br">contato@autz.com.br</a></li></ul></div>
+    </div>
+    <div class="partners">
+      <span class="t-h6" style="font-size:11px">Parceiros oficiais</span>
+      <div class="parc-sm">
+        <img class="rd" src="assets-ds3/rd-station-parceiro-diamante-2026.png" alt="RD Station: Parceiro Diamante 2026" width="600" height="241" loading="lazy">
+        <img class="totvs" src="assets-ds3/totvs-recorte.png" alt="TOTVS" width="447" height="135" loading="lazy">
+        <img class="gp" src="assets-ds3/google-partner-recorte.png" alt="Google Partner" width="272" height="192" loading="lazy">
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Autz. Todos os direitos reservados. · <a href="#">Privacidade</a></span>
+      <nav class="lang" aria-label="Idioma"><a href="#" aria-current="true">PT</a><span>|</span><a href="#">EN</a><span>|</span><a href="#">ES</a></nav>
+    </div>
+    <div class="giant" aria-hidden="true">Sem ilhas.</div>
+  </div>
+</footer>
+
+<script src="assets-ds3/ds3.js"></script>
+</body>
+</html>
