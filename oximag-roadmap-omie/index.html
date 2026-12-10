@@ -345,13 +345,13 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none;
 
     <p class="label">De-para · pedido lançado na Omie</p>
     <h2 class="titulo">Pedido feito na Omie<br><em>também aparece no RD Vendas.</em></h2>
-    <p class="lede">Vale para todo pedido incluído na Omie desde 27 de novembro que não saiu do RD: lançado pela equipe, recompra, Tray e marketplaces. Pedido cancelado antes de entrar no RD é ignorado.</p>
+    <p class="lede">Vale para todo pedido incluído na Omie desde 27 de novembro que não saiu do RD: lançado pela equipe, recompra, Tray e marketplaces. Pedido cancelado antes de entrar no RD é ignorado. Pedido na etapa "Pedido de Venda" é simulação e só entra quando avança de etapa.</p>
     <div class="grid-2">
       <div class="card lime"><h3>Quem é o cliente</h3>
-        <ul class="lista"><li>Mesmo CNPJ no RD: a negociação entra nessa empresa</li><li>Mesmo nome e empresa sem CNPJ: usa essa empresa e preenche o CNPJ</li><li>Mesmo nome com outro CNPJ: cria a empresa "Nome - CNPJ"</li><li>Nenhuma encontrada: cria a empresa com os dados da Omie</li><li>Pessoa física: procura o contato pelo CPF e depois pelo e-mail. Não achando, cria o contato com CPF, e-mail e telefone</li></ul>
+        <ul class="lista"><li>Mesmo CNPJ no RD: a negociação entra nessa empresa</li><li>Mesmo nome exato e empresa sem CNPJ: usa essa empresa e preenche o CNPJ</li><li>Mesmo nome com outro CNPJ: cria a empresa "Nome - CNPJ"</li><li>Nenhuma encontrada: cria a empresa com os dados da Omie</li><li>Pessoa física: procura o contato pelo CPF e depois pelo e-mail. Não achando, cria o contato com CPF, e-mail e telefone</li></ul>
       </div>
       <div class="card ok"><h3>Como a negociação nasce</h3>
-        <ul class="lista"><li>Etapa Pedido ERP, com número do pedido, Etapa do Pedido Omie e anotação com o resumo</li><li>Responsável: o vendedor do pedido na Omie</li><li>Loja OXIMAG, Tray, marketplaces e vendedor sem usuário no RD ficam com o Miquéias</li><li>Venda de canal e Tray vai para o Funil E-commerce. As demais, para o Funil Comercial</li><li>Produtos com quantidade e preço. Produto que não existe no RD é cadastrado na hora</li><li>Não cria outro pedido na Omie, não gera tarefa de pós-venda nem alerta. Faturado e cancelado acompanham normalmente</li></ul>
+        <ul class="lista"><li>Só entra quando o pedido sai de "Pedido de Venda" na Omie, já com itens e valor maior que zero</li><li>Etapa Pedido ERP, com número do pedido, Etapa do Pedido Omie e anotação com o resumo</li><li>Responsável: o vendedor do pedido na Omie</li><li>Loja OXIMAG, Tray, marketplaces e vendedor sem usuário no RD ficam com o Miquéias</li><li>Venda de canal e Tray vai para o Funil E-commerce. As demais, para o Funil Comercial</li><li>Produtos com quantidade e preço. Produto que não existe no RD é cadastrado na hora</li><li>Não cria outro pedido na Omie, não gera tarefa de pós-venda nem alerta. Faturado e cancelado acompanham normalmente</li></ul>
       </div>
     </div>
   </div>
