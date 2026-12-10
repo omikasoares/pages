@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta content="noindex,nofollow" name="robots"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Autz · Design System ds2 · Consultoria clara, ritmo Cadastra (home)</title>
+<meta content="Design system ds2 do site novo da Autz: consultoria de Marketing, Vendas e Tecnologia." name="description"/>
+<meta content="#F4F6F6" name="theme-color"/>
+<link href="data:," rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets-ds2/ds2.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<!-- Sprite de ícones (traço 1.6, 24px) -->
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<defs>
+<symbol fill="none" id="i-mkt" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3.5 10.2v3.6a1.2 1.2 0 0 0 1.2 1.2h2.1l5.7 4V5l-5.7 4H4.7a1.2 1.2 0 0 0-1.2 1.2z"></path><path d="M16.2 9.2a3.6 3.6 0 0 1 0 5.6"></path><path d="M18.9 6.4a7.6 7.6 0 0 1 0 11.2"></path><path d="M7.2 15l1 4.4"></path></symbol>
+<symbol fill="none" id="i-sales" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3.5 4.5h17l-6.6 7.8v5.4l-3.8 2.3v-7.7z"></path><path d="M7.4 8.2h9.2"></path></symbol>
+<symbol fill="none" id="i-tech" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="11" rx="2.2" width="11" x="6.5" y="6.5"></rect><circle cx="12" cy="12" r="2"></circle><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"></path></symbol>
+<symbol fill="none" id="i-arrow" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+<symbol fill="none" id="i-arrow-ur" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></symbol>
+<symbol fill="none" id="i-left" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></symbol>
+<symbol fill="none" id="i-chev" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol fill="none" id="i-plus" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol fill="none" id="i-check" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"></path></symbol>
+<symbol fill="none" id="i-x" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol fill="none" id="i-pulse" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"></path></symbol>
+<symbol fill="none" id="i-diamond" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M6.5 4h11l4 5.2L12 20.5 2.5 9.2z"></path><path d="M2.5 9.2h19M9.5 4 8 9.2l4 11.3 4-11.3L14.5 4"></path></symbol>
+<symbol fill="none" id="i-chat" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"></path><path d="M8.6 9.4c.3 2.6 2.4 4.8 5 5.2l1.2-1.2 1.8.8"></path></symbol>
+<symbol fill="none" id="i-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="14" rx="2.5" width="18" x="3" y="5"></rect><path d="M3.8 6.5 12 12.5l8.2-6"></path></symbol>
+<symbol fill="none" id="i-pin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></symbol>
+<symbol fill="none" id="i-in" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="17" rx="3" width="17" x="3.5" y="3.5"></rect><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6v3"></path></symbol>
+<symbol fill="none" id="i-ig" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="3.8"></circle><path d="M17 7v.01"></path></symbol>
+<symbol fill="none" id="i-yt" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="13" rx="4" width="19" x="2.5" y="5.5"></rect><path d="M10.2 9.4v5.2l4.4-2.6z"></path></symbol>
+<symbol fill="none" id="i-download" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></symbol>
+<symbol fill="none" id="i-calendar" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="15.5" rx="2.5" width="17" x="3.5" y="5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+<symbol fill="none" id="i-link" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="6" r="2.6"></circle><circle cx="18" cy="18" r="2.6"></circle><path d="M8.4 10.8l7.2-3.6M8.4 13.2l7.2 3.6"></path></symbol>
+</defs>
+</svg>
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="topo">
+<div class="container nav-in">
+<a aria-label="Autz, página inicial" class="logo" href="#topo"><img alt="Autz" height="30" src="assets-ds2/autz-logo-petroleo.png" width="73"/></a>
+<nav aria-label="Principal" class="nav-links">
+<div class="nav-item">
+<button aria-controls="mega" aria-expanded="false" class="nav-link" id="mega-btn">Soluções <svg aria-hidden="true"><use href="#i-chev"></use></svg></button>
+</div>
+<a class="nav-link" href="#metodo">Método</a>
+<a class="nav-link" href="#cases">Cases</a>
+<a class="nav-link" href="#insights">Insights</a>
+<a class="nav-link" href="#historia">Sobre</a>
+<a class="nav-link" href="#c-form">Carreiras</a>
+</nav>
+<div class="nav-right">
+<div aria-label="Idioma" class="lang" role="group"><a aria-current="true" href="#" lang="pt-BR">PT</a><span aria-hidden="true">|</span><a aria-current="false" href="#" lang="en">EN</a><span aria-hidden="true">|</span><a aria-current="false" href="#" lang="es">ES</a></div>
+<a class="btn btn-primary btn-sm btn-cta" href="#cta">Falar com um consultor</a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-btn" id="menu-btn"><span aria-hidden="true" class="bars"><i></i><i></i><i></i></span></button>
+</div>
+</div>
+<!-- Mega menu de Soluções -->
+<div aria-label="Soluções" class="mega container" id="mega">
+<div class="mega-card">
+<div class="mega-cols">
+<div class="mega-col">
+<a class="mega-head" href="#setores"><span class="ico"><svg aria-hidden="true"><use href="#i-mkt"></use></svg></span><strong>Marketing</strong></a>
+<p>Cliente pronto para comprar</p>
+<ul>
+<li><a href="#setores">Captação <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Segmentação <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Automação e e-mail <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Nutrição <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+</ul>
+</div>
+<div class="mega-col">
+<a class="mega-head" href="#setores"><span class="ico"><svg aria-hidden="true"><use href="#i-sales"></use></svg></span><strong>Vendas</strong></a>
+<p>Funil que não esquece negócio</p>
+<ul>
+<li><a href="#setores">CRM e cadência <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Atendimento e WhatsApp <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Agentes de IA no atendimento <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Gestão do time <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+</ul>
+</div>
+<div class="mega-col">
+<a class="mega-head" href="#setores"><span class="ico"><svg aria-hidden="true"><use href="#i-tech"></use></svg></span><strong>Tecnologia</strong></a>
+<p>IA, dados e sistemas conversando</p>
+<ul>
+<li><a href="#setores"><span>IA para Negócios <span class="badge badge-new">Novo</span></span> <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Integrações com ERP <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+<li><a href="#setores">Dados e dashboards <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+</ul>
+</div>
+</div>
+<div class="mega-foot">
+<span>Não sabe por onde começar? O diagnóstico mostra onde a operação perde vendas.</span>
+<a class="btn-link btn" href="#metodo">Conhecer o Método Sem Ilhas</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Menu do celular -->
+<div aria-label="Menu" class="mobile-menu" id="mobile-menu">
+<ul class="mm-list">
+<li style="--i:0">
+<button aria-controls="mm-sol" aria-expanded="false" class="mm-acc">Soluções <svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
+<div class="mm-sub" id="mm-sol" inert="">
+<div>
+<div class="grp"><strong>Marketing</strong><a href="#setores">Captação</a><a href="#setores">Segmentação</a><a href="#setores">Automação e e-mail</a><a href="#setores">Nutrição</a></div>
+<div class="grp"><strong>Vendas</strong><a href="#setores">CRM e cadência</a><a href="#setores">Atendimento e WhatsApp</a><a href="#setores">Agentes de IA no atendimento</a><a href="#setores">Gestão do time</a></div>
+<div class="grp"><strong>Tecnologia</strong><a href="#setores">IA para Negócios</a><a href="#setores">Integrações com ERP</a><a href="#setores">Dados e dashboards</a></div>
+</div>
+</div>
+</li>
+<li style="--i:1"><a href="#metodo">Método</a></li>
+<li style="--i:2"><a href="#cases">Cases</a></li>
+<li style="--i:3"><a href="#insights">Insights</a></li>
+<li style="--i:4"><a href="#historia">Sobre</a></li>
+<li style="--i:5"><a href="#c-form">Carreiras</a></li>
+</ul>
+<div class="mm-foot">
+<div aria-label="Idioma" class="lang" role="group"><a aria-current="true" href="#" lang="pt-BR">PT</a><span aria-hidden="true">|</span><a aria-current="false" href="#" lang="en">EN</a><span aria-hidden="true">|</span><a aria-current="false" href="#" lang="es">ES</a></div>
+<a class="btn btn-primary btn-lg" href="#cta">Falar com um consultor <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></a>
+</div>
+</div>
+<main id="conteudo">
+<!-- ============ 1. HERO ============ -->
+<section aria-labelledby="hero-t" class="hero light alt" id="hero">
+<div aria-hidden="true" class="hero-bg">
+<div class="glow glow-b"></div>
+<div class="glow glow-a"></div>
+<div class="hero-grid"></div>
+<div class="hero-noise"></div>
+</div>
+<div class="container hero-in">
+<div>
+<p class="enter" style="--d:0"><span class="eyebrow sig">Inteligência, Confiança &amp; Execução</span></p>
+<h1 class="h1 enter" id="hero-t" style="--d:1">Sua empresa já tem as ferramentas. <span class="hl">A gente faz elas venderem juntas.</span></h1>
+<p class="subtxt enter" style="--d:2">Conectamos marketing, vendas e tecnologia, com estratégia, dados e inteligência artificial, para transformar o que a sua empresa já tem em uma operação comercial previsível.</p>
+<div class="hero-cta enter" style="--d:3">
+<a class="btn btn-primary btn-lg" href="#cta">Falar com um consultor <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></a>
+<a class="btn btn-secondary btn-lg btn-diag" href="#c-form"><svg aria-hidden="true" class="i-pulse" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"></path></svg> Diagnosticar minha operação</a>
+</div>
+<p class="cred enter" style="--d:4"><svg aria-hidden="true"><use href="#i-diamond"></use></svg> Parceira TOTVS · Nível Diamante</p>
+</div>
+<div aria-label="Ilhas soltas (CRM, WhatsApp, ERP, e-mail, IA e planilha) ligadas por linhas a um núcleo Autz" class="islands enter" role="img" style="--d:2">
+<svg aria-hidden="true" viewbox="0 0 560 500">
+<circle cx="280" cy="250" fill="none" r="150" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 8"></circle>
+<circle cx="280" cy="250" fill="none" r="225" stroke="rgba(255,255,255,.04)"></circle>
+<g>
+<path class="isl-line" d="M95 80 C160 80 220 170 280 250" pathlength="1" style="--k:0"></path>
+<path class="isl-line" d="M465 70 C400 90 330 160 280 250" pathlength="1" style="--k:1"></path>
+<path class="isl-line" d="M500 260 C420 262 360 252 280 250" pathlength="1" style="--k:2"></path>
+<path class="isl-line" d="M440 430 C400 360 330 300 280 250" pathlength="1" style="--k:3"></path>
+<path class="isl-line" d="M110 420 C170 380 230 300 280 250" pathlength="1" style="--k:4"></path>
+<path class="isl-line" d="M78 250 C150 248 210 252 280 250" pathlength="1" style="--k:5"></path>
+<path class="isl-flow" d="M95 80 C160 80 220 170 280 250" style="--k:0"></path>
+<path class="isl-flow k-odd" d="M465 70 C400 90 330 160 280 250" style="--k:1"></path>
+<path class="isl-flow" d="M500 260 C420 262 360 252 280 250" style="--k:2"></path>
+<path class="isl-flow k-odd" d="M440 430 C400 360 330 300 280 250" style="--k:3"></path>
+<path class="isl-flow" d="M110 420 C170 380 230 300 280 250" style="--k:4"></path>
+<path class="isl-flow k-odd" d="M78 250 C150 248 210 252 280 250" style="--k:5"></path>
+</g>
+<g class="isl-node" style="--k:0"><g class="isl-float" style="--k:0"><rect class="isl-rect" height="46" rx="23" width="96" x="47" y="57"></rect><circle class="isl-dot" cx="67" cy="80" r="4"></circle><text class="isl-label" text-anchor="middle" x="103" y="85">CRM</text></g></g>
+<g class="isl-node" style="--k:1"><g class="isl-float" style="--k:1"><rect class="isl-rect" height="46" rx="23" width="136" x="397" y="47"></rect><circle class="isl-dot" cx="417" cy="70" r="4"></circle><text class="isl-label" text-anchor="middle" x="473" y="75">WhatsApp</text></g></g>
+<g class="isl-node" style="--k:2"><g class="isl-float" style="--k:2"><rect class="isl-rect" height="46" rx="23" width="96" x="452" y="237"></rect><circle class="isl-dot" cx="472" cy="260" r="4"></circle><text class="isl-label" text-anchor="middle" x="508" y="265">ERP</text></g></g>
+<g class="isl-node" style="--k:3"><g class="isl-float" style="--k:3"><rect class="isl-rect" height="46" rx="23" width="108" x="388" y="407"></rect><circle class="isl-dot" cx="408" cy="430" r="4"></circle><text class="isl-label" text-anchor="middle" x="449" y="435">E-mail</text></g></g>
+<g class="isl-node" style="--k:4"><g class="isl-float" style="--k:4"><rect class="isl-rect" height="46" rx="23" width="84" x="68" y="397"></rect><circle class="isl-dot" cx="88" cy="420" r="4"></circle><text class="isl-label" text-anchor="middle" x="117" y="425">IA</text></g></g>
+<g class="isl-node" style="--k:5"><g class="isl-float" style="--k:5"><rect class="isl-rect" height="46" rx="23" width="128" x="12" y="227"></rect><circle class="isl-dot" cx="32" cy="250" r="4"></circle><text class="isl-label" text-anchor="middle" x="83" y="255">Planilha</text></g></g>
+<g>
+<circle class="core-ring" cx="280" cy="250" r="58" stroke-width="1.5"></circle>
+<circle class="core-ring r2" cx="280" cy="250" r="58" stroke-width="1.5"></circle>
+<circle class="core-disc" cx="280" cy="250" r="58"></circle>
+<image height="34.4" href="assets-ds2/autz-logo-branco.png" width="84" x="238" y="232.8"/>
+</g>
+</svg>
+</div>
+</div>
+</section>
+<!-- Introdução do DS -->
+
+<!-- ============ 2. TIPOGRAFIA ============ -->
+
+<!-- ============ 3. CORES ============ -->
+
+<!-- ============ 4. COMPONENTES ============ -->
+
+<!-- 4.3 Cards de setor -->
+<section aria-labelledby="set-t" class="sec light" id="setores">
+<div class="container">
+
+<div class="sec-head row" data-reveal="">
+<div>
+<h2 class="h2" id="set-t">Três setores. Uma operação.</h2>
+<p class="subtxt" style="margin-top:14px;max-width:36em">Você pode começar por qualquer um. O valor aparece quando eles trabalham juntos.</p>
+</div>
+<a class="btn btn-link" href="#setores">Ver todas as soluções</a>
+</div>
+<div class="sectors">
+<a class="sector" data-reveal="" href="#setores" style="--i:0">
+<div class="sector-top"><span class="ico"><svg aria-hidden="true"><use href="#i-mkt"></use></svg></span><span aria-hidden="true" class="go"><svg><use href="#i-arrow"></use></svg></span></div>
+<h3>Marketing</h3>
+<p class="tagline">Cliente pronto para comprar</p>
+<ul><li>Captação</li><li>Segmentação</li><li>Automação e e-mail</li><li>Nutrição</li></ul>
+</a>
+<a class="sector" data-reveal="" href="#setores" style="--i:1">
+<div class="sector-top"><span class="ico"><svg aria-hidden="true"><use href="#i-sales"></use></svg></span><span aria-hidden="true" class="go"><svg><use href="#i-arrow"></use></svg></span></div>
+<h3>Vendas</h3>
+<p class="tagline">Funil que não esquece negócio</p>
+<ul><li>CRM e cadência</li><li>Atendimento e WhatsApp</li><li>Agentes de IA no atendimento</li><li>Gestão do time</li></ul>
+</a>
+<a class="sector f-hover" data-reveal="" href="#setores" style="--i:2">
+<div class="sector-top"><span class="ico"><svg aria-hidden="true"><use href="#i-tech"></use></svg></span><span aria-hidden="true" class="go"><svg><use href="#i-arrow"></use></svg></span></div>
+<h3>Tecnologia</h3>
+<p class="tagline">IA, dados e sistemas conversando</p>
+<ul><li>IA para Negócios <span class="badge badge-new">Novo</span></li><li>Integrações com ERP</li><li>Dados e dashboards</li></ul>
+</a>
+</div>
+
+</div>
+</section>
+<!-- 4.4 Cases em bento -->
+<section aria-labelledby="cases-t" class="sec light alt" id="cases">
+<div class="container">
+
+<div class="sec-head row" data-reveal="">
+<h2 class="h2" id="cases-t">Cases</h2>
+<a class="btn btn-link" href="#cases">Ver todos os cases</a>
+</div>
+<div class="bento">
+<a class="case case-big" data-reveal="" href="#cases">
+<span class="seg">Indústria <i></i> Tecnologia</span>
+<h3>Indústria de máquinas troca horas de planilha por simulação de financiamento em segundos, dentro do CRM</h3>
+<div aria-hidden="true" class="mock">
+<div class="mock-top"><i></i><i></i><i></i><span>Negócio · Simulação de financiamento</span></div>
+<div class="mock-grid">
+<div class="mock-f"><small>Equipamento</small><b>Linha agrícola 3</b></div>
+<div class="mock-f"><small>Entrada</small><b>20%</b></div>
+<div class="mock-f"><small>Prazo</small><b>48 meses</b></div>
+<div class="mock-f"><small>Carência</small><b>6 meses</b></div>
+</div>
+<div class="mock-bar"><i></i></div>
+<div class="mock-res">Simulação pronta <span>gerada no CRM</span></div>
+</div>
+<div class="num"><b><em>Segundos</em></b><span>antes: horas de planilha</span></div>
+</a>
+<a class="case" data-reveal="" href="#cases" style="--i:1">
+<span class="seg">Varejo <i></i> Marketing</span>
+<h3>E-commerce de cama, mesa e banho vende com relacionamento automatizado</h3>
+<div class="num"><b><em>R$ 1,25 mi</em></b><span>em 12 meses</span></div>
+</a>
+<a class="case" data-reveal="" href="#cases" style="--i:2">
+<span class="seg">Educação <i></i> Vendas</span>
+<h3>Instituição de ensino reduz o custo de disparo de WhatsApp</h3>
+<div class="num"><b><em>-86%</em></b><span>custo por disparo</span></div>
+</a>
+<a class="case" data-reveal="" href="#cases" style="--i:3">
+<span class="seg">Indústria B2B <i></i> Tecnologia</span>
+<h3>CRM e ERP integrados: o cancelamento volta ao comercial</h3>
+<div class="num"><b><em>1 min</em></b><span>do ERP ao vendedor</span></div>
+</a>
+<a class="case" data-reveal="" href="#cases" style="--i:4">
+<span class="seg">Saúde <i></i> Vendas</span>
+<h3>Clínica coloca agente de IA para agendar, remarcar e cancelar consultas</h3>
+<div class="num"><b><em>24 h</em></b><span>agenda aberta</span></div>
+</a>
+</div>
+
+</div>
+</section>
+<!-- 4.5 Destaque IA (faixa escura) -->
+<section aria-labelledby="ia-t" class="sec light">
+<div class="container">
+
+<div class="band dark" data-reveal="">
+<div class="band-grid">
+<div>
+<span class="badge badge-new">Novo</span>
+<p class="eyebrow" style="color:var(--lime);margin-top:18px">IA para Negócios</p>
+<h2 class="h2" id="ia-t">A IA que a sua empresa contratou ainda não virou resultado? <span class="hl">Esse é o nosso trabalho.</span></h2>
+<p>Licença de ChatGPT ou Claude sem processo vira chat de curiosidade. A Autz mapeia onde a IA gera ganho, configura a LLM da sua empresa com o conhecimento do seu negócio, conecta aos seus sistemas, treina as equipes e mede o resultado.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#setores">Conhecer IA para Negócios <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></a>
+<a class="btn btn-secondary" href="#c-form">Diagnóstico de maturidade em IA</a>
+</div>
+</div>
+<div aria-label="Comparação: chat genérico e agente com dado do CRM" class="chat-compare">
+<div class="chat">
+<header><span>Chat genérico</span><span>sem contexto</span></header>
+<div class="q">Quais clientes estão parados no funil?</div>
+<div class="a">Não tenho acesso aos seus dados. Posso sugerir boas práticas de follow-up...</div>
+</div>
+<div class="chat agent">
+<header><span style="color:var(--lime)">Agente da sua empresa</span><span>CRM + ERP</span></header>
+<div class="q">Quais clientes estão parados no funil?</div>
+<div class="a">12 negócios sem contato há mais de 7 dias. 3 têm pedido em aberto no ERP. Já criei as tarefas para os vendedores.
+              <div class="data"><span>CRM</span><span>ERP</span><span>Tarefas criadas</span></div>
+</div>
+<div aria-hidden="true" class="typing"><i></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+<!-- 4.6 Insights -->
+<section aria-labelledby="ins-t" class="sec light alt" id="insights">
+<div class="container" data-carousel="">
+
+<div class="sec-head row" data-reveal="">
+<h2 class="h2" id="ins-t">Insights</h2>
+<div class="car-ctrl">
+<button aria-label="Insight anterior" class="btn btn-icon" data-prev=""><svg aria-hidden="true"><use href="#i-left"></use></svg></button>
+<button aria-label="Próximo insight" class="btn btn-icon" data-next=""><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+</div>
+</div>
+<div aria-label="Insights" class="carousel" role="region" tabindex="0">
+<a class="ins" href="#insights">
+<div aria-hidden="true" class="ins-img"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 320 200"><rect fill="#00272C" height="200" width="320"></rect><g fill="none" stroke="#E9FF4A" stroke-width="1.5"><path d="M60 60 C120 60 140 100 160 100"></path><path d="M260 50 C210 60 190 100 160 100"></path><path d="M70 160 C120 150 140 100 160 100"></path><path d="M250 155 C200 150 180 100 160 100"></path></g><g fill="#00323A" stroke="rgba(255,255,255,.2)"><rect height="28" rx="14" width="72" x="24" y="46"></rect><rect height="28" rx="14" width="72" x="224" y="36"></rect><rect height="28" rx="14" width="72" x="34" y="146"></rect><rect height="28" rx="14" width="72" x="214" y="141"></rect></g><circle cx="160" cy="100" fill="#001e23" r="22" stroke="#E9FF4A"></circle><circle cx="160" cy="100" fill="#E9FF4A" r="5"></circle></svg></div>
+<div class="ins-body"><span class="ins-cat">Artigo <span class="badge badge-new">Novo</span></span><h3>Por que o seu CRM não conversa com o ERP, e quanto isso custa</h3><p>Pedido que some, cancelamento que o vendedor descobre tarde, relatório montado à mão. O custo escondido das ilhas.</p><time datetime="2026-12-08">8 de dezembro de 2026</time></div>
+</a>
+<a class="ins" href="#insights">
+<div aria-hidden="true" class="ins-img"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 320 200"><rect fill="#001e23" height="200" width="320"></rect><rect fill="#003D47" height="34" rx="12" width="150" x="40" y="40"></rect><rect fill="#00323A" height="46" rx="12" stroke="#E9FF4A" width="150" x="130" y="88"></rect><rect fill="#E9FF4A" height="6" rx="3" width="70" x="146" y="102"></rect><rect fill="rgba(255,255,255,.25)" height="6" rx="3" width="110" x="146" y="116"></rect><rect fill="#003D47" height="26" rx="12" width="110" x="40" y="148"></rect><rect fill="rgba(255,255,255,.3)" height="6" rx="3" width="90" x="54" y="54"></rect></svg></div>
+<div class="ins-body"><span class="ins-cat">Guia</span><h3>IA na empresa: do chat de curiosidade ao agente com dado do negócio</h3><p>Quatro passos para sair da licença parada e chegar a um agente que consulta seus sistemas e mede ganho.</p><time datetime="2026-11-24">24 de novembro de 2026</time></div>
+</a>
+<a class="ins" href="#insights">
+<div aria-hidden="true" class="ins-img"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 320 200"><rect fill="#00323A" height="200" width="320"></rect><g fill="#003D47"><rect height="50" rx="4" width="28" x="50" y="120"></rect><rect height="70" rx="4" width="28" x="92" y="100"></rect><rect height="86" rx="4" width="28" x="134" y="84"></rect><rect height="108" rx="4" width="28" x="176" y="62"></rect></g><rect fill="#E9FF4A" height="134" rx="4" width="28" x="218" y="36"></rect><path d="M50 150 L120 118 L170 104 L232 50" fill="none" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 5" stroke-width="1.5"></path></svg></div>
+<div class="ins-body"><span class="ins-cat">Artigo</span><h3>Cliente pronto para comprar: o que muda quando a nutrição conversa com o comercial</h3><p>Segmentação, pontuação e passagem para vendas no momento certo, sem perder histórico.</p><time datetime="2026-11-10">10 de novembro de 2026</time></div>
+</a>
+<a class="ins" href="#insights">
+<div aria-hidden="true" class="ins-img"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 320 200"><rect fill="#00272C" height="200" width="320"></rect><rect fill="#00323A" height="132" rx="16" width="200" x="60" y="34"></rect><rect fill="#003D47" height="24" rx="12" width="110" x="80" y="54"></rect><rect fill="#E9FF4A" height="24" rx="12" width="110" x="130" y="88"></rect><rect fill="#003D47" height="24" rx="12" width="80" x="80" y="122"></rect><circle cx="256" cy="40" fill="#001e23" r="14" stroke="#E9FF4A"></circle><path d="M250 40h12M256 34v12" stroke="#E9FF4A" stroke-width="1.5"></path></svg></div>
+<div class="ins-body"><span class="ins-cat">Material</span><h3>WhatsApp no funil: atendimento rápido sem perder o histórico do cliente</h3><p>Como ligar o atendimento ao funil de vendas para nenhuma conversa ficar fora do relatório.</p><time datetime="2026-10-27">27 de outubro de 2026</time></div>
+</a>
+<a class="ins" href="#insights">
+<div aria-hidden="true" class="ins-img"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 320 200"><rect fill="#001e23" height="200" width="320"></rect><g fill="none" stroke="rgba(255,255,255,.14)"><circle cx="160" cy="100" r="30"></circle><circle cx="160" cy="100" r="56"></circle><circle cx="160" cy="100" r="82"></circle></g><circle cx="160" cy="100" fill="#E9FF4A" r="12"></circle><circle cx="216" cy="100" fill="#E9FF4A" r="5"></circle><circle cx="104" cy="58" fill="#7a9fa8" r="5"></circle></svg></div>
+<div class="ins-body"><span class="ins-cat">News</span><h3>Autz chega ao nível Diamante e entra no Top 5 em receita recorrente</h3><p>Como uma consultoria de Ribeirão Preto cresceu conectando marketing, vendas e tecnologia.</p><time datetime="2026-10-13">13 de outubro de 2026</time></div>
+</a>
+</div>
+<div aria-hidden="true" class="car-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+</div>
+</section>
+<!-- 4.7 Badges e formulário -->
+<section aria-labelledby="form-t" class="sec light" id="c-form">
+<div class="container">
+
+
+<div class="comp-two">
+<form class="form-card" data-reveal="" id="demo-form" novalidate="">
+<h2 class="h3" id="form-t">Onde a sua operação está perdendo vendas?</h2>
+<p class="muted small" style="margin:10px 0 24px">Em 30 minutos de conversa você sai com um raio-x da operação e as três primeiras ações que mais geram resultado.</p>
+<div class="form-grid two">
+<div class="field"><label for="f-nome">Nome</label><input autocomplete="name" class="input" id="f-nome" name="nome" placeholder="Seu nome" required=""/><span class="hint">Como prefere ser chamado.</span></div>
+<div class="field is-error"><label for="f-email">E-mail corporativo</label><input aria-describedby="h-email" aria-invalid="true" autocomplete="email" class="input" id="f-email" name="email" required="" type="email" value="maria@empresa"/><span class="hint" data-base="Usamos só para responder você." id="h-email">Use um e-mail válido, ex.: nome@empresa.com.br</span></div>
+<div class="field is-ok"><label for="f-whats">WhatsApp</label><input autocomplete="tel" class="input" id="f-whats" inputmode="tel" name="whats" required="" type="tel" value="(16) 99289-6549"/><span class="hint">Com DDD.</span></div>
+<div class="field"><label for="f-emp">Empresa <span class="opt">(opcional)</span></label><input autocomplete="organization" class="input" id="f-emp" name="empresa" placeholder="Nome da empresa"/></div>
+<div class="field full"><label for="f-setor">Por onde quer começar?</label><select class="select" id="f-setor" name="setor" required=""><option value="">Escolha um setor</option><option>Marketing</option><option>Vendas</option><option>Tecnologia</option><option>Ainda não sei</option></select><span class="hint">Dá para mudar depois do diagnóstico.</span></div>
+<div class="field full"><label for="f-msg">Conte um pouco da operação <span class="opt">(opcional)</span></label><textarea class="textarea" id="f-msg" name="msg" placeholder="Ex.: temos CRM, mas o time vende pelo WhatsApp e o ERP não conversa com nada."></textarea></div>
+<label class="check full"><input checked="" type="checkbox"/><span class="box"><svg aria-hidden="true"><use href="#i-check"></use></svg></span><span>Concordo em receber o contato da Autz sobre este pedido, conforme a Política de Privacidade.</span></label>
+<div class="full" style="display:grid;gap:14px">
+<button class="btn btn-dark btn-lg" style="justify-self:start" type="submit">Falar com um consultor <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></button>
+<div class="form-ok" role="status"><svg aria-hidden="true"><use href="#i-check"></use></svg> Recebemos seu pedido. Um consultor fala com você em até 1 dia útil.</div>
+</div>
+</div>
+</form>
+
+</div>
+
+</div>
+</section>
+<!-- 4.8 FAQ -->
+<section aria-labelledby="faq-t" class="sec light alt">
+<div class="container faq-layout">
+<div data-reveal="">
+
+<h2 class="h2" id="faq-t">Perguntas frequentes</h2>
+<p class="subtxt" style="margin-top:14px">Resposta curta, um clique. Botão com <code>aria-expanded</code>, painel com altura animada.</p>
+</div>
+<div class="faq" data-reveal="" style="--i:1">
+<div class="faq-item is-open">
+<button aria-controls="fa1" aria-expanded="true" class="faq-q" id="fq1">Preciso trocar as ferramentas que já uso? <span aria-hidden="true" class="pm"><svg><use href="#i-plus"></use></svg></span></button>
+<div aria-labelledby="fq1" class="faq-a" id="fa1" role="region"><div><p>Na maioria dos casos, não. O diagnóstico mostra o que já funciona e onde a operação perde vendas. A gente conecta o que existe e só sugere troca quando ela se paga.</p></div></div>
+</div>
+<div class="faq-item">
+<button aria-controls="fa2" aria-expanded="false" class="faq-q" id="fq2">Quanto tempo leva uma implementação? <span aria-hidden="true" class="pm"><svg><use href="#i-plus"></use></svg></span></button>
+<div aria-labelledby="fq2" class="faq-a" id="fa2" role="region"><div><p>De 4 a 6 semanas, conforme o número de setores envolvidos, mais 30 dias de acompanhamento depois do go-live.</p></div></div>
+</div>
+<div class="faq-item">
+<button aria-controls="fa3" aria-expanded="false" class="faq-q" id="fq3">Vocês atendem agências? <span aria-hidden="true" class="pm"><svg><use href="#i-plus"></use></svg></span></button>
+<div aria-labelledby="fq3" class="faq-a" id="fa3" role="region"><div><p>Sim. Damos suporte técnico em formato white label para agências que precisam implementar e integrar sem montar um time próprio.</p></div></div>
+</div>
+<div class="faq-item">
+<button aria-controls="fa4" aria-expanded="false" class="faq-q" id="fq4">Como a IA entra na minha operação? <span aria-hidden="true" class="pm"><svg><use href="#i-plus"></use></svg></span></button>
+<div aria-labelledby="fq4" class="faq-a" id="fa4" role="region"><div><p>Mapeamos onde ela gera ganho, configuramos com o conhecimento do seu negócio, conectamos aos seus sistemas e treinamos as equipes. O resultado é medido como qualquer outro projeto.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4.9 Método -->
+<section aria-labelledby="met-t" class="sec light" id="metodo">
+<div class="container">
+
+<div class="sec-head row" data-reveal="">
+<div>
+<h2 class="h2" id="met-t">Método Sem Ilhas</h2>
+<p class="subtxt" style="margin-top:14px">Diagnóstico antes de proposta. Método antes de ferramenta.</p>
+</div>
+<a class="btn btn-secondary" href="#metodo">Conhecer o método <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></a>
+</div>
+<ol class="method" id="method" style="list-style:none;margin:0;padding:0">
+<li aria-hidden="true" class="m-track"><span class="m-fill"></span></li>
+<li class="m-step"><span class="m-dot">01</span><div><h3>Diagnóstico</h3><p>Raio-x de processo, ferramentas e dados antes de qualquer proposta.</p><span class="dur">1 a 2 semanas</span></div></li>
+<li class="m-step"><span class="m-dot">02</span><div><h3>Plano estratégico</h3><p>Prioridades, metas e o desenho da operação conectada.</p><span class="dur">1 semana</span></div></li>
+<li class="m-step"><span class="m-dot">03</span><div><h3>Implementação</h3><p>Configuração, integrações e automações no ritmo combinado.</p><span class="dur">4 a 6 semanas</span></div></li>
+<li class="m-step"><span class="m-dot">04</span><div><h3>Treinamento e go-live</h3><p>Time treinado, operação no ar e 30 dias de acompanhamento.</p><span class="dur">30 dias</span></div></li>
+<li class="m-step"><span class="m-dot">05</span><div><h3>Performance contínua</h3><p>Acompanhamento mensal, ajustes e novas alavancas de resultado.</p><span class="dur">mensal</span></div></li>
+</ol>
+
+</div>
+</section>
+<!-- 4.10 Números + Parceiros -->
+<section aria-labelledby="num-t" class="sec light alt">
+<div class="container">
+
+<h2 class="h3" data-reveal="" id="num-t" style="margin-bottom:28px;text-align:center">Nosso crescimento em números</h2>
+<div class="stats" data-reveal="">
+<div class="stat" data-count="" data-prefix="+" data-to="130"><b><span class="v">+0</span></b><span>implementações concluídas</span></div>
+<div class="stat" data-count="" data-dec="1" data-prefix="R$ " data-suffix=" mi" data-to="1.5"><b><span class="v">R$ 0,0 mi</span></b><span>por ano em produtos sob gestão</span></div>
+<div class="stat" data-count="" data-prefix="+" data-to="40"><b><span class="v">+0</span></b><span>agências apoiadas</span></div>
+<div class="stat" data-count="" data-prefix="Top " data-to="5"><b><span class="v">Top 0</span></b><span>em receita recorrente entre os parceiros do ecossistema</span></div>
+</div>
+
+<div class="partners" data-reveal="" style="margin-top:48px">
+<p class="ptitle">Parceiros oficiais</p>
+<div class="p-logos">
+<div class="p-logo img rd"><img alt="RD Station, Parceiro Diamante 2026" height="241" loading="lazy" src="assets-ds2/rd-station-parceiro-diamante-2026.png" width="600"/></div>
+<div class="p-logo img totvs"><img alt="TOTVS" height="150" loading="lazy" src="assets-ds2/totvs-recorte.png" width="447"/></div>
+<div class="p-logo img gp"><img alt="Google Partner" height="190" loading="lazy" src="assets-ds2/google-partner-recorte.png" width="270"/></div>
+</div>
+</div>
+
+</div>
+</section>
+<!-- 4.11 História -->
+<section aria-labelledby="his-t" class="sec light" id="historia">
+<div class="container">
+
+<div class="story" data-reveal="">
+<div>
+<h2 class="h2" id="his-t">De implementação a consultoria com IA</h2>
+<p>Começamos em Ribeirão Preto implementando CRM e automação de marketing e chegamos ao nível Diamante, entre as cinco maiores parceiras em receita recorrente. Hoje conectamos marketing, vendas, dados e inteligência artificial.</p>
+<a class="btn btn-dark" href="#historia">Conheça a Autz <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></a>
+</div>
+<div aria-hidden="true" class="story-mark">
+<svg viewbox="0 0 360 360">
+<circle class="ring" cx="180" cy="180" r="170"></circle>
+<circle class="ring spin" cx="180" cy="180" r="140"></circle>
+<circle class="ring" cx="180" cy="180" r="104"></circle>
+<circle cx="180" cy="180" fill="#ffffff" r="74" stroke="#DCE3E3" stroke-width="1.5"></circle>
+<image height="45.9" href="assets-ds2/autz-logo-petroleo.png" width="112" x="124" y="157"/><title>Autz</title>
+<circle cx="320" cy="180" fill="#00272C" r="6"></circle>
+<circle cx="76" cy="180" fill="#00272C" opacity=".4" r="4"></circle>
+<text class="year" text-anchor="middle" x="180" y="30">DESDE 2021</text>
+<text class="year" text-anchor="middle" x="180" y="342">SEM ILHAS.</text>
+</svg>
+</div>
+</div>
+
+</div>
+</section>
+<!-- 4.12 CTA final -->
+<section aria-labelledby="cta-t" class="sec dark deep" id="cta">
+<div class="container">
+
+<div class="cta-final">
+<p class="big" data-reveal="">Sem ilhas<span class="dot">.</span></p>
+<div data-reveal="" style="--i:1">
+<h2 class="h3" id="cta-t">Onde a sua operação está perdendo vendas?</h2>
+<p>Em 30 minutos de conversa você sai com um raio-x da operação e as três primeiras ações que mais geram resultado.</p>
+<a class="btn btn-primary btn-lg" href="#c-form">Falar com um consultor <svg aria-hidden="true" class="i-arrow"><use href="#i-arrow"></use></svg></a>
+</div>
+</div>
+
+</div>
+</section>
+<!-- ============ 5. ÍCONES ============ -->
+
+<!-- ============ 6. FUNDOS ============ -->
+
+<!-- ============ 7. MOVIMENTO ============ -->
+
+<!-- ============ 8. ESPAÇO, RAIOS, BORDAS, SOMBRAS ============ -->
+
+<!-- ============ 9. MOBILE ============ -->
+
+</main>
+<!-- ============ RODAPÉ ============ -->
+<footer aria-label="Rodapé" class="footer dark">
+<div class="container">
+<div class="f-top">
+<div class="f-brand">
+<img alt="Autz" height="36" src="assets-ds2/autz-logo-branco.png" style="height:36px;width:auto" width="88"/>
+<p>Inteligência, Confiança &amp; Execução</p>
+<p class="sig-f">Sem ilhas. O método da Autz para conectar marketing, vendas e tecnologia.</p>
+<div class="seal"><svg aria-hidden="true"><use href="#i-diamond"></use></svg><span>Parceira TOTVS<br/>RD Station · Nível Diamante</span></div>
+</div>
+<div class="f-cols">
+<div class="f-col"><h4>Soluções</h4><ul><li><a href="#setores">Marketing</a></li><li><a href="#setores">Vendas</a></li><li><a href="#setores">Tecnologia</a></li><li><a href="#setores">IA para Negócios</a></li></ul></div>
+<div class="f-col"><h4>Empresa</h4><ul><li><a href="#metodo">Método Sem Ilhas</a></li><li><a href="#cases">Cases</a></li><li><a href="#insights">Insights</a></li><li><a href="#historia">Sobre</a></li><li><a href="#c-form">Carreiras</a></li><li><a href="#c-form">Contato</a></li></ul></div>
+<div class="f-col"><h4>Contato</h4><ul><li><a href="#c-form">WhatsApp +55 (16) 99289-6549</a></li><li><a href="#c-form">contato@autz.com.br</a></li><li>Ribeirão Preto/SP e Batatais/SP</li></ul>
+<div class="socials" style="margin-top:18px"><a aria-label="LinkedIn" href="#"><svg aria-hidden="true"><use href="#i-in"></use></svg></a><a aria-label="Instagram" href="#"><svg aria-hidden="true"><use href="#i-ig"></use></svg></a><a aria-label="YouTube" href="#"><svg aria-hidden="true"><use href="#i-yt"></use></svg></a></div>
+</div>
+</div>
+</div>
+<div class="f-partners">
+<span>Parceiros oficiais</span>
+<div class="p-logos">
+<div class="p-logo img rd"><img alt="RD Station, Parceiro Diamante 2026" height="241" loading="lazy" src="assets-ds2/rd-station-parceiro-diamante-2026.png" width="600"/></div>
+<div class="p-logo img totvs"><img alt="TOTVS" height="150" loading="lazy" src="assets-ds2/totvs-recorte.png" width="447"/></div>
+<div class="p-logo img gp"><img alt="Google Partner" height="190" loading="lazy" src="assets-ds2/google-partner-recorte.png" width="270"/></div>
+</div>
+</div>
+<div class="f-bottom">
+<span>© 2026 Autz · <a href="#">Privacidade</a></span>
+<div aria-label="Idioma do rodapé" class="lang" role="group"><a aria-current="true" href="#" lang="pt-BR">PT</a><span aria-hidden="true">|</span><a aria-current="false" href="#" lang="en">EN</a><span aria-hidden="true">|</span><a aria-current="false" href="#" lang="es">ES</a></div>
+</div>
+</div>
+</footer>
+<script src="assets-ds2/ds2.js"></script>
+</body>
+</html>
