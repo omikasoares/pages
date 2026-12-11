@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AUTZ · Proposta · Site e loja Techfrio (claro)</title>
+<link rel="icon" type="image/png" href="img/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card.red{border-color:rgba(232,89,60,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+/* feixes de luz correndo nas linhas da grade */
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.card.red{box-shadow:inset 0 2px 0 var(--red);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+.codigo{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-weight:700;}
+.codigo .f1{color:#9dffb0;} .codigo .f2{color:var(--lime);} .codigo .f3{color:#7fd4ff;}
+.contato-box{display:inline-flex; flex-direction:column; gap:10px; background:var(--surface); border:2px solid var(--lime); border-radius:16px; padding:24px 30px; margin-top:12px;}
+.contato-box .linha{font-size:14.5px; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:8px;}
+.contato-box .linha strong{color:var(--white); font-weight:600;}
+.contato-box a{text-decoration:underline; font-weight:600;}
+.card p.valor,.valor{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(28px,3.4vw,40px); font-weight:800; color:var(--lime); letter-spacing:-.02em; line-height:1.1; margin:6px 0 8px;}
+.card p.valor.pend,.valor.pend{color:var(--gray); font-size:clamp(22px,2.6vw,30px);}
+.horas{display:inline-flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+td.num{font-family:ui-monospace,'SF Mono',Menlo,monospace; white-space:nowrap;}
+tr.tot td{font-weight:700; color:var(--white);}
+.table-scroll{overflow-x:auto; max-width:100%;}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais,#feixes{display:none;}
+}
+*{font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0;}
+.carousel-wrap{overflow:hidden; margin-top:22px; -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);}
+.carousel-track{display:flex; align-items:center; gap:14px; width:max-content; animation:scrollL 36s linear infinite;}
+.carousel-track:hover{animation-play-state:paused;}
+@keyframes scrollL{0%{transform:translateX(0)} 100%{transform:translateX(-50%)}}
+.logo-card{background:rgba(255,255,255,.92); border-radius:12px; width:140px; height:56px; display:flex; align-items:center; justify-content:center; padding:8px 14px; flex-shrink:0;}
+.logo-card img{max-width:100%; max-height:100%; object-fit:contain; display:block;}
+.logo-card img.escuro{filter:brightness(0); transform:scale(1.5);}
+.kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.kpi{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:18px 20px; box-shadow:inset 0 2px 0 var(--lime);}
+.kpi b{display:block; font-size:clamp(34px,4vw,48px); font-weight:800; color:var(--lime); line-height:1; letter-spacing:-.02em; margin-bottom:8px;}
+.kpi span{font-size:14px; color:var(--gray);}
+.reunioes{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+.reunioes.r7{grid-template-columns:repeat(4,1fr);}
+.reu{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:16px 16px; min-width:0;}
+.reu .n{font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--lime); margin-bottom:4px;}
+.reu h3{font-size:15px; font-weight:700; margin-bottom:8px; line-height:1.3;}
+.reu ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;}
+.reu li{font-size:13px; color:rgba(255,255,255,.82); padding-left:16px; position:relative; line-height:1.4;}
+.reu li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.reu .tag{display:inline-block; margin-top:10px; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.faixa{display:flex; flex-wrap:wrap; gap:10px 22px; font-size:13px; color:var(--gray); margin-top:16px;}
+.faixa strong{color:var(--white);}
+.galeria{display:grid; grid-template-columns:repeat(6,1fr); gap:12px;}
+.galeria figure{margin:0; background:#fff; border-radius:10px; overflow:hidden; aspect-ratio:520/812; box-shadow:0 18px 40px -22px rgba(0,0,0,.8); transition:transform .25s;}
+.galeria figure:hover{transform:translateY(-4px) scale(1.02);}
+.galeria img{width:100%; height:100%; object-fit:cover; object-position:top; display:block;}
+.galeria figcaption{display:none;}
+.leg{display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:8px; font-size:11.5px; color:var(--gray); text-align:center;}
+.preco th,.preco td{font-size:14.5px;}
+.preco td.num{font-size:18px; font-weight:800; color:var(--white);}
+.preco td.num.dest{color:var(--lime);}
+.preco small{display:block; font-size:12px; color:var(--gray); font-weight:500; font-family:'Poppins',sans-serif;}
+.pag{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+@media (min-width:761px) and (max-height:820px){ .reu{padding:12px 14px;} .reu li{font-size:12.5px;} .galeria{max-width:860px;} .leg{max-width:860px;} }
+@media (max-width:1000px){ .reunioes,.reunioes.r7{grid-template-columns:1fr 1fr;} .galeria,.leg{grid-template-columns:repeat(3,1fr);} .leg{display:none;} }
+@media (max-width:760px){ .kpis{grid-template-columns:1fr;} .reunioes,.reunioes.r7{grid-template-columns:1fr;} .galeria{grid-template-columns:1fr 1fr;} .pag{grid-template-columns:1fr;} }
+@media (max-width:760px){ .preco td.l{white-space:normal;} .preco td.num{font-size:15px;} .preco th{font-size:10px;} }
+.pedidos{grid-template-columns:repeat(3,1fr);}
+.pedidos .card{padding:16px 18px;}
+.pedidos .card p{font-size:13.5px;}
+.fluxo{display:grid; grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr 18px 1fr 18px 1fr; gap:6px; align-items:stretch;}
+.passo{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 12px; min-width:0; position:relative;}
+.passo.alerta{border-color:rgba(233,255,74,.45);}
+.passo .num{display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--lime); color:var(--bg); font-weight:800; font-size:13px; align-items:center; justify-content:center;}
+.passo .onde{float:right; font-size:9.5px; font-weight:700; letter-spacing:.06em; padding:2px 7px; border-radius:99px; margin-top:3px;}
+.onde.crm{background:rgba(127,212,255,.14); color:#7fd4ff;}
+.onde.erp{background:rgba(74,222,128,.14); color:#4ade80;}
+.passo h3{font-size:14.5px; margin:10px 0 6px; line-height:1.25;}
+.passo p{font-size:12.5px; color:var(--gray); line-height:1.45;}
+.seta{display:flex; align-items:center; justify-content:center; color:var(--lime); font-weight:800; font-size:18px;}
+.case{display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:center;}
+.case-lado{display:grid; gap:10px;}
+.case-lado .kpi{padding:12px 16px;}
+.case-lado .kpi b{font-size:clamp(26px,3vw,34px); margin-bottom:4px;}
+.logo-card.grande{width:100%; height:72px;}
+.logo-card.grande img{max-height:44px;}
+.lista{list-style:none; margin:0 0 18px; padding:0; display:flex; flex-direction:column; gap:8px;}
+.lista li{font-size:14.5px; color:rgba(255,255,255,.86); padding-left:20px; position:relative; line-height:1.45;}
+.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.botao{display:inline-flex; gap:8px; align-items:center; background:var(--lime); color:var(--bg); font-weight:700; padding:11px 18px; border-radius:10px; text-decoration:none; font-size:14px;}
+.botao:hover{filter:brightness(.93);}
+.shot{display:block; border-radius:12px; overflow:hidden; border:1px solid rgba(233,255,74,.3); box-shadow:0 24px 50px -24px rgba(0,0,0,.9); transition:transform .25s;}
+.shot:hover{transform:translateY(-3px);}
+.shot img{display:block; width:100%; height:auto;}
+.entrega{width:100%; border-collapse:collapse;}
+.entrega th{text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); font-weight:600; padding:8px 12px; border-bottom:1px solid var(--border-white);}
+.entrega td{padding:11px 12px; border-bottom:1px solid var(--border-white); font-size:14px; color:rgba(255,255,255,.84); vertical-align:middle;}
+.entrega td.l{font-weight:700; color:var(--white); white-space:nowrap;}
+.st{display:inline-block; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:99px; white-space:nowrap;}
+.st.ok{background:rgba(74,222,128,.14); color:#4ade80;}
+.st.wa{background:rgba(251,191,36,.14); color:#fbbf24;}
+.reunioes.r5{grid-template-columns:repeat(5,1fr);}
+.passos{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 26px;}
+.passos div{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:16px 18px; box-shadow:inset 0 2px 0 var(--lime);}
+.passos b{display:block; font-size:20px; color:var(--lime); margin-bottom:6px;}
+.passos span{font-size:13.5px; color:var(--gray);}
+@media (max-width:1000px){ .fluxo{grid-template-columns:1fr 1fr 1fr;} .fluxo .seta{display:none;} .reunioes.r5{grid-template-columns:1fr 1fr;} }
+@media (max-width:760px){ .pedidos,.fluxo,.case,.passos,.reunioes.r5{grid-template-columns:1fr;} .entrega td.l{white-space:normal;} .entrega td,.entrega th{padding:9px 8px; font-size:13px;} }
+</style>
+<style>
+.fluxo.f4{grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;}
+.onde.loja{background:rgba(74,222,128,.14); color:#4ade80;}
+.onde.rd{background:rgba(127,212,255,.14); color:#7fd4ff;}
+.prints{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.prints figure{margin:0; border-radius:12px; overflow:hidden; border:1px solid var(--border-white); background:var(--surface);}
+.prints img{display:block; width:100%; aspect-ratio:1020/406; object-fit:cover; object-position:top;}
+.prints figcaption{font-size:12.5px; color:var(--gray); padding:8px 12px;}
+.pend-tag{display:inline-block; font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; letter-spacing:.02em; color:#fbbf24; background:rgba(251,191,36,.14); border:1px dashed rgba(251,191,36,.6); padding:4px 10px; border-radius:8px; white-space:normal;}
+ul.mlista{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:6px;}
+ul.mlista li{font-size:13.5px; color:rgba(255,255,255,.84); padding-left:18px; position:relative; line-height:1.4;}
+ul.mlista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.preco td{vertical-align:middle;}
+@media (min-width:761px) and (max-height:820px){ .prints{max-width:900px;} }
+@media (max-width:1000px){ .fluxo.f4{grid-template-columns:1fr 1fr;} }
+@media (max-width:760px){ .prints,.fluxo.f4{grid-template-columns:1fr;} }
+</style>
+<style>
+/* tema claro, no estilo do site novo da AUTZ */
+:root{--bg:#F5F7F7; --bg2:#ffffff; --surface:#ffffff; --surface2:#F1F4F4; --white:#00272C; --gray:#4E6B71; --gray2:#8AA3A8; --lime2:#00272C;
+  --border-white:rgba(0,39,44,.10); --border:rgba(0,39,44,.12); --pet:#00272C;}
+body{background:radial-gradient(900px 600px at 85% 30%, rgba(233,255,74,.18), transparent 60%), linear-gradient(180deg,#ffffff,#F3F6F6) !important; color:var(--pet);}
+body::before{background-image:linear-gradient(rgba(0,39,44,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(0,39,44,.045) 1px, transparent 1px) !important;}
+#feixes{display:none;}
+a{color:var(--pet);}
+.titulo{color:var(--pet); letter-spacing:-.02em;}
+.titulo em{color:var(--pet) !important; -webkit-text-fill-color:var(--pet); background:linear-gradient(180deg, transparent 60%, #E9FF4A 60%, #E9FF4A 92%, transparent 92%) !important; -webkit-background-clip:border-box !important; background-clip:border-box !important; -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 4px;}
+.label{color:var(--pet);}
+.label::before{width:8px; height:8px; border-radius:50%; background:#E9FF4A; box-shadow:0 0 0 1px rgba(0,39,44,.25);}
+.card,.passo,.reu,.mini,.prints figure{background:#fff !important; border:1px solid rgba(0,39,44,.10); box-shadow:0 1px 2px rgba(0,39,44,.05), 0 10px 30px -18px rgba(0,39,44,.25);}
+.card:hover,.passo:hover{border-color:rgba(0,39,44,.25); box-shadow:0 18px 38px -20px rgba(0,39,44,.35);}
+.card.lime{box-shadow:inset 0 3px 0 #E9FF4A, 0 10px 30px -18px rgba(0,39,44,.25);}
+.card .n,.reu .n{color:var(--pet); opacity:.7;}
+.card p,.passo p{color:var(--gray);}
+.reu li,.lista li,ul.mlista li,.entrega td,.contato-box .linha{color:rgba(0,39,44,.85);}
+.reu li::before,.lista li::before,ul.mlista li::before,ul.lista li::before{color:var(--pet);}
+.seta{color:var(--pet);}
+.passo .num{background:#E9FF4A; color:var(--pet);}
+.passo.alerta{border-color:rgba(0,39,44,.3);}
+.mini .ico{background:#E9FF4A; color:var(--pet);}
+.onde.loja{background:rgba(21,128,61,.10); color:#15803d;}
+.onde.rd{background:rgba(3,105,161,.10); color:#0369a1;}
+.reu .tag{background:#E9FF4A; color:var(--pet);}
+.st.ok{background:rgba(21,128,61,.10); color:#15803d;}
+.st.wa{background:rgba(202,138,4,.14); color:#a16207;}
+.pend-tag{color:#92400e; background:#FEF3C7; border-color:#F59E0B;}
+td.l{color:var(--pet);}
+.preco td.num.dest{color:var(--pet);}
+.contato-box{background:#fff; border:1px solid rgba(0,39,44,.15); box-shadow:inset 0 3px 0 #E9FF4A, 0 10px 30px -18px rgba(0,39,44,.25);}
+.barra{background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-top:1px solid rgba(0,39,44,.10);}
+.barra button{background:#E9FF4A; color:var(--pet); box-shadow:0 0 0 1px rgba(0,39,44,.12);}
+.mais{color:var(--pet);}
+.shot,.prints figure{border-color:rgba(0,39,44,.15);}
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<section class="slide capa" data-titulo="Capa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <div class="capa-grid">
+      <div>
+        <p class="label">Proposta comercial</p>
+        <h1 class="titulo">Site institucional e loja da Techfrio na Shopify,<br><em>conectados ao RD Station.</em></h1>
+        <p class="lede">Um site que apresenta cada produto com calma, vende com a menor taxa de plataforma entre as opções comparadas e conversa com o RD Station que a Techfrio já usa, sem integração paga por fora.</p>
+        <div class="meta"><span>Preparado para: <strong>Techfrio</strong></span><span>Por: <strong>AUTZ</strong></span><span>10 de dezembro de 2026</span></div>
+        <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+      </div>
+      <div class="capa-vis" aria-hidden="true">
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><div><b>Site institucional</b><small>produto por produto</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><div><b>Loja Shopify</b><small>plano Advanced, 0,6% por venda</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><div><b>RD Station</b><small>integração nativa</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O que ouvimos">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">01 · O que ouvimos em 10/12</p>
+    <h2 class="titulo">Menos catálogo,<br><em>mais apresentação de produto.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><p class="n">SITE</p><h3>Do zero e "passeável"</h3><p>Destaque para o mais vendido, o lançamento, os detalhes de cada modelo e o kit de instalação, em vez de uma home cheia de produtos.</p></div>
+      <div class="card lime"><p class="n">LAYOUT</p><h3>Já desenhado pela Techfrio</h3><p>O layout do Fernando é o ponto de partida. A AUTZ deixa mais fluido e atual, sem começar a criação do zero.</p></div>
+      <div class="card lime"><p class="n">CATÁLOGO</p><h3>17 produtos</h3><p>Ar-condicionado de marca própria nas linhas residencial e comercial, mais os kits de instalação por faixa de BTUs.</p></div>
+      <div class="card"><p class="n">CUSTO</p><h3>O mínimo possível sobre as vendas</h3><p>Requisito da Techfrio: plataforma que pese pouco sobre cada venda, com a taxa da operadora de pagamento separada e clara.</p></div>
+      <div class="card"><p class="n">RD STATION</p><h3>Integrado de verdade</h3><p>A Techfrio já investe no RD. A loja precisa mandar vendas, produtos e carrinho para o RD sem integração paga por fora.</p></div>
+      <div class="card"><p class="n">ASSISTÊNCIA</p><h3>Chamado que vira atendimento</h3><p>O formulário de chamado cai no RD Marketing, abre negócio no funil de assistência técnica e responde o cliente na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Ponto de partida">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">02 · Ponto de partida</p>
+    <h2 class="titulo">O layout que a Techfrio desenhou,<br><em>mais fluido e mais atual.</em></h2>
+    <div class="prints">
+      <figure><img src="img/layout-home.jpg" alt="Home do layout Techfrio" loading="lazy"><figcaption>Home com o hero de cada linha</figcaption></figure>
+      <figure><img src="img/layout-produto.jpg" alt="Página de produto do layout Techfrio" loading="lazy"><figcaption>Página por modelo</figcaption></figure>
+      <figure><img src="img/layout-kit.jpg" alt="Kit de instalação do layout Techfrio" loading="lazy"><figcaption>Kit de instalação por BTUs</figcaption></figure>
+      <figure><img src="img/layout-chamado.jpg" alt="Garantia e assistência do layout Techfrio" loading="lazy"><figcaption>Garantia, chamado e manuais</figcaption></figure>
+    </div>
+    <p class="nota">Com o layout aprovado como base, a etapa de design vira adaptação e não criação do zero: mais rápida e com menos idas e vindas.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Estrutura do site">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">03 · Estrutura do site</p>
+    <h2 class="titulo">Institucional na frente,<br><em>loja por trás.</em></h2>
+    <div class="reunioes">
+      <div class="reu"><p class="n">HOME</p><h3>Apresentação</h3><ul><li>Hero por linha de produto</li><li>Mais vendido e lançamento</li><li>Recursos: eficiência, Wi-Fi, silêncio</li><li>Garantia e lojas físicas</li></ul></div>
+      <div class="reu"><p class="n">PRODUTOS</p><h3>Linhas e modelos</h3><ul><li>Linha Residencial: Eco, Pop TechSave, Onyway</li><li>Linha Comercial: embutido de forro, cassete 360°</li><li>Página própria por modelo, com compra</li></ul></div>
+      <div class="reu"><p class="n">KIT</p><h3>Kit de instalação</h3><ul><li>Kit por faixa de BTUs</li><li>Quais modelos cada kit atende</li><li>Compra junto com o aparelho</li><li>Dúvidas frequentes</li></ul></div>
+      <div class="reu"><p class="n">SUPORTE</p><h3>Assistência e lojas</h3><ul><li>Formulário "Abra o seu chamado"</li><li>Garantia de 10 e 5 anos e termo</li><li>Manuais para download</li><li>Lojas físicas com mapa</li></ul></div>
+    </div>
+    <p class="faixa"><span>Menu: <strong>Linha Residencial · Linha Comercial · Kit de Instalação · Soluções · Lojas Físicas · Assistência Técnica</strong></span></p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Por que Shopify">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">04 · Por que Shopify</p>
+    <h2 class="titulo">Plataforma que já conversa com o RD,<br><em>sem integração paga por fora.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><p class="n">MENOR TAXA</p><h3>0,6% sobre as vendas</h3><p>No plano Advanced a Shopify cobra 0,6% por venda paga com gateway externo. Nuvemshop e Tray cobram mais nos planos equivalentes.</p></div>
+      <div class="card lime"><p class="n">RD STATION NATIVO</p><h3>Vendas e produtos no RD</h3><p>Vendas, carrinho abandonado e catálogo chegam ao RD Marketing pela integração oficial. O e-mail puxa o produto e o preço direto da loja.</p></div>
+      <div class="card lime"><p class="n">AUTONOMIA</p><h3>Banner e tema sem programador</h3><p>Black Friday, Dia dos Pais, lançamento: o time da Techfrio troca banner e destaque no editor, sem abrir chamado.</p></div>
+      <div class="card"><p class="n">SEGURANÇA</p><h3>Loja certificada</h3><p>Hospedagem, certificado SSL e atualizações ficam com a Shopify. A autenticação 3D Secure e o antifraude são do gateway escolhido.</p></div>
+      <div class="card"><p class="n">MANUTENÇÃO</p><h3>Sem servidor para cuidar</h3><p>Uma plataforma sem integração nativa com o RD exige conector sob medida e manutenção a cada atualização, um custo que se repete.</p></div>
+      <div class="card"><p class="n">REVENDA OFICIAL</p><h3>Via TOTVS</h3><p>A TOTVS é a revenda oficial da Shopify no Brasil, a mesma casa do RD Station. A AUTZ é parceira Diamante da TOTVS.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Quanto custa operar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">05 · Quanto custa operar a loja</p>
+    <h2 class="titulo">Três linhas separadas,<br><em>sem surpresa sobre as vendas.</em></h2>
+    <div class="table-scroll"><table class="preco">
+      <tr><th>Item</th><th>Quem cobra</th><th>Como cobra</th><th>Valor</th></tr>
+      <tr><td class="l">Plataforma<small>Shopify Advanced</small></td><td>Shopify, via TOTVS</td><td>Mensalidade fixa</td><td class="num">US$ 299/mês<small style="display:block;font-size:12px">anual · US$ 399 no mensal</small></td></tr>
+      <tr><td class="l">Gateway de pagamento<small>Cartão, Pix e boleto</small></td><td>Operadora escolhida</td><td>Taxa por transação aprovada</td><td class="num"><small style="font-size:13px">conforme contrato com a operadora</small></td></tr>
+      <tr><td class="l">Taxa da plataforma<small>Vendas com gateway externo</small></td><td>Shopify</td><td>Percentual por venda aprovada</td><td class="num dest">0,6%</td></tr>
+    </table></div>
+    <p class="nota">Apps pagos da Shopify, se algum for necessário, são listados e aprovados antes. Licenças do RD Station seguem como já estão.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Comparativo de plataformas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">06 · Comparativo de plataformas</p>
+    <h2 class="titulo">Nenhuma zera a taxa com gateway externo,<br><em>a Shopify cobra a menor.</em></h2>
+    <div class="table-scroll"><table class="preco">
+      <tr><th>Plataforma</th><th>Plano comparado</th><th>Mensalidade</th><th>Taxa por venda</th></tr>
+      <tr><td class="l">Shopify<small>Via TOTVS, integração nativa com o RD</small></td><td>Advanced</td><td class="num">US$ 399/mês</td><td class="num dest">0,6%</td></tr>
+      <tr><td class="l">Nuvemshop<small>Taxa zero só com o Nuvem Pago</small></td><td>Escala</td><td class="num">R$ 499/mês</td><td class="num">0,7%</td></tr>
+      <tr><td class="l">Tray<small>Taxa zero só com o Tray Pagamentos</small></td><td>Avançado</td><td class="num">R$ 449/mês</td><td class="num">0,75%</td></tr>
+    </table></div>
+    <p class="nota">Taxa da plataforma sobre vendas da loja própria pagas por gateway externo (Pagar.me, Mercado Pago, PagBank ou Safra), além da taxa da operadora. Nuvemshop e Tray só zeram essa taxa usando o gateway delas, que cobra de 3,19% a 4,69% por venda no cartão e não permite o Safra. Planos mais altos (Nuvemshop Next, Tray Ultra) têm preço sob consulta. Nuvemshop e Tray: páginas oficiais em 11/12/2026. Shopify: tabela TOTVS. Todos no plano mensal; a Shopify cobra em dólar.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Gateway de pagamento">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">07 · Gateway de pagamento</p>
+    <h2 class="titulo">Nativo ou sob medida,<br><em>a Techfrio escolhe.</em></h2>
+    <div class="table-scroll"><table class="entrega">
+      <tr><th>Opção</th><th>Como conecta</th><th>Situação</th></tr>
+      <tr><td class="l">Pagar.me</td><td>App oficial na Shopify, cartão, Pix e boleto</td><td><span class="st ok">Nativo</span></td></tr>
+      <tr><td class="l">Mercado Pago</td><td>App oficial na Shopify, cartão, Pix e boleto</td><td><span class="st ok">Nativo</span></td></tr>
+      <tr><td class="l">PagBank</td><td>App oficial na Shopify, cartão, Pix e boleto</td><td><span class="st ok">Nativo</span></td></tr>
+      <tr><td class="l">Safra</td><td>Sem app na Shopify. Conexão desenvolvida pela AUTZ, com manutenção</td><td><span class="st wa">Sob medida</span></td></tr>
+    </table></div>
+    <p class="nota">3D Secure e antifraude são recursos do gateway: confirmamos com a operadora escolhida antes de configurar. Se ficar o Safra, a conexão sob medida é orçada à parte depois de ver a documentação do banco.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Integração com o RD">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">08 · Integração com o RD Station</p>
+    <h2 class="titulo">Da visita ao chamado,<br><em>tudo cai no RD.</em></h2>
+    <div class="fluxo f4">
+      <div class="passo"><span class="num">1</span><span class="onde loja">LOJA</span><h3>Compra e carrinho</h3><p>Venda, receita e carrinho abandonado chegam ao RD Marketing pela integração nativa.</p></div>
+      <div class="seta" aria-hidden="true">→</div>
+      <div class="passo"><span class="num">2</span><span class="onde rd">RD MKT</span><h3>E-mail com produto</h3><p>Bloco de produto puxa foto e preço da loja. Mudou o preço na Shopify, muda no e-mail.</p></div>
+      <div class="seta" aria-hidden="true">→</div>
+      <div class="passo"><span class="num">3</span><span class="onde loja">SITE</span><h3>Abra o seu chamado</h3><p>Cliente preenche modelo, nota e problema no formulário de assistência técnica.</p></div>
+      <div class="seta" aria-hidden="true">→</div>
+      <div class="passo"><span class="num">4</span><span class="onde rd">RD CRM</span><h3>Negócio de assistência</h3><p>Chamado vira negócio no funil de assistência técnica e o cliente recebe a confirmação na hora.</p></div>
+    </div>
+    <p class="nota">Também entram no RD os contatos de "Falar com especialista" e as dúvidas sobre kit de instalação, com a origem marcada.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Case Cellfy">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">09 · Quem já faz assim</p>
+    <h2 class="titulo">Cellfy: loja Shopify feita pela AUTZ,<br><em>integrada ao RD.</em></h2>
+    <div class="case">
+      <figure class="shot"><img src="img/cellfy.jpg" alt="Loja Cellfy na Shopify" loading="lazy"></figure>
+      <ul class="lista">
+        <li>Loja montada pela AUTZ na Shopify a partir de um tema escolhido com o cliente</li>
+        <li>Integração nativa com o RD Station: vendas e catálogo no RD sem custo de integração</li>
+        <li>O próprio cliente troca banner e destaque no dia a dia</li>
+        <li>Mais comercial que o site da Techfrio, que será institucional, mas na mesma plataforma</li>
+      </ul>
+    </div>
+    <p class="nota">Veja ao vivo em <a href="https://cellfy.com.br" target="_blank" rel="noopener">cellfy.com.br</a>.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O que será entregue">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">10 · O que será entregue</p>
+    <h2 class="titulo">Escopo por escrito,<br><em>do layout ao go-live.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><p class="n">DESIGN</p><h3>Layout adaptado</h3><ul class="mlista"><li>Layout da Techfrio adaptado ao tema Shopify</li><li>Versão para celular</li><li>Uma rodada de ajustes por página</li></ul></div>
+      <div class="card lime"><p class="n">SITE E LOJA</p><h3>Tudo no ar</h3><ul class="mlista"><li>Páginas da estrutura proposta</li><li>17 produtos e kits cadastrados</li><li>Frete, checkout e gateway configurados</li><li>Domínio techfrio.com.br apontado</li></ul></div>
+      <div class="card lime"><p class="n">RD STATION</p><h3>Integração e chamado</h3><ul class="mlista"><li>Integração nativa Shopify e RD Marketing</li><li>Formulário de chamado no RD Marketing</li><li>Funil de assistência técnica no CRM</li><li>Mensagem automática de confirmação</li></ul></div>
+    </div>
+    <p class="nota"><strong>Fora do escopo:</strong> mensalidade e taxa da Shopify, apps pagos, taxas do gateway, conexão sob medida com o Safra (orçada à parte), produção de fotos e vídeos, e tráfego pago. Depois do go-live, 30 dias de acompanhamento com treinamento para o time trocar banners e produtos.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Cronograma">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">11 · Cronograma a partir do kickoff</p>
+    <h2 class="titulo">Seis semanas,<br><em>com o layout já desenhado.</em></h2>
+    <div class="reunioes r5">
+      <div class="reu"><p class="n">SEMANA 1</p><h3>Kickoff e acessos</h3><ul><li>Shopify, domínio na Cloudflare e RD</li><li>Fotos, textos e fichas técnicas</li></ul></div>
+      <div class="reu"><p class="n">SEMANA 2</p><h3>Design</h3><ul><li>Layout adaptado ao tema</li><li>Aprovação da Techfrio</li></ul></div>
+      <div class="reu"><p class="n">SEMANAS 3 E 4</p><h3>Construção</h3><ul><li>Páginas e produtos</li><li>Kits e assistência técnica</li></ul></div>
+      <div class="reu"><p class="n">SEMANA 5</p><h3>Pagamento e RD</h3><ul><li>Gateway, frete e checkout</li><li>Integração RD e chamado</li></ul></div>
+      <div class="reu"><p class="n">SEMANA 6</p><h3>Testes e go-live</h3><ul><li>Compra de teste e domínio</li><li>Treinamento do time</li></ul><span class="tag">No ar</span></div>
+    </div>
+    <p class="nota">O prazo conta a partir do kickoff e depende do envio de acessos, fotos e textos. Conexão sob medida com o Safra, se escolhida, tem prazo próprio.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Investimento">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">12 · Investimento</p>
+    <h2 class="titulo">Projeto com valor fechado,<br><em>plataforma separada.</em></h2>
+    <div class="table-scroll"><table class="preco">
+      <tr><th>Item</th><th>Valor</th></tr>
+      <tr><td class="l">Implementação AUTZ<small>Design adaptado, site e loja, integração RD e chamado de assistência · pagamento único</small></td><td class="num dest">R$ 6.300</td></tr>
+      <tr><td class="l">Plataforma Shopify<small>Plano Advanced via TOTVS · US$ 3.588 no contrato anual ou US$ 399/mês no mensal</small></td><td class="num">US$ 299/mês</td></tr>
+      <tr><td class="l">Taxa da plataforma<small>Por venda paga com gateway externo</small></td><td class="num">0,6%</td></tr>
+    </table></div>
+    <div class="pag">
+      <div class="card lime"><p class="n">BOLETO</p><h3>Em até 3x</h3><p>3 parcelas de R$ 2.100 no boleto bancário.</p></div>
+      <div class="card lime"><p class="n">CARTÃO</p><h3>Em até 12x</h3><p>Mediante simulação de valores do banco.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide capa" data-titulo="Próximos passos">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="img/autz-logo-petroleo.png" alt="AUTZ"><span class="cliente">Techfrio · Site e loja Shopify</span></div>
+    <p class="label">13 · Próximos passos</p>
+    <h2 class="titulo">Vamos colocar o novo site<br><em>da Techfrio no ar?</em></h2>
+    <div class="grid-3" style="margin-bottom:18px">
+      <div class="card"><p class="n">1</p><h3>Gateway</h3><p>A Techfrio confirma se segue com o Safra ou vai de gateway nativo.</p></div>
+      <div class="card"><p class="n">2</p><h3>Aprovação</h3><p>Proposta aprovada e contrato pelo Autentique.</p></div>
+      <div class="card"><p class="n">3</p><h3>Kickoff</h3><p>Acessos, layout e materiais na primeira semana.</p></div>
+    </div>
+    <div class="contato-box">
+      <div class="linha"><strong><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></strong> (16) 99289-6549</div>
+      <div class="linha"><strong><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></strong> mk@autz.com.br</div>
+      <div class="linha"><a href="https://autz.com.br/agenda-online-mika/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Agende uma reunião aqui</a></div>
+    </div>
+    <p class="nota" style="margin-top:18px;">© 2026 AUTZ Soluções Digitais Integradas · CNPJ 54.489.785/0001-37</p>
+  </div>
+</section>
+
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
