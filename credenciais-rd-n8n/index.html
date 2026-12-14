@@ -92,10 +92,38 @@ select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .note{position:relative;font-size:13px;color:var(--gray-400);margin-top:18px}
 footer{margin-top:clamp(48px,7vw,96px);padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer b{color:var(--text);font-weight:600}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg .g{position:absolute;inset:0;background-image:linear-gradient(rgba(0,39,44,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,39,44,.06) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 20%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 70% 20%,#000 25%,transparent 80%)}
+.bg i{position:absolute;width:7px;height:7px;margin:-4px 0 0 -4px;background:var(--lime);box-shadow:0 0 0 1px rgba(0,39,44,.14),0 0 14px rgba(233,255,74,.9)}
+.bg .h,.bg .v{position:absolute;opacity:0}
+.bg .h{height:2px;width:220px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--lime),transparent);animation:bh 7s var(--ease) infinite}
+.bg .v{width:2px;height:220px;margin-left:-1px;background:linear-gradient(transparent,var(--lime),transparent);animation:bv 8s var(--ease) infinite}
+@keyframes bh{0%{transform:translateX(-260px);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateX(100vw);opacity:0}}
+@keyframes bv{0%{transform:translateY(-260px);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(100vh);opacity:0}}
+header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.create{position:relative;margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.create h3{font-size:16px;font-weight:600;margin-bottom:6px;color:var(--white)}
+.create p{font-size:13px;color:var(--gray-400);margin-bottom:14px}
+.create label{color:var(--white);margin:14px 0 8px}
+.create input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:var(--white)}
+.create input:focus{border-color:var(--lime)}
+.create .icon-btn:hover{background:rgba(255,255,255,.08);color:var(--white)}
+.create .btn.primary{margin-top:16px;width:100%}
+.create .btn[disabled]{opacity:.45;cursor:not-allowed}
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);font-size:14px}
+.msg.ok{display:block;background:rgba(233,255,74,.12);box-shadow:inset 0 0 0 1px rgba(233,255,74,.45);color:var(--white)}
+.msg.err{display:block;background:rgba(232,89,60,.14);box-shadow:inset 0 0 0 1px rgba(232,89,60,.5);color:#FFC9BD}
+.msg a{color:var(--lime);font-weight:600}
+@media(max-width:700px){.bg .d{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.bg .h,.bg .v{display:none}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="g"></div>
+  <i style="left:1120px;top:168px"></i><i style="left:1288px;top:336px"></i><i class="d" style="left:56px;top:392px"></i><i style="left:672px;top:56px"></i><i class="d" style="left:336px;top:112px"></i><i style="left:840px;top:560px"></i>
+  <span class="h" style="top:168px"></span><span class="h" style="top:448px;animation-delay:3.2s"></span>
+  <span class="v" style="left:1232px;animation-delay:1.4s"></span><span class="v" style="left:280px;animation-delay:4.6s"></span>
+</div>
 <div class="wrap">
   <header>
     <img src="autz-logo-petroleo.png" alt="Autz" width="77" height="28">
@@ -104,7 +132,7 @@ footer b{color:var(--text);font-weight:600}
 
   <p class="eyebrow">Ferramenta interna</p>
   <h1>Gerador de credencial <span>RD Station</span> para o n8n</h1>
-  <p class="intro">Escolha o produto, cole o Client ID e o Client Secret do aplicativo e copie os campos prontos para a credencial OAuth2 do n8n. Nada é enviado nem salvo: só o endereço de callback fica guardado neste navegador.</p>
+  <p class="intro">Escolha o produto, cole o Client ID e o Client Secret do aplicativo e copie os campos prontos para a credencial OAuth2 do n8n. Ou crie a credencial pronta direto no n8n da Autz com a chave de acesso.</p>
 
   <div class="grid">
     <section class="card" aria-labelledby="t1">
@@ -123,6 +151,10 @@ footer b{color:var(--text);font-weight:600}
         </select>
         <input id="redirectUrl" type="text" spellcheck="false" style="margin-top:8px" aria-label="OAuth Redirect URL">
         <p class="hint">Use o mesmo endereço no campo de callback do aplicativo no RD. Ele aparece na tela da credencial do n8n.</p>
+
+        <label for="cliente">Nome do cliente</label>
+        <input id="cliente" type="text" spellcheck="false" placeholder="Ex.: Danúbio Móveis">
+        <p class="hint">Usado só no nome da credencial criada direto no n8n: "RD Marketing - Cliente".</p>
 
         <label for="clientId">Client ID</label>
         <input id="clientId" type="text" spellcheck="false">
@@ -151,11 +183,24 @@ footer b{color:var(--text);font-weight:600}
     <section class="card result" aria-labelledby="t2">
       <h2 id="t2">Configuração para o n8n <button type="button" class="btn primary" id="copyAll" data-label="Copiar tudo">Copiar tudo</button></h2>
       <div id="results"></div>
+      <div class="create">
+        <h3>Criar direto no n8n da Autz</h3>
+        <p>Cria a credencial OAuth2 já preenchida. Depois é só abrir o link e clicar em Connect my account.</p>
+        <label for="chave">Chave de acesso</label>
+        <div class="pw">
+          <input id="chave" type="password" spellcheck="false" autocomplete="off">
+          <button type="button" class="icon-btn" id="toggleChave" aria-label="Mostrar ou ocultar a chave">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn primary" id="criar">Criar credencial no n8n</button>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
       <p class="note">Ignore SSL Issues e Allowed HTTP Request Domains são opções da credencial: deixe desmarcado e em "All". Elas entram no "Copiar tudo" como referência.</p>
     </section>
   </div>
 
-  <footer><span><b>Autz</b> | Inteligência, Confiança &amp; Execução</span><span>Nada é enviado nem salvo.</span></footer>
+  <footer><span><b>Autz</b> | Inteligência, Confiança &amp; Execução</span><span>Só o callback e a chave ficam guardados neste navegador.</span></footer>
 </div>
 
 <script>
@@ -223,6 +268,29 @@ $('copyAll').addEventListener('click',e=>{
   copy2(FIELDS.map(([k,l])=>l+":\n"+c[k]).join("\n\n"),e.currentTarget);
 });
 [cb,cid,sec].forEach(i=>i.addEventListener('input',()=>{if(i===cb)inst.value=cb.value.trim()===DEFAULT_REDIRECT?DEFAULT_REDIRECT:'custom';update()}));
+const WEBHOOK="https://webhook.autz.com.br/webhook/credenciais-rd-92bddd446d38";
+const KEY_STORE="autz-credenciais-rd-n8n:chave";
+const cli=$('cliente'),chave=$('chave'),criar=$('criar'),msg=$('msg');
+try{chave.value=localStorage.getItem(KEY_STORE)||''}catch(e){}
+$('toggleChave').addEventListener('click',()=>{chave.type=chave.type==='password'?'text':'password'});
+function setMsg(t,html){msg.className='msg '+t;msg.innerHTML=html}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function syncCriar(){const autz=cb.value.trim()===DEFAULT_REDIRECT;criar.disabled=!autz;criar.title=autz?'':'Disponível só com o callback do n8n da Autz'}
+[cb,inst].forEach(i=>i.addEventListener('input',syncCriar));inst.addEventListener('change',syncCriar);
+criar.addEventListener('click',async()=>{
+  const c=config(),er=errors(c);if(cli.value.trim().length<2)er.push("Informe o nome do cliente.");if(!chave.value.trim())er.push("Informe a chave de acesso.");
+  showErr(er);if(er.length){setMsg('err','Confira os campos destacados no formulário.');return}
+  criar.disabled=true;criar.textContent='Criando...';msg.className='msg';
+  try{
+    const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chave:chave.value.trim(),produto:platform,cliente:cli.value.trim(),client_id:c.clientId,client_secret:c.clientSecret})});
+    let d={};try{d=await r.json()}catch(e){}
+    if(r.ok&&d.ok){try{localStorage.setItem(KEY_STORE,chave.value.trim())}catch(e){}
+      setMsg('ok','Credencial <b>'+esc(d.nome)+'</b> criada. <a href="'+esc(d.link)+'" target="_blank" rel="noopener">Abrir no n8n</a> e clicar em Connect my account.')}
+    else{if(r.status===401){try{localStorage.removeItem(KEY_STORE)}catch(e){}}setMsg('err',esc(d.erro||('Erro '+r.status+' ao criar a credencial.')))}
+  }catch(e){setMsg('err','Não foi possível falar com o n8n. Tente de novo em instantes.')}
+  criar.textContent='Criar credencial no n8n';syncCriar();
+});
+syncCriar();
 update();
 </script>
 </body>
