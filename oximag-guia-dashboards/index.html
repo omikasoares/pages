@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AUTZ · Oximag · Guia dos dashboards</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card.red{border-color:rgba(232,89,60,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.card.ok ul.lista li::before{content:"✓"; color:var(--green);}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+/* feixes de luz correndo nas linhas da grade */
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.card.red{box-shadow:inset 0 2px 0 var(--red);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.pulso{animation:respira 2.4s ease-in-out infinite;}
+@keyframes respira{0%,100%{box-shadow:0 0 0 0 rgba(233,255,74,.0)} 50%{box-shadow:0 0 0 8px rgba(233,255,74,.10)}}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+/* preço */
+.preco-box{display:inline-flex; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 32px; box-shadow:0 0 50px -18px rgba(233,255,74,.45); margin-bottom:20px;}
+.preco-box .rotulo{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray);}
+.preco-box .valor{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(40px,6vw,64px); font-weight:800; color:var(--lime); letter-spacing:-.02em; line-height:1; margin:2px 0;}
+.preco-box p{font-size:14px; color:var(--gray); max-width:56ch;}
+/* contato */
+.contato-box{display:inline-flex; flex-direction:column; gap:10px; background:var(--surface); border:2px solid var(--lime); border-radius:16px; padding:24px 30px; margin-top:12px;}
+.contato-box .linha{font-size:14.5px; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:8px;}
+.contato-box .linha strong{color:var(--white); font-weight:600;}
+.contato-box a{text-decoration:underline; font-weight:600;}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+  .preco-box{padding:20px 24px;}
+}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais,#feixes{display:none;}
+}
+/* funil gás verde */
+.funil{display:grid; grid-template-columns:repeat(8,1fr); gap:0; position:relative; margin:6px 0 18px;}
+.funil::before{content:""; position:absolute; left:6%; right:6%; top:23px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.funil .etp{padding:0 6px;}
+.funil .etp .bola{width:48px; height:48px; font-size:17px; margin-bottom:10px;}
+.funil .etp h3{font-size:13px; line-height:1.3;}
+.funil .etp p{font-size:11.5px;}
+.funil .etp.fim .bola{background:var(--lime); color:var(--bg2);}
+.linha-tempo{margin-top:6px;}
+.linha-tempo .faixa{display:flex; height:30px; border-radius:8px; overflow:hidden; border:1px solid var(--border-white);}
+.linha-tempo .seg{display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--bg2); background:var(--lime2); border-right:1px solid var(--bg2); transform-origin:left; animation:cresce .9s cubic-bezier(.2,.7,.2,1) both; white-space:nowrap; overflow:hidden;}
+.linha-tempo .seg.b{background:rgba(233,255,74,.55);}
+.linha-tempo .seg.c{background:rgba(233,255,74,.3); color:var(--white);}
+.linha-tempo .meses{display:flex; justify-content:space-between; font-size:11px; color:var(--gray); margin-top:6px;}
+.tab-etapas td{font-size:13.5px;}
+.tab-etapas td.l{white-space:normal; min-width:150px;}
+.tab-etapas td.p{white-space:nowrap; color:var(--lime); font-weight:700;}
+.cad{position:relative; display:grid; gap:10px; margin:4px 0 14px;}
+.cad.c9{grid-template-columns:repeat(9,1fr);}
+.cad.c4{grid-template-columns:repeat(4,1fr);}
+.cad.c5{grid-template-columns:repeat(5,1fr);}
+.cad::before{content:""; position:absolute; left:4%; right:4%; top:19px; height:2px; background:rgba(233,255,74,.35); transform-origin:left; animation:cresce 1.4s .2s cubic-bezier(.2,.7,.2,1) both;}
+.toque{text-align:center; position:relative; min-width:0;}
+.toque .ic{width:40px; height:40px; margin:0 auto 8px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--bg); border:1px solid rgba(233,255,74,.45); color:var(--lime); position:relative; z-index:1;}
+.toque .ic svg{width:18px; height:18px;}
+.toque .d{font-size:11px; font-weight:800; color:var(--lime); letter-spacing:.06em;}
+.toque b{display:block; font-size:12.5px; margin:2px 0 3px;}
+.toque small{display:block; font-size:11.5px; color:var(--gray); line-height:1.4;}
+.toque.fim .ic{background:var(--lime); color:var(--bg2);}
+.slide.ativo .toque{animation:entra .5s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .toque:nth-child(2){animation-delay:.1s} .slide.ativo .toque:nth-child(3){animation-delay:.2s} .slide.ativo .toque:nth-child(4){animation-delay:.3s} .slide.ativo .toque:nth-child(5){animation-delay:.4s} .slide.ativo .toque:nth-child(6){animation-delay:.5s} .slide.ativo .toque:nth-child(7){animation-delay:.6s} .slide.ativo .toque:nth-child(8){animation-delay:.7s} .slide.ativo .toque:nth-child(9){animation-delay:.8s}
+.legenda{display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--gray); margin-bottom:12px;}
+.legenda span{display:inline-flex; align-items:center; gap:6px;}
+.legenda svg{width:14px; height:14px; color:var(--lime);}
+.tarefa{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--border-white);}
+.tarefa:last-child{border-bottom:none;}
+.tarefa .ic{flex:none; width:28px; height:28px; border-radius:8px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center;}
+.tarefa .ic svg{width:15px; height:15px;}
+.tarefa b{color:var(--white); font-weight:600;}
+.tarefa .q{color:var(--lime2); font-weight:700; font-size:12px; margin-right:4px;}
+.tarefa span.t{color:var(--gray);}
+.campo{display:flex; justify-content:space-between; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--border-white); font-size:13.5px;}
+.campo:last-child{border-bottom:none;}
+.campo b{font-weight:600;}
+.campo small{color:var(--gray); font-size:12px; text-align:right;}
+.opcao{display:flex; flex-direction:column; gap:6px;}
+.decisao{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:stretch;}
+@media (min-width:761px) and (max-height:820px){
+  .funil .etp .bola{width:42px; height:42px; font-size:15px;} .funil::before{top:20px;}
+  .cad::before{top:17px;} .toque .ic{width:36px; height:36px;}
+  .tab-etapas td{padding-top:8px; padding-bottom:8px; font-size:13px;}
+}
+@media (max-width:1100px){ .cad.c9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .cad.c9::before{display:none;} }
+@media (max-width:760px){
+  .funil{grid-template-columns:1fr 1fr; row-gap:18px;} .funil::before{display:none;}
+  .cad.c9,.cad.c5,.cad.c4{grid-template-columns:1fr 1fr; row-gap:16px;} .cad::before{display:none;}
+  .decisao{grid-template-columns:1fr;}
+  .linha-tempo .seg{font-size:0;}
+  .tab-etapas td.l{min-width:0;}
+}
+
+/* oximag */
+.pill.blue{background:rgba(127,212,255,.12); color:#7fd4ff;}
+.funil.f9{grid-template-columns:repeat(9,1fr);}
+.funil .etp .quem{font-size:9.5px; padding:2px 7px;}
+.card.red ul.lista.evite li::before{content:"✕"; color:var(--red);}
+.tab-etapas td[rowspan]{vertical-align:middle;}
+@media (max-width:1100px){ .funil.f9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .funil.f9::before{display:none;} }
+@media (max-width:760px){ .funil.f9{grid-template-columns:1fr 1fr;} }
+
+.card.voce{border-color:rgba(120,170,255,.45);}
+.nota.atencao{margin-top:16px;border-left:3px solid #E9FF4A;padding-left:12px;}
+.duas-colunas .lista li{margin-bottom:6px;}
+
+/* guia dashboards */
+.pill.cinza{background:rgba(255,255,255,.08);color:var(--gray);}
+.pill.roxo{background:rgba(233,255,74,.12);color:var(--lime);}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.chips span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--border-white);color:var(--white);opacity:.9;}
+.card .tipo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);}
+.card .linha{font-size:13.5px;margin-top:8px;color:var(--white);opacity:.92;}
+.card .linha b{color:var(--lime2);font-weight:600;}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:rgba(233,255,74,.08);border:1px solid rgba(233,255,74,.25);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--white);}
+.funil.f5{grid-template-columns:repeat(5,1fr);}
+@media (max-width:760px){.funil.f5{grid-template-columns:1fr 1fr;row-gap:18px}.funil.f5::before{display:none}.tab-etapas .pill{white-space:normal}}
+.pergunta{font-size:15px;font-style:italic;color:var(--white);opacity:.9;margin-top:6px;}
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+
+<section class="slide capa" data-titulo="Capa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+    <div class="capa-grid">
+      <div>
+        <p class="label">Dashboards Personalizados no RD Station CRM</p>
+        <h1 class="titulo">Os dashboards da Oximag,<br><em>número por número.</em></h1>
+        <p class="lede">Gráfico por gráfico: <strong>o que cada número mostra</strong>, de onde o dado vem no RD, <strong>qual data serve de referência</strong> e como ler. No fim, o que ainda não está disponível e por quê.</p>
+        <div class="meta"><span>Cliente: <strong>Oximag</strong></span><span>Para: <strong>gestão comercial e vendedores</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Versão: <strong>dezembro de 2026</strong></span></div>
+        <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+      </div>
+      <div class="capa-vis" aria-hidden="true">
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg></span><div><b>2 dashboards</b><small>Vendas e Propostas · Carteira e Novas Oportunidades</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><div><b>Dados até ontem</b><small>atualização D-1, não é tempo real</small></div></div>
+        <div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><div><b>Tudo vai para o Excel</b><small>cada gráfico exporta com os filtros aplicados</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Antes de começar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Antes de começar</p>
+    <h2 class="titulo">Onde ficam, quando atualizam<br><em>e quem consegue ver.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><h3>Onde ficam</h3><p>No RD Station CRM, em <strong>Analisar › Dashboards Personalizados › Meus dashboards</strong>. Leem as negociações, empresas e contatos do próprio RD.</p></div>
+      <div class="card"><h3>Atualização D-1</h3><p>Os números vão até o <strong>dia anterior</strong>. Uma venda marcada hoje aparece amanhã. Não é um painel em tempo real.</p></div>
+      <div class="card"><h3>Quem vê</h3><p>Quem criou e quem recebe o compartilhamento (botão <strong>Compartilhar</strong>). O usuário precisa de visibilidade geral de negociações, empresas e contatos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Etapas e valores">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Dois conceitos que aparecem em todo o guia</p>
+    <h2 class="titulo">Etapas comerciais<br><em>e valor único.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><h3>Etapas comerciais</h3><p>Sempre que o guia fala em etapas comerciais, são estas quatro:</p><div class="chips"><span>Qualificação</span><span>Prospecção</span><span>Proposta</span><span>Negociação</span></div><p class="linha">As etapas de pós-venda ficam de fora dos gráficos de "em aberto".</p></div>
+      <div class="card"><h3>Valor único e valor recorrente</h3><p>O RD separa o valor da negociação em <strong>único</strong> e <strong>recorrente</strong>. Os gráficos de venda usam o <strong>valor único</strong>. As listagens mostram os dois quando faz sentido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Filtros">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Filtros</p>
+    <h2 class="titulo">Os filtros do topo<br><em>valem para o dashboard inteiro.</em></h2>
+    <table class="tab-etapas"><tr><th>Filtro</th><th>O que filtra</th><th>Origem no RD</th></tr><tr><td class="l">Intervalo de datas</td><td>Período de análise. Padrão: Este mês. Cada gráfico aplica o período à data indicada nele</td><td>Datas de criação, fechamento ou previsão</td></tr><tr><td class="l">Responsável</td><td>Vendedor dono da negociação. Sem seleção, mostra a equipe toda</td><td>Campo Responsável da negociação</td></tr><tr><td class="l">Funil</td><td>FUNIL COMERCIAL ou Funil E-COMERCE</td><td>Funil da negociação</td></tr><tr><td class="l">Etapa do funil</td><td>Etapa atual. Só no dashboard Vendas e Propostas</td><td>Etapa atual no funil</td></tr><tr><td class="l">Fonte</td><td>Canal ou origem de entrada da negociação</td><td>Campo Fonte da negociação</td></tr><tr><td class="l">Segmento da empresa</td><td>Segmento da empresa vinculada à negociação</td><td>Campo Segmento da empresa</td></tr></table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Qual data cada gráfico usa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Filtros e datas</p>
+    <h2 class="titulo">Mudou o período?<br><em>Cada gráfico olha uma data.</em></h2>
+    <table class="tab-etapas"><tr><th>Data de referência</th><th>Significado</th><th>Usada em</th></tr><tr><td class="l"><span class="pill roxo">Data de fechamento</span></td><td>Dia em que a negociação foi marcada como vendida ou perdida</td><td>Vendas, perdas, conversão das decididas, carteira de 12 meses</td></tr><tr><td class="l"><span class="pill roxo">Data de criação</span></td><td>Dia em que a negociação foi criada no RD</td><td>Novas oportunidades e conversão por safra</td></tr><tr><td class="l"><span class="pill roxo">Previsão de fechamento</span></td><td>Data prevista preenchida na negociação</td><td>Previsão de fechamento no período</td></tr><tr><td class="l"><span class="pill cinza">Não usa o período</span></td><td>Mostra a situação atual, qualquer que seja o filtro</td><td>Tudo o que está em aberto, previsões vencidas, aguardando distribuição</td></tr></table>
+    <p class="nota atencao"><strong>Exemplo:</strong> com o período em Este mês, "Negociações vendidas" conta o que foi fechado como vendido neste mês, mesmo que a negociação tenha sido criada meses atrás. Já a conversão por safra olha as negociações criadas neste mês.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Exportar e agendar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Exportar e agendar</p>
+    <h2 class="titulo">Todo gráfico vira planilha<br><em>com os filtros já aplicados.</em></h2>
+    <div class="fluxo">
+      <div class="passo"><div class="t">1. Abra o menu</div><p>Passe o mouse sobre o gráfico ou a tabela e clique no botão ⋯ acima dele.</p></div><span class="seta">›</span>
+      <div class="passo"><div class="t">2. Exporte</div><p>Escolha Exportar para XLSX ou CSV. Sai com os filtros do topo aplicados.</p></div><span class="seta">›</span>
+      <div class="passo"><div class="t">3. Agende</div><p>Para receber por e-mail com frequência, use Agendar exportação no mesmo menu.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><h3>Dashboard inteiro</h3><p>No ⋯ do canto superior direito: <strong>Exportar para PDF</strong> ou <strong>Agendar envio por e-mail</strong>.</p></div>
+      <div class="card lime"><h3>Cruzar com outras bases</h3><p>Use as listagens: elas trazem o <strong>ID da negociação</strong>, que é único no RD, além do nome da negociação e da empresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Vendas e Propostas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Dashboard 1</p>
+    <h2 class="titulo">OXIMAG | Vendas e Propostas<br><em>o dia a dia da equipe.</em></h2>
+    <p class="lede">Acompanhamento diário e semanal: resultado do período, propostas em aberto, previsão, conversão e perdas.</p>
+    <div class="funil f5">
+      <div class="etp"><div class="bola">1</div><h3>Resultado do período</h3><p>Vendas e perdas fechadas</p></div>
+      <div class="etp"><div class="bola">2</div><h3>Propostas em aberto</h3><p>O que está em andamento</p></div>
+      <div class="etp"><div class="bola">3</div><h3>Previsão de fechamento</h3><p>Previstas e vencidas</p></div>
+      <div class="etp"><div class="bola">4</div><h3>Conversão comercial</h3><p>Decididas e safra</p></div>
+      <div class="etp fim"><div class="bola">5</div><h3>Propostas perdidas</h3><p>Motivos e retomada</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Resultado do período">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Resultado do período</p>
+    <h2 class="titulo">Quanto vendeu e quanto perdeu,<br><em>contra o período anterior.</em></h2>
+    <div class="grid-2"><div class="card lime"><div class="card-head"><h3>Valor vendido (único)</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> soma do valor único das negociações vendidas no período</p><p class="linha"><b>Atenção:</b> não inclui recorrente; venda sem valor soma zero</p></div><div class="card "><div class="card-head"><h3>Negociações vendidas</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> quantidade de negociações com status vendida no período</p><p class="linha"><b>Origem:</b> métrica nativa do RD</p></div><div class="card "><div class="card-head"><h3>Ticket médio vendido</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Fórmula:</b> (valor único + recorrente vendido) ÷ vendidas</p><p class="linha"><b>Atenção:</b> diferente do valor vendido, considera o recorrente</p></div><div class="card amb"><div class="card-head"><h3>Negociações perdidas</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> quantidade marcada como perdida no período</p><p class="linha"><b>Como ler:</b> aqui, queda é bom sinal; a seta vermelha é só o padrão visual do RD para "cresceu"</p></div></div>
+    <p class="nota">Os indicadores comparam com o período anterior de mesmo tamanho: este mês contra o mês passado.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Vendas por dia e por responsável">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Resultado do período</p>
+    <h2 class="titulo">O ritmo do mês<br><em>e quem está vendendo.</em></h2>
+    <div class="grid-2"><div class="card lime"><div class="card-head"><h3>Vendas por dia (valor único)</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Gráfico de colunas</span><p class="linha"><b>Mostra:</b> uma coluna por dia com o valor único vendido</p><p class="linha"><b>Como ler:</b> o ritmo de fechamento no mês. Dia sem coluna, ou com 0,00, não teve venda com valor</p><p class="linha"><b>Acumulado do mês:</b> é o indicador Valor vendido com o período em Este mês</p></div><div class="card "><div class="card-head"><h3>Vendas por responsável</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Gráfico de barras</span><p class="linha"><b>Mostra:</b> para cada vendedor, o valor único vendido e a quantidade de negociações vendidas</p><p class="linha"><b>Como ler:</b> o total da equipe está nos indicadores; passe o mouse para ver os números exatos</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Propostas em aberto">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Propostas em aberto</p>
+    <h2 class="titulo">A situação de agora,<br><em>independente do período.</em></h2>
+    <div class="grid-3"><div class="card amb"><div class="card-head"><h3>Aguardando distribuição</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> negociações em andamento na etapa Sem Responsável, ainda sem vendedor</p><p class="linha"><b>Origem:</b> métrica criada para a Oximag</p></div><div class="card "><div class="card-head"><h3>Em aberto e valor em aberto</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">2 indicadores</span><p class="linha"><b>Mostra:</b> quantidade e valor único em andamento nas 4 etapas comerciais</p><p class="linha"><b>Atenção:</b> sem valor preenchido conta na quantidade e soma zero no valor</p></div><div class="card lime"><div class="card-head"><h3>Funil por etapa e responsável</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Colunas empilhadas</span><p class="linha"><b>Mostra:</b> uma coluna por etapa comercial; cada cor é um vendedor</p><p class="linha"><b>Atenção:</b> o RD guarda só a etapa atual: não há tempo de permanência</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Listagem de propostas em aberto">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Propostas em aberto</p>
+    <h2 class="titulo">Uma linha<br><em>por proposta em andamento.</em></h2>
+    <div class="card lime"><div class="card-head"><h3>Propostas em aberto (listagem)</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Tabela · negociações em andamento nas etapas comerciais</span><p class="linha"><b>Colunas:</b></p><div class="chips"><span>ID da negociação</span><span>Negociação</span><span>Empresa</span><span>Responsável</span><span>Funil</span><span>Etapa</span><span>Criação</span><span>Previsão de fechamento</span><span>Valor único</span><span>Valor recorrente</span></div></div>
+    <p class="nota atencao"><strong>Dica:</strong> exporte para XLSX e calcule os dias em aberto a partir da coluna Criação.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Previsão de fechamento">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Previsão de fechamento</p>
+    <h2 class="titulo">O que deve fechar<br><em>e o que já passou da data.</em></h2>
+    <div class="grid-2"><div class="card lime"><div class="card-head"><h3>Previsão no período (em aberto)</h3><span class="pill roxo">Previsão de fechamento</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> negociações em andamento nas etapas comerciais com previsão dentro do período escolhido</p><p class="linha"><b>Colunas:</b> previsão, ID, negociação, empresa, responsável, etapa e valor único</p></div><div class="card amb"><div class="card-head"><h3>Previsões vencidas (em aberto)</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> em andamento com previsão anterior a hoje: a data passou e nada foi decidido</p><p class="linha"><b>Uso:</b> lista de cobrança: atualizar a previsão ou decidir a negociação</p><p class="linha"><b>Atenção:</b> negociação sem data de previsão não aparece aqui</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Conversão comercial">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Conversão comercial</p>
+    <h2 class="titulo">Dois recortes,<br><em>duas perguntas diferentes.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Propostas decididas no período</h3><span class="pill roxo">Data de fechamento</span></div><p class="pergunta">"Do que foi decidido neste mês, quanto foi ganho?"</p><p class="linha">Considera vendidas e perdidas pela data de fechamento, não importa quando foram criadas.</p><div class="formula">Taxa de ganho = vendidas ÷ (vendidas + perdidas)</div></div>
+      <div class="card"><div class="card-head"><h3>Safra de criadas no período</h3><span class="pill roxo">Data de criação</span></div><p class="pergunta">"Das que entraram neste mês, quantas viraram venda até agora?"</p><p class="linha">Considera as criadas no período e acompanha até a decisão.</p><div class="formula">Conversão em venda = vendidas ÷ criadas</div></div>
+    </div>
+    <p class="nota">Por isso as duas taxas dão números diferentes.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Conversão das decididas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Conversão · decididas no período</p>
+    <h2 class="titulo">Por vendedor, por fonte<br><em>e por segmento.</em></h2>
+    <table class="tab-etapas"><tr><th>Coluna</th><th>O que é</th></tr><tr><td class="l">Vendidas / Perdidas</td><td>Negociações vendidas e perdidas no período</td></tr><tr><td class="l">Decididas</td><td>Vendidas + perdidas</td></tr><tr><td class="l">Taxa de ganho (qtd)</td><td>Vendidas ÷ decididas</td></tr><tr><td class="l">Valor vendido / perdido</td><td>Soma do valor único das vendidas e das perdidas</td></tr><tr><td class="l">Valor decidido</td><td>Valor vendido + valor perdido</td></tr><tr><td class="l">Taxa de ganho (valor)</td><td>Valor vendido ÷ valor decidido</td></tr></table>
+    <p class="nota">Data de referência: <span class="pill roxo">Data de fechamento</span></p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Conversão da safra">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Conversão · safra de criadas no período</p>
+    <h2 class="titulo">Por vendedor<br><em>e por fonte.</em></h2>
+    <table class="tab-etapas"><tr><th>Coluna</th><th>O que é</th></tr><tr><td class="l">Criadas</td><td>Negociações criadas no período</td></tr><tr><td class="l">Vendidas / Perdidas / Em andamento</td><td>Situação atual dessas mesmas negociações</td></tr><tr><td class="l">Conversão em venda e em perda</td><td>Vendidas ÷ criadas e perdidas ÷ criadas (métricas nativas do RD)</td></tr><tr><td class="l">Valor negociado</td><td>Soma do valor único das criadas</td></tr><tr><td class="l">Valor vendido</td><td>Soma do valor único das que já foram vendidas</td></tr><tr><td class="l">Conversão em valor</td><td>Valor vendido ÷ valor negociado</td></tr></table>
+    <p class="nota atencao"><strong>Atenção:</strong> a taxa de uma safra recente sobe com o tempo, conforme as negociações em andamento são decididas.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Propostas perdidas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Vendas e Propostas · Propostas perdidas</p>
+    <h2 class="titulo">Por que perdemos<br><em>e o que dá para retomar.</em></h2>
+    <div class="grid-2"><div class="card amb"><div class="card-head"><h3>Perdidas por motivo</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Gráfico de barras</span><p class="linha"><b>Mostra:</b> para cada motivo de perda, a quantidade e o valor único perdido</p><p class="linha"><b>Origem:</b> campo Motivo de perda, informado ao marcar como perdida</p></div><div class="card lime"><div class="card-head"><h3>Perdidas no período (retomada)</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> uma linha por negociação perdida, para trabalhar a retomada</p><p class="linha"><b>Colunas:</b> fechamento, ID, negociação, empresa, responsável, etapa, motivo e valor único</p><p class="linha"><b>Atenção:</b> a Etapa é onde a negociação estava ao ser perdida</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Carteira e Novas Oportunidades">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Dashboard 2</p>
+    <h2 class="titulo">OXIMAG | Carteira e Novas Oportunidades<br><em>o que entra e quem compra.</em></h2>
+    <p class="lede">A entrada de novas oportunidades e a visão da carteira de clientes, com base nas vendas registradas no RD.</p>
+    <div class="grid-2">
+      <div class="card lime"><h3>Novas oportunidades</h3><p>Quantas negociações entraram, por dia, por fonte e por vendedor, e quais ainda esperam distribuição.</p></div>
+      <div class="card"><h3>Carteira de clientes</h3><p>Quanto cada vendedor e cada cliente compraram nos últimos 12 meses e quem tem proposta em aberto agora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Novas oportunidades">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Carteira · Novas oportunidades</p>
+    <h2 class="titulo">Quanto entrou<br><em>e de onde veio.</em></h2>
+    <div class="grid-2"><div class="card lime"><div class="card-head"><h3>Novas oportunidades no período</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> negociações criadas no período, com comparação com o período anterior</p></div><div class="card amb"><div class="card-head"><h3>Aguardando distribuição</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> o mesmo do outro dashboard: em andamento ainda na etapa Sem Responsável</p></div><div class="card "><div class="card-head"><h3>Novas oportunidades por dia</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Gráfico de colunas</span><p class="linha"><b>Mostra:</b> quantidade de negociações criadas em cada dia</p></div><div class="card "><div class="card-head"><h3>Por fonte e responsável</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Barras empilhadas</span><p class="linha"><b>Mostra:</b> uma barra por fonte; cada cor é o vendedor que recebeu</p><p class="linha"><b>Como ler:</b> "(valor vazio)" são negociações sem fonte preenchida</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Listagens de oportunidades">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Carteira · Novas oportunidades</p>
+    <h2 class="titulo">Conferir a entrada<br><em>e a distribuição.</em></h2>
+    <div class="grid-2"><div class="card lime"><div class="card-head"><h3>Novas oportunidades (listagem)</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Tabela</span><p class="linha"><b>Colunas:</b> criação, ID, negociação, empresa, fonte, campanha, responsável, etapa, status e valor único</p><p class="linha"><b>Uso:</b> o Status mostra se já foi vendida, perdida ou segue em andamento</p></div><div class="card amb"><div class="card-head"><h3>Aguardando distribuição (listagem)</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> em andamento na etapa Sem Responsável, da mais antiga para a mais nova</p><p class="linha"><b>Colunas:</b> criação, ID, negociação, empresa, fonte, funil e valor único</p></div></div>
+    <p class="nota atencao"><strong>Tempo de primeiro atendimento:</strong> o dashboard não lê tarefas nem atividades. Esse tempo está no relatório nativo Tempo de primeiro contato, em Analisar › Relatórios do RD.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Carteira de clientes">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Carteira · Carteira de clientes</p>
+    <h2 class="titulo">Sempre os últimos 12 meses,<br><em>pela data de fechamento.</em></h2>
+    <p class="lede">O bloco usa o mês atual e os 11 anteriores. <strong>Não muda com o filtro de datas</strong>; os outros filtros valem normalmente.</p>
+    <div class="grid-2"><div class="card lime"><div class="card-head"><h3>Carteira por vendedor e segmento</h3><span class="pill cinza">Últimos 12 meses fixos</span></div><span class="tipo">Barras empilhadas</span><p class="linha"><b>Mostra:</b> valor único vendido por vendedor em 12 meses, dividido pelo segmento da empresa</p></div><div class="card "><div class="card-head"><h3>Clientes com proposta em aberto</h3><span class="pill cinza">Não usa o período</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> empresas com negociações em andamento nas etapas comerciais agora</p><p class="linha"><b>Colunas:</b> empresa, segmento, responsável, propostas em aberto e valor em aberto</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Compras por cliente">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Carteira · Carteira de clientes</p>
+    <h2 class="titulo">Quem comprou,<br><em>quantas vezes e quanto.</em></h2>
+    <div class="card lime"><div class="card-head"><h3>Carteira: compras nos últimos 12 meses por cliente</h3><span class="pill cinza">Últimos 12 meses fixos</span></div><span class="tipo">Tabela</span><p class="linha"><b>Colunas:</b></p><div class="chips"><span>Empresa</span><span>Segmento</span><span>Responsável</span><span>Compras (negociações vendidas)</span><span>Valor comprado (único)</span><span>Ticket médio</span></div><p class="linha"><b>Como ler:</b> Compras é a frequência, quantas negociações da empresa foram vendidas em 12 meses. A empresa aparece em mais de uma linha quando comprou com vendedores diferentes.</p></div>
+    <p class="nota atencao"><strong>Atenção:</strong> considera só as vendas registradas no RD. Compras feitas fora dele, como o histórico do SMARK e o faturamento da Omie, não entram.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Dicionário de campos 1">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Dicionário de campos</p>
+    <h2 class="titulo">De onde vem<br><em>cada coluna (1 de 2).</em></h2>
+    <table class="tab-etapas"><tr><th>No dashboard</th><th>Origem no RD Station CRM</th><th>Observação</th></tr><tr><td class="l">ID da negociação</td><td>Identificador interno da negociação</td><td>Único; use para cruzar bases</td></tr><tr><td class="l">Negociação</td><td>Nome da negociação</td><td>Muitas trazem o nº do pedido no início</td></tr><tr><td class="l">Empresa</td><td>Empresa vinculada à negociação</td><td>Vazio quando não tem empresa</td></tr><tr><td class="l">Segmento</td><td>Campo Segmento da empresa</td><td>Pouco preenchido hoje</td></tr><tr><td class="l">Responsável</td><td>Dono da negociação</td><td>Base do filtro por vendedor</td></tr><tr><td class="l">Funil</td><td>Funil da negociação</td><td>FUNIL COMERCIAL e Funil E-COMERCE</td></tr><tr><td class="l">Etapa</td><td>Etapa atual no funil</td><td>Não guarda histórico de etapas</td></tr><tr><td class="l">Status</td><td>Status da negociação</td><td>Em andamento, vendida ou perdida</td></tr></table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Dicionário de campos 2">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Dicionário de campos</p>
+    <h2 class="titulo">De onde vem<br><em>cada coluna (2 de 2).</em></h2>
+    <table class="tab-etapas"><tr><th>No dashboard</th><th>Origem no RD Station CRM</th><th>Observação</th></tr><tr><td class="l">Fonte</td><td>Fonte (origem) da negociação</td><td>Canal de entrada; pouco preenchido hoje</td></tr><tr><td class="l">Campanha</td><td>Campanha da negociação</td><td>Quando informada</td></tr><tr><td class="l">Motivo de perda</td><td>Informado ao marcar como perdida</td><td>Só existe nas perdidas</td></tr><tr><td class="l">Valor único</td><td>Valor único da negociação</td><td>Base dos gráficos de valor</td></tr><tr><td class="l">Valor recorrente</td><td>Valor recorrente da negociação</td><td>Nas listagens de aberto</td></tr><tr><td class="l">Criação</td><td>Data de criação</td><td>Novas oportunidades e safra</td></tr><tr><td class="l">Data de fechamento</td><td>Data em que foi vendida ou perdida</td><td>Vendas, perdas e carteira</td></tr><tr><td class="l">Previsão de fechamento</td><td>Data de previsão da negociação</td><td>Blocos de previsão</td></tr></table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Métricas e fórmulas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Métricas e fórmulas</p>
+    <h2 class="titulo">Como cada número<br><em>é calculado.</em></h2>
+    <table class="tab-etapas"><tr><th>Métrica</th><th>Cálculo</th><th>Tipo</th></tr><tr><td class="l">Criadas, vendidas, perdidas, em andamento</td><td>Contagem de negociações em cada situação</td><td><span class="pill cinza">Nativa RD</span></td></tr><tr><td class="l">Valor vendido, perdido, em andamento, negociado</td><td>Soma do valor único em cada situação</td><td><span class="pill cinza">Nativa RD</span></td></tr><tr><td class="l">Ticket médio vendido</td><td>(Valor único + recorrente vendido) ÷ vendidas</td><td><span class="pill cinza">Nativa RD</span></td></tr><tr><td class="l">Conversão em venda / em perda</td><td>Vendidas ÷ criadas · Perdidas ÷ criadas</td><td><span class="pill cinza">Nativa RD</span></td></tr><tr><td class="l">Taxa de ganho (qtd e valor)</td><td>Vendidas ÷ decididas · Valor vendido ÷ valor decidido</td><td><span class="pill ok">No gráfico</span></td></tr><tr><td class="l">Conversão em valor</td><td>Valor vendido ÷ valor negociado</td><td><span class="pill ok">No gráfico</span></td></tr><tr><td class="l">Aguardando distribuição</td><td>Em andamento na etapa Sem Responsável</td><td><span class="pill lime">Oximag</span></td></tr><tr><td class="l">Em aberto e valor em aberto</td><td>Em andamento nas 4 etapas comerciais</td><td><span class="pill lime">Oximag</span></td></tr></table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O que ainda não está aqui 1">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">O que ainda não está aqui</p>
+    <h2 class="titulo">O que o dashboard do RD<br><em>não mostra hoje (1 de 2).</em></h2>
+    <table class="tab-etapas"><tr><th>Visão</th><th>Situação</th><th>O que destrava</th></tr><tr><td class="l">Meta, % da meta e saldo</td><td><span class="pill amb">Fora do RD</span></td><td>O RD não tem cadastro de metas; segue na planilha de KPIs</td></tr><tr><td class="l">Família de produto, natureza, carteira, região</td><td><span class="pill lime">Campos novos</span></td><td>Criar os campos na negociação e liberar no dashboard (limite de 10)</td></tr><tr><td class="l">Nº e data de envio da proposta; propostas emitidas</td><td><span class="pill lime">Campos novos</span></td><td>Campos obrigatórios na etapa Proposta e revisões na mesma negociação</td></tr><tr><td class="l">Prazo de resposta dos orçamentos</td><td><span class="pill lime">Campos novos</span></td><td>Datas de solicitação, prazo combinado e envio</td></tr><tr><td class="l">Tempo na etapa e prazos vencidos por etapa</td><td><span class="pill blue">Integração</span></td><td>Gravar a data de entrada na etapa por integração (webhook)</td></tr></table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O que ainda não está aqui 2">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">O que ainda não está aqui</p>
+    <h2 class="titulo">O que o dashboard do RD<br><em>não mostra hoje (2 de 2).</em></h2>
+    <table class="tab-etapas"><tr><th>Visão</th><th>Situação</th><th>O que destrava</th></tr><tr><td class="l">Follow-ups, tarefas vencidas, próxima ação, último contato</td><td><span class="pill cinza">Outra tela do RD</span></td><td>O dashboard não lê tarefas; usar as listas de tarefas e negociações</td></tr><tr><td class="l">Atividades por canal e resultado</td><td><span class="pill cinza">Outra tela do RD</span></td><td>Padronizar os tipos de tarefa; relatórios nativos de performance</td></tr><tr><td class="l">Clientes inativos, regra dos 180 dias, novos, recorrentes, reativados</td><td><span class="pill ok">Omie</span></td><td>Histórico de faturamento por CNPJ, trazido da Omie</td></tr><tr><td class="l">Mix de vendas por família (itens)</td><td><span class="pill ok">Omie</span></td><td>Itens dos pedidos com família de produto</td></tr><tr><td class="l">Carteira de pedidos (status, faturado, saldo)</td><td><span class="pill ok">Omie</span></td><td>Integração com os pedidos da Omie</td></tr></table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Qualidade dos dados">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Qualidade dos dados</p>
+    <h2 class="titulo">O gráfico mostra o que está no RD.<br><em>Isto afeta a leitura hoje.</em></h2>
+    <div class="grid-2">
+      <div class="card amb"><h3>Sem Responsável cheio</h3><p>A etapa concentra milhares de negociações em andamento. O indicador Aguardando distribuição mostra o volume.</p></div>
+      <div class="card amb"><h3>Segmento e fonte vazios</h3><p>Aparecem como "(valor vazio)" na maior parte dos registros. Os recortes melhoram à medida que forem preenchidos.</p></div>
+      <div class="card amb"><h3>Propostas sem valor</h3><p>Parte das propostas em aberto está sem valor, o que reduz os totais em aberto e previstos.</p></div>
+      <div class="card red"><h3>Cargas de histórico</h3><p>Há dias e empresas com vendas fora do padrão que podem ser importações ou testes. Confirme antes de usar esses números em metas.</p></div>
+    </div>
+    <p class="nota atencao"><strong>Pós-venda:</strong> Negócio Fechado, Pedido Faturado e Pedido Cancelado ficam com status "em andamento" no RD. Por isso os blocos de aberto filtram só as etapas comerciais.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Resumo">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Oximag · Guia dos dashboards</span></div>
+
+    <p class="label">Resumo</p>
+    <h2 class="titulo">Três regras<br><em>para ler qualquer número.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><div class="n">1</div><h3>Olhe a data do gráfico</h3><p>Fechamento, criação, previsão ou situação atual. É ela que diz o que o período significa.</p></div>
+      <div class="card lime"><div class="n">2</div><h3>Os dados são de ontem</h3><p>O que foi marcado hoje aparece amanhã. Para conferir na hora, use a lista de negociações do RD.</p></div>
+      <div class="card lime"><div class="n">3</div><h3>Na dúvida, exporte</h3><p>O ⋯ de cada gráfico leva para o Excel a lista que forma o total, com o ID de cada negociação.</p></div>
+    </div>
+    <p class="nota" style="margin-top:18px">Elaborado pela Autz para a Oximag. Dados: RD Station CRM (Dashboards Personalizados), atualizados até o dia anterior.</p>
+  </div>
+</section>
+
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
