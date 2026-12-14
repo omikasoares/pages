@@ -324,7 +324,7 @@ criar.addEventListener('click',async()=>{
     const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chave:chave.value.trim(),produto:platform,cliente:cli.value.trim(),client_id:c.clientId||'',client_secret:c.clientSecret||'',token:platform==='RD_CONVERSAS'?tok():''})});
     let d={};try{d=await r.json()}catch(e){}
     if(r.ok&&d.ok){try{localStorage.setItem(KEY_STORE,chave.value.trim())}catch(e){}
-      setMsg('ok','Credencial <b>'+esc(d.nome)+'</b> criada. <a href="'+esc(d.link)+'" target="_blank" rel="noopener">Abrir no n8n</a> e clicar em Connect my account.')}
+      setMsg('ok','Credencial <b>'+esc(d.nome)+'</b> criada. <a href="'+esc(d.link)+'" target="_blank" rel="noopener">Abrir no n8n</a>'+(platform==='RD_CONVERSAS'?'. Já está pronta para usar.':' e clicar em Connect my account.'))}
     else{if(r.status===401){try{localStorage.removeItem(KEY_STORE)}catch(e){}}setMsg('err',esc(d.erro||('Erro '+r.status+' ao criar a credencial.')))}
   }catch(e){setMsg('err','Não foi possível falar com o n8n. Tente de novo em instantes.')}
   criar.textContent='Criar credencial no n8n';syncCriar();
