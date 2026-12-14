@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sinclair Brasil | Ciência que segue a biologia</title>
+<meta name="description" content="Décadas de ciência de polímeros, bioengenharia e pesquisa em energia para apoiar resultados estéticos duradouros. Conteúdo para profissionais de saúde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--g1:#2A2C36;--g2:#0A0A0E;
+  --accent:#8C92CF;--dark:#474972;--soft:#D0DBF6;--white:#fff;
+  --line:rgba(140,146,207,.45);
+  --serif:"Cormorant Garamond","Times New Roman",Times,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:20px;--max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.label{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-feature-settings:'lnum' 1;font-weight:300;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(44px,11vw,104px)}
+h2{font-size:clamp(34px,7vw,64px)}
+h3{font-size:clamp(24px,4vw,30px);font-weight:400}
+p.lead{color:var(--soft);font-size:clamp(16px,2.2vw,19px);max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 26px;border:1px solid var(--accent);background:transparent;color:var(--white);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,color .25s;border-radius:0;text-align:center}
+.btn:hover,.btn:focus-visible{background:var(--dark);border-color:var(--dark)}
+.btn.solid{background:var(--dark);border-color:var(--dark)}
+.btn.solid:hover,.btn.solid:focus-visible{background:var(--accent);border-color:var(--accent);color:#000}
+.btn.sm{min-height:40px;padding:10px 16px;font-size:11px}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+section{padding:88px 0}
+.sec-head{display:grid;gap:18px;margin-bottom:48px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(0,0,0,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:rgba(140,146,207,.2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav .logo img{height:16px;width:auto}
+.nav ul{display:none;list-style:none;gap:30px}
+.nav ul a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--soft);transition:color .2s}
+.nav ul a:hover{color:var(--white)}
+.nav .btn{display:none}
+.menu-btn{background:none;border:0;color:#fff;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:1px;background:#fff;box-shadow:0 7px 0 #fff,0 -7px 0 #fff}
+.mobile-menu{display:none;position:fixed;inset:68px 0 auto 0;background:#000;border-bottom:1px solid var(--line);padding:12px var(--pad) 28px;z-index:49}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid rgba(140,146,207,.18);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
+.mobile-menu .btn{margin-top:22px;width:100%}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 72px;background:
+  radial-gradient(ellipse 60% 50% at 88% 6%,rgba(208,219,246,.16),transparent 70%),
+  radial-gradient(ellipse 40% 35% at 95% 0%,rgba(140,146,207,.22),transparent 70%),
+  linear-gradient(160deg,var(--g1) 0%,#16171E 45%,var(--g2) 100%);overflow:hidden}
+.hero .wrap{width:100%;display:grid;gap:26px}
+.hero h1{max-width:14ch}
+.hero .ctas{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.wave{display:block;width:100%;height:40px;background:#000}
+.wave svg{width:100%;height:40px;display:block}
+
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.num{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 18px 24px;display:grid;gap:8px;align-content:start}
+.num strong{font-family:var(--serif);font-feature-settings:'lnum' 1;font-variant-numeric:lining-nums;font-weight:300;font-size:clamp(46px,9vw,76px);line-height:1;color:var(--accent)}
+.num span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+
+/* about */
+.about{background:linear-gradient(180deg,#000 0%,#0B0B10 100%)}
+.about-grid{display:grid;gap:40px}
+.about-text p{color:var(--soft);margin-bottom:18px;max-width:640px}
+.pillars{display:grid;gap:0;border-top:1px solid var(--line)}
+.pillar{padding:26px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.pillar .idx{font-size:11px;letter-spacing:.22em;color:var(--accent)}
+.pillar p{color:var(--soft);font-size:15px}
+.signature{margin-top:48px;font-family:var(--serif);font-size:clamp(18px,3vw,28px);letter-spacing:.14em;text-transform:uppercase;color:var(--white);font-weight:300;display:flex;flex-direction:column;align-items:center;gap:6px}
+.signature b{color:var(--accent);font-weight:300;display:none}
+@media (min-width:600px){.signature{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:0}.signature b{display:inline;padding:0 .6em}}
+.fineprint{margin-top:28px;font-size:12px;color:rgba(208,219,246,.6);max-width:760px;line-height:1.55}
+
+/* cards */
+.cards{display:grid;gap:18px}
+.card{border:1px solid rgba(140,146,207,.25);background:#08080B;display:flex;flex-direction:column;transition:border-color .3s}
+.card:hover{border-color:var(--accent)}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111}
+.card.wide .ph{aspect-ratio:4/3}
+.card .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15);transition:transform .8s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.badge{position:absolute;top:14px;left:14px;padding:7px 10px;background:rgba(0,0,0,.72);border:1px solid var(--accent);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.card .body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .body p{color:var(--soft);font-size:15px;flex:1}
+.card .btn{align-self:flex-start;margin-top:10px}
+.energy{background:#050507;border-top:1px solid rgba(140,146,207,.15)}
+
+/* college */
+.college{padding:72px 0;background:linear-gradient(120deg,#1B1C24 0%,#0A0A0E 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.college .wrap{display:grid;gap:22px}
+.college p{color:var(--soft);max-width:620px}
+
+/* form */
+.contact-grid{display:grid;gap:48px}
+form{display:grid;gap:18px}
+.row{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field label,.field legend{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.field label .opt{color:rgba(208,219,246,.55);letter-spacing:.08em;text-transform:none}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(140,146,207,.55);color:#fff;font-family:var(--sans);font-size:16px;font-weight:300;padding:12px 2px;border-radius:0;-webkit-appearance:none;appearance:none;transition:border-color .2s}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+select option{background:#111;color:#fff}
+textarea{min-height:110px;resize:vertical;border:1px solid rgba(140,146,207,.55);padding:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.invalid input,.invalid select,.invalid textarea{border-color:#E08A8A}
+.err{font-size:12px;color:#E8A0A0;min-height:0}
+fieldset{border:0;display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid rgba(140,146,207,.5);font-size:13px;color:var(--soft);cursor:pointer;transition:all .2s;user-select:none}
+.chip input:checked+span{background:var(--dark);border-color:var(--accent);color:#fff}
+.chip input:focus-visible+span{outline:1px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--soft);cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--dark)}
+.check a{color:var(--accent)}
+.msg{padding:16px 18px;border:1px solid var(--accent);font-size:15px;display:none}
+.msg.show{display:block}
+.msg.error{border-color:#E08A8A;color:#F2C4C4}
+form .btn{width:100%}
+.contacts{display:grid;gap:0;border-top:1px solid var(--line);align-content:start}
+.contacts div{padding:20px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.contacts p,.contacts a{color:var(--soft);font-size:15px;text-decoration:none}
+.contacts a:hover{color:#fff}
+
+/* footer */
+footer{padding:64px 0 40px;border-top:1px solid var(--line);background:#000}
+footer .logo img{height:18px;width:auto;margin-bottom:24px}
+footer p{font-size:13px;color:rgba(208,219,246,.72);max-width:780px;margin-bottom:10px}
+.flinks{display:flex;flex-wrap:wrap;gap:22px;margin:24px 0}
+.flinks a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.flinks a:hover{color:#fff}
+.notices{margin:22px 0;padding-top:22px;border-top:1px solid rgba(140,146,207,.2)}
+.copy{font-size:12px;color:rgba(208,219,246,.5)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{max-width:560px;width:100%;background:linear-gradient(160deg,var(--g1),var(--g2));border:1px solid var(--accent);padding:40px 26px 30px;display:grid;gap:20px}
+.modal-box img{height:16px;width:auto}
+.modal-box h2{font-size:clamp(28px,6vw,40px)}
+.modal-box p{color:var(--soft);font-size:15px}
+.modal-box .btns{display:grid;gap:12px;margin-top:6px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (min-width:600px){
+  :root{--pad:32px}
+  .numbers{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .row.two{grid-template-columns:1fr 1fr}
+  .hero .ctas{flex-direction:row;flex-wrap:wrap}
+  .modal-box .btns{grid-template-columns:1fr 1fr}
+  .modal-box{padding:48px 40px 40px}
+}
+@media (min-width:960px){
+  :root{--pad:48px}
+  section{padding:120px 0}
+  .nav ul{display:flex}.nav .btn{display:inline-flex}.menu-btn{display:none}
+  .numbers{grid-template-columns:repeat(6,1fr)}
+  .num{padding:34px 22px 30px}
+  .about-grid{grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+  .cards.inj{grid-template-columns:repeat(3,1fr)}
+  .cards.en{grid-template-columns:repeat(4,1fr)}
+  .cards.en .card .ph{aspect-ratio:1/1}
+  .college .wrap{grid-template-columns:1.4fr 1fr;align-items:end}
+  .college .btn{justify-self:end}
+  .contact-grid{grid-template-columns:1.5fr 1fr;gap:80px}
+  form .btn{width:auto;justify-self:start}
+  .hero{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+
+<!-- 0. Aviso de profissional de saúde -->
+<div class="modal" id="hcp" role="dialog" aria-modal="true" aria-labelledby="hcp-t">
+  <div class="modal-box">
+    <img src="img/sinclair-logo-branco.png" alt="Sinclair" width="171" height="16">
+    <h2 id="hcp-t">Este conteúdo é destinado a profissionais de saúde.</h2>
+    <p>As informações a seguir tratam de produtos de uso profissional e são direcionadas exclusivamente a profissionais de saúde habilitados.</p>
+    <div class="btns">
+      <button class="btn solid" type="button" id="hcp-yes">Sou profissional de saúde</button>
+      <a class="btn" href="https://www.sinclair.com" id="hcp-no">Não sou profissional de saúde</a>
+    </div>
+  </div>
+</div>
+
+<!-- 1. Cabeçalho -->
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Sinclair, início"><img src="img/sinclair-logo-branco.png" alt="Sinclair" width="171" height="16"></a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#injetaveis">Injetáveis e fios</a></li>
+      <li><a href="#tecnologias">Tecnologias</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn sm" href="#contato">Fale com a Sinclair</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mm"><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mm" aria-label="Menu">
+  <a href="#sobre">Sobre</a>
+  <a href="#injetaveis">Injetáveis e fios</a>
+  <a href="#tecnologias">Tecnologias</a>
+  <a href="#contato">Contato</a>
+  <a class="btn solid" href="#contato">Fale com a Sinclair</a>
+</nav>
+
+<main>
+<!-- 2. Hero -->
+<section class="hero">
+  <div class="wrap">
+    <p class="label rv">Sinclair Brasil</p>
+    <h1 class="rv">Ciência que segue a biologia.</h1>
+    <p class="lead rv">Décadas de ciência de polímeros, bioengenharia e pesquisa em energia para apoiar resultados estéticos duradouros. Agora com atendimento dedicado no Brasil.</p>
+    <div class="ctas rv">
+      <a class="btn solid" href="#contato">Falar com um consultor</a>
+      <a class="btn" href="#injetaveis">Conhecer o portfólio</a>
+    </div>
+  </div>
+</section>
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20 C 60 4, 120 4, 180 20 S 300 36, 360 20 S 480 4, 540 20 S 660 36, 720 20 S 840 4, 900 20 S 1020 36, 1080 20 S 1200 4, 1260 20 S 1380 36, 1440 20" fill="none" stroke="#8C92CF" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+</div>
+
+<!-- 3. Números -->
+<section id="numeros">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Inovação</p>
+      <h2 class="rv">A ciência, em números.</h2>
+    </div>
+    <div class="numbers rv">
+      <div class="num"><strong>55</strong><span>anos de ciência</span></div>
+      <div class="num"><strong>+55</strong><span>países</span></div>
+      <div class="num"><strong>8</strong><span>laboratórios globais</span></div>
+      <div class="num"><strong>18</strong><span>famílias de patentes</span></div>
+      <div class="num"><strong>+100</strong><span>publicações</span></div>
+      <div class="num"><strong>+10</strong><span>projetos em desenvolvimento até 2030</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Sobre -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="sec-head">
+          <p class="label rv">Quem somos</p>
+          <h2 class="rv">Redefinindo o envelhecimento saudável.</h2>
+        </div>
+        <p class="rv">A Sinclair é uma empresa global de estética médica. São 55 anos de ciência reunidos em um único propósito: apoiar resultados estéticos nas diferentes camadas da pele que envelhece, de acordo com a necessidade de cada paciente.</p>
+        <p class="rv">Nascemos da união de três pioneiros da estética sobre uma base farmacêutica, e hoje unimos quatro disciplinas: ciência de polímeros, tecnologias multienergia, bioengenharia e P&amp;D farmacêutico.</p>
+      </div>
+      <div class="pillars rv">
+        <div class="pillar"><span class="idx">01</span><h3>Trabalhar com o corpo.</h3><p>Tecnologias desenvolvidas a partir da biologia da pele.</p></div>
+        <div class="pillar"><span class="idx">02</span><h3>Previsível nas mãos.</h3><p>Produtos pensados para o controle de quem aplica.</p></div>
+        <div class="pillar"><span class="idx">03</span><h3>Feito para a rotina da clínica.</h3><p>Um portfólio que se encaixa na prática do consultório.</p></div>
+      </div>
+    </div>
+    <p class="signature rv"><span>Precisão</span><b aria-hidden="true">·</b><span>Personalização</span><b aria-hidden="true">·</b><span>Performance</span></p>
+    <p class="fineprint">"Envelhecimento saudável" é o propósito corporativo e o posicionamento da Sinclair. Não descreve efeito terapêutico, resultado clínico ou desempenho de um produto específico.</p>
+  </div>
+</section>
+
+<!-- 5. Injetáveis e fios -->
+<section id="injetaveis">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Injetáveis e fios</p>
+      <h2 class="rv">Um portfólio para as muitas dimensões da pele que envelhece.</h2>
+    </div>
+    <div class="cards inj">
+      <article class="card rv"><div class="ph"><img src="img/ellanse.webp" alt="Retrato editorial de mulher madura" loading="lazy" width="900" height="1205"></div><div class="body"><p class="label">Injetável</p><h3>Ellansé</h3><p>Tratamento bioestimulador à base de PCL (policaprolactona), desenvolvido para apoiar a resposta natural de colágeno do organismo ao longo do tempo.</p><a class="btn sm" href="#contato" data-interest="Ellansé">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/perfectha.webp" alt="Retrato editorial de mulher jovem" loading="lazy" width="900" height="504"></div><div class="body"><p class="label">Injetável</p><h3>Perfectha</h3><p>Linha completa de preenchedores de ácido hialurônico para resultados naturais e expressivos em todo o rosto. Disponível também com lidocaína.</p><a class="btn sm" href="#contato" data-interest="Perfectha">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/silhouette.webp" alt="Retrato editorial de mulher madura" loading="lazy" width="900" height="675"></div><div class="body"><p class="label">Fio</p><h3>Silhouette Soft</h3><p>Fio biodegradável com cones bidirecionais, que reposiciona volumes na hora, com resultado de aparência natural e duradouro.</p><a class="btn sm" href="#contato" data-interest="Silhouette Soft">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/maili.webp" alt="Retrato editorial em preto e branco" loading="lazy" width="900" height="1200"><span class="badge">Em breve no Brasil</span></div><div class="body"><p class="label">Injetável</p><h3>MaiLi</h3><p>Portfólio de quatro preenchedores avançados de ácido hialurônico, que dão ao médico controle preciso sobre projeção e definição.</p><a class="btn sm" href="#contato" data-interest="MaiLi">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/lanluma.webp" alt="Retrato editorial" loading="lazy" width="900" height="1200"></div><div class="body"><p class="label">Injetável</p><h3>Lanluma</h3><p>Injetável de ácido poli-L-lático que restaura volume e melhora a flacidez da pele, com resultados que aparecem de forma gradual.</p><a class="btn sm" href="#contato" data-interest="Lanluma">Saiba mais</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Tecnologias baseadas em energia -->
+<section class="energy" id="tecnologias">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Tecnologias baseadas em energia</p>
+      <h2 class="rv">Energia com precisão, do rosto ao corpo.</h2>
+    </div>
+    <div class="cards en">
+      <article class="card rv"><div class="ph"><img src="img/cooltech.webp" alt="" loading="lazy"></div><div class="body"><h3>Cooltech</h3><p>Redução não invasiva de gordura subcutânea localizada por criolipólise controlada.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/primelase.webp" alt="" loading="lazy"></div><div class="body"><h3>Primelase</h3><p>Laser de diodo de alta potência, desenvolvido para uma grande variedade de tipos de pele.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/vseries.webp" alt="" loading="lazy"></div><div class="body"><h3>V-Series</h3><p>Plataforma versátil de energia para várias indicações estéticas no rosto e no corpo.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/reaction.webp" alt="" loading="lazy"></div><div class="body"><h3>Reaction</h3><p>Tecnologia de radiofrequência para contorno corporal e firmeza da pele.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/enerjet.webp" alt="" loading="lazy"></div><div class="body"><h3>EnerJet</h3><p>Sistema de injeção sem agulha que leva ativos terapêuticos à pele por um jato de fluido em alta velocidade.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/elysion.webp" alt="" loading="lazy"></div><div class="body"><h3>Elysion Pro</h3><p>Plataforma de laser de diodo para depilação eficiente.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+      <article class="card rv"><div class="ph"><img src="img/sculpt.webp" alt="" loading="lazy"></div><div class="body"><h3>Sculpt&amp;Shape</h3><p>Modelagem corporal e firmeza da pele em uma única plataforma.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Educação -->
+<div class="college">
+  <div class="wrap">
+    <div>
+      <h2 class="rv" style="margin-bottom:16px">Formação para quem aplica.</h2>
+      <p class="rv">Pela Sinclair College, profissionais têm acesso a conteúdos e treinamentos sobre as técnicas e os produtos do portfólio.</p>
+    </div>
+    <a class="btn rv" href="https://sinclair-college.com/" target="_blank" rel="noopener">Conhecer a Sinclair College</a>
+  </div>
+</div>
+
+<!-- 8 e 9. Formulário e contatos -->
+<section id="contato">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Fale com a Sinclair</p>
+      <h2 class="rv">Vamos conversar.</h2>
+      <p class="lead rv">Conte um pouco sobre você e sua clínica. Um consultor da Sinclair Brasil entra em contato.</p>
+    </div>
+    <div class="contact-grid">
+      <form id="lead" novalidate>
+        <div class="field" data-f="nome"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" required><span class="err"></span></div>
+        <div class="row two">
+          <div class="field" data-f="email"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err"></span></div>
+          <div class="field" data-f="whatsapp"><label for="whatsapp">WhatsApp com DDD</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="15" required><span class="err"></span></div>
+        </div>
+        <div class="row two">
+          <div class="field" data-f="profissao"><label for="profissao">Profissão</label>
+            <select id="profissao" name="profissao" required>
+              <option value="" selected disabled>Selecione</option>
+              <option>Médico(a)</option><option>Cirurgião(ã)-dentista</option><option>Biomédico(a)</option><option>Farmacêutico(a)</option><option>Enfermeiro(a)</option><option>Clínica ou empresa</option><option>Distribuidor</option><option>Outro</option>
+            </select><span class="err"></span></div>
+          <div class="field"><label for="registro">Registro profissional (CRM, CRO, CRBM, CRF ou Coren) <span class="opt">opcional</span></label><input id="registro" name="registro" type="text"></div>
+        </div>
+        <div class="row two">
+          <div class="field" data-f="cidade"><label for="cidade">Cidade</label><input id="cidade" name="cidade" type="text" autocomplete="address-level2" required><span class="err"></span></div>
+          <div class="field" data-f="estado"><label for="estado">Estado</label>
+            <select id="estado" name="estado" required><option value="" selected disabled>UF</option></select><span class="err"></span></div>
+        </div>
+        <fieldset class="field">
+          <legend>Interesse</legend>
+          <div class="chips" id="chips"></div>
+        </fieldset>
+        <div class="field"><label for="mensagem">Mensagem <span class="opt">opcional</span></label><textarea id="mensagem" name="mensagem"></textarea></div>
+        <div class="field" data-f="aceite">
+          <label class="check" style="text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="aceite" name="aceite" required><span>Declaro que sou profissional de saúde ou represento uma clínica ou empresa do setor e concordo com a <a href="https://www.sinclair.com/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a> da Sinclair.</span></label>
+          <span class="err"></span>
+        </div>
+        <div class="msg" id="ok" role="status">Recebemos sua mensagem. Um consultor da Sinclair Brasil vai falar com você em breve.</div>
+        <div class="msg error" id="fail" role="alert">Não conseguimos enviar agora. Tente de novo ou fale com a gente pelo WhatsApp <a href="https://wa.me/5511994192500" target="_blank" rel="noopener">+55 11 99419-2500</a>.</div>
+        <button class="btn solid" type="submit" id="send">Enviar mensagem</button>
+      </form>
+
+      <aside class="contacts" aria-label="Contatos diretos">
+        <div><p class="label">Comercial, pré e pós-venda</p><a href="https://wa.me/5511994192500" target="_blank" rel="noopener">+55 11 99419-2500</a><a href="mailto:salesbr@sinclair.com">salesbr@sinclair.com</a></div>
+        <div><p class="label">Central de atendimento</p><a href="tel:+551136414447">+55 (11) 3641-4447</a></div>
+        <div><p class="label">Reclamações clínicas</p><a href="tel:08009413282">0800 941 3282</a><a href="mailto:qualidadebr@sinclair.com">qualidadebr@sinclair.com</a></div>
+        <div><p class="label">Endereço</p><p>Av. Queiroz Filho, 1.560, Torre Gaivota, salas 203 a 205, Vila Hamburguesa, São Paulo, SP</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 10. Rodapé -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/sinclair-logo-branco.png" alt="Sinclair" width="192" height="18"></a>
+    <p>Sinclair Pharma Brasil é o nome fantasia de Building Health Distribuidora de Produtos para a Saúde Ltda.</p>
+    <p>Sede: Rua Baraldi, 894, 1º andar, sala 1, Centro, São Caetano do Sul, SP, CEP 09510-005.</p>
+    <!-- CNPJ: inserir apenas na versão final no domínio da Sinclair -->
+    <div class="flinks">
+      <a href="https://www.sinclair.com/brazil" target="_blank" rel="noopener">Instruções de uso</a>
+      <a href="https://www.sinclair.com/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a>
+      <a href="https://www.sinclair.com" target="_blank" rel="noopener">sinclair.com</a>
+    </div>
+    <div class="notices">
+      <p>Conteúdo destinado exclusivamente a profissionais de saúde.</p>
+      <p>Produtos e indicações estão sujeitos à aprovação regulatória e podem não estar disponíveis em todos os mercados.</p>
+      <p>Sinclair é uma subsidiária integral da Huadong Medicine Company Limited.</p>
+    </div>
+    <p class="copy">© 2026 Sinclair. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Configuração ===== */
+// Destino do formulário: RD Station Marketing da Sinclair ou webhook n8n (a definir).
+// Vazio = modo de homologação: não envia nada, só simula o sucesso.
+const FORM_ENDPOINT = "";
+const CONVERSION_IDENTIFIER = "lp-sinclair-brasil";
+const HCP_KEY = "sinclair_hcp_ok";
+
+/* Modal de profissional de saúde */
+(function(){
+  const m=document.getElementById('hcp');
+  let ok=false; try{ok=localStorage.getItem(HCP_KEY)==='1'}catch(e){}
+  if(!ok){m.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('hcp-yes').focus(),50)}
+  document.getElementById('hcp-yes').addEventListener('click',()=>{try{localStorage.setItem(HCP_KEY,'1')}catch(e){}m.classList.remove('open');document.body.style.overflow=''});
+  document.getElementById('hcp-no').addEventListener('click',()=>{try{localStorage.setItem(HCP_KEY,'0')}catch(e){}});
+})();
+
+/* Header e menu */
+const hdr=document.querySelector('header');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const mb=document.querySelector('.menu-btn'),mm=document.getElementById('mm');
+mb.addEventListener('click',()=>{const o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+
+/* Revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* Listas do formulário */
+const UFS=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+const est=document.getElementById('estado');UFS.forEach(u=>est.add(new Option(u,u)));
+const INTERESSES=["Ellansé","Perfectha","Silhouette Soft","MaiLi","Lanluma","Tecnologias baseadas em energia","Ainda não sei"];
+const chips=document.getElementById('chips');
+INTERESSES.forEach(v=>{const l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" name="interesse"><span></span>';l.querySelector('input').value=v;l.querySelector('span').textContent=v;chips.appendChild(l)});
+
+/* SAIBA MAIS marca o interesse */
+document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.interest;const c=[...chips.querySelectorAll('input')].find(i=>i.value===v);if(c)c.checked=true;
+}));
+
+/* Máscara do WhatsApp */
+const wa=document.getElementById('whatsapp');
+wa.addEventListener('input',()=>{let d=wa.value.replace(/\D/g,'').slice(0,11);let s=d;
+  if(d.length>0)s='('+d.slice(0,2);if(d.length>=3)s+=') '+((d.length===11||d[2]==='9')?d.slice(2,7)+(d.length>7?'-'+d.slice(7):''):d.slice(2,6)+(d.length>6?'-'+d.slice(6):''));
+  wa.value=s;});
+
+/* Validação */
+const DDD=new Set("11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(' '));
+const form=document.getElementById('lead');
+function setErr(name,msg){const f=form.querySelector('[data-f="'+name+'"]');if(!f)return;f.classList.toggle('invalid',!!msg);f.querySelector('.err').textContent=msg||''}
+function validate(){
+  let ok=true;const v=n=>(form.elements[n].value||'').trim();
+  const chk=(n,cond,msg)=>{setErr(n,cond?'':msg);if(!cond)ok=false};
+  chk('nome',v('nome').split(/\s+/).length>=2,'Informe nome e sobrenome.');
+  chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')),'Informe um e-mail válido.');
+  const d=v('whatsapp').replace(/\D/g,'');
+  chk('whatsapp',(d.length===11&&d[2]==='9'||d.length===10)&&DDD.has(d.slice(0,2)),'Informe o WhatsApp com DDD.');
+  chk('profissao',!!v('profissao'),'Selecione sua profissão.');
+  chk('cidade',v('cidade').length>=2,'Informe sua cidade.');
+  chk('estado',!!v('estado'),'Selecione o estado.');
+  chk('aceite',form.elements.aceite.checked,'Confirme a declaração para continuar.');
+  return ok;
+}
+form.addEventListener('input',e=>{const f=e.target.closest('.invalid');if(f){f.classList.remove('invalid');f.querySelector('.err').textContent=''}});
+form.addEventListener('change',e=>{const f=e.target.closest('.invalid');if(f){f.classList.remove('invalid');f.querySelector('.err').textContent=''}});
+
+/* UTMs */
+function utms(){const p=new URLSearchParams(location.search),o={};["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid"].forEach(k=>{if(p.get(k))o[k]=p.get(k)});
+  try{const s=JSON.parse(sessionStorage.getItem('sinc_utm')||'{}');if(Object.keys(o).length){sessionStorage.setItem('sinc_utm',JSON.stringify(o));return o}return s}catch(e){return o}}
+utms();
+
+/* Envio */
+const ok=document.getElementById('ok'),fail=document.getElementById('fail'),send=document.getElementById('send');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();ok.classList.remove('show');fail.classList.remove('show');
+  if(!validate()){const first=form.querySelector('.invalid input,.invalid select');if(first)first.focus();return}
+  const g=n=>(form.elements[n].value||'').trim();
+  const payload={
+    conversion_identifier:CONVERSION_IDENTIFIER,
+    name:g('nome'),email:g('email').toLowerCase(),
+    mobile_phone:'+55'+g('whatsapp').replace(/\D/g,''),
+    profissao:g('profissao'),registro_profissional:g('registro'),
+    city:g('cidade'),state:g('estado'),
+    interesse:[...chips.querySelectorAll('input:checked')].map(i=>i.value),
+    mensagem:g('mensagem'),aceite:true,
+    ...utms(),
+    page_url:location.href,referrer:document.referrer||'',sent_at:new Date().toISOString()
+  };
+  send.disabled=true;const label=send.textContent;send.textContent='Enviando...';
+  try{
+    if(FORM_ENDPOINT){
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+    }else{console.info('[homologação] envio simulado',payload);await new Promise(r=>setTimeout(r,600))}
+    form.reset();ok.classList.add('show');ok.scrollIntoView({block:'center',behavior:'smooth'});
+    if(window.dataLayer)dataLayer.push({event:'lead',form:CONVERSION_IDENTIFIER});
+  }catch(err){console.error(err);fail.classList.add('show')}
+  finally{send.disabled=false;send.textContent=label}
+});
+</script>
+</body>
+</html>
