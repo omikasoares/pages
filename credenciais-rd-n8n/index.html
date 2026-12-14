@@ -47,7 +47,7 @@ select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .pw input{padding-right:52px}
 .icon-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--gray-400);width:38px;height:38px;display:grid;place-items:center;cursor:pointer;border-radius:var(--r-pill);transition:color .2s,background .2s}
 .icon-btn:hover{color:var(--petroleo);background:var(--light)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--light);border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--line)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:var(--light);border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--line)}
 .seg button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 10px;border-radius:var(--r-pill);cursor:pointer;transition:background .24s var(--ease),color .24s var(--ease),box-shadow .24s var(--ease)}
 .seg button:hover{color:var(--petroleo)}
 .seg button[aria-pressed=true]{background:var(--petroleo);color:var(--white);box-shadow:var(--sh-2)}
@@ -89,6 +89,7 @@ select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .steps li{counter-increment:s;position:relative;padding-left:44px;min-height:32px;font-size:15px;color:var(--muted);padding-top:4px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--petroleo);font-weight:700;font-size:14px}
 .steps b{color:var(--text);font-weight:600}
+.hide{display:none!important}
 .note{position:relative;font-size:13px;color:var(--gray-400);margin-top:18px}
 footer{margin-top:clamp(48px,7vw,96px);padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer b{color:var(--text);font-weight:600}
@@ -132,17 +133,19 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
 
   <p class="eyebrow">Ferramenta interna</p>
   <h1>Gerador de credencial <span>RD Station</span> para o n8n</h1>
-  <p class="intro">Escolha o produto, cole o Client ID e o Client Secret do aplicativo e copie os campos prontos para a credencial OAuth2 do n8n. Ou crie a credencial pronta direto no n8n da Autz com a chave de acesso.</p>
+  <p class="intro">Escolha o produto, cole as chaves do cliente e copie os campos prontos para a credencial do n8n. Ou crie a credencial pronta direto no n8n da Autz com a chave de acesso.</p>
 
   <div class="grid">
     <section class="card" aria-labelledby="t1">
-      <h2 id="t1">Dados do aplicativo <a class="btn" href="https://appstore.rdstation.com/pt-BR/publisher/" target="_blank" rel="noopener">Criar aplicativo no RD <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+      <h2 id="t1">Dados do aplicativo <a class="btn" id="appLink" href="https://appstore.rdstation.com/pt-BR/publisher/" target="_blank" rel="noopener">Criar aplicativo no RD <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
       <form id="form" autocomplete="off" onsubmit="return false">
-        <label>Produto</label>
+        <label>Produto RD Station</label>
         <div class="seg" role="group" aria-label="Produto">
-          <button type="button" data-p="RD_MARKETING" aria-pressed="true">RD Station Marketing</button>
-          <button type="button" data-p="RD_CRM" aria-pressed="false">RD Station CRM</button>
+          <button type="button" data-p="RD_MARKETING" aria-pressed="true">Marketing</button>
+          <button type="button" data-p="RD_CRM" aria-pressed="false">CRM</button>
+          <button type="button" data-p="RD_CONVERSAS" aria-pressed="false">Conversas</button>
         </div>
+        <div id="oauthA">
 
         <label for="redirectUrl" style="margin-top:14px">Callback do n8n (OAuth Redirect URL)</label>
         <select id="instance">
@@ -152,10 +155,23 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
         <input id="redirectUrl" type="text" spellcheck="false" style="margin-top:8px" aria-label="OAuth Redirect URL">
         <p class="hint">Use o mesmo endereço no campo de callback do aplicativo no RD. Ele aparece na tela da credencial do n8n.</p>
 
+        </div>
         <label for="cliente">Nome do cliente</label>
         <input id="cliente" type="text" spellcheck="false" placeholder="Ex.: Danúbio Móveis">
-        <p class="hint">Usado só no nome da credencial criada direto no n8n: "RD Marketing - Cliente".</p>
+        <p class="hint" id="nomeHint">Usado só no nome da credencial criada direto no n8n: "RD Marketing - Cliente".</p>
 
+        <div id="convF" class="hide">
+        <label for="token">Token da API do RD Conversas</label>
+        <div class="pw">
+          <input id="token" type="password" spellcheck="false" autocomplete="off">
+          <button type="button" class="icon-btn" id="toggleToken" aria-label="Mostrar ou ocultar o token">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p class="hint">No RD Conversas: Apps e Integrações &gt; API. Pode colar com ou sem o "Bearer".</p>
+        </div>
+
+        <div id="oauthB">
         <label for="clientId">Client ID</label>
         <input id="clientId" type="text" spellcheck="false">
 
@@ -166,12 +182,19 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
+        </div>
         <div class="alerts" id="alerts" role="alert"></div>
       </form>
 
       <div class="steps">
         <h2>Passo a passo</h2>
-        <ol>
+        <ol id="stepsConv" class="hide">
+          <li>No <b>RD Conversas</b> do cliente, abra <b>Apps e Integrações &gt; API</b> e copie o token.</li>
+          <li>Cole o token aqui e informe o nome do cliente.</li>
+          <li>Clique em <b>Criar credencial no n8n</b>, ou crie no n8n uma credencial <b>Header Auth</b> com os valores ao lado.</li>
+          <li>Nos nós HTTP Request, use a base <b>https://api.tallos.com.br</b> com essa credencial.</li>
+        </ol>
+        <ol id="stepsOauth">
           <li>No <a href="https://appstore.rdstation.com/pt-BR/publisher/" target="_blank" rel="noopener">App Store do RD</a>, crie o aplicativo e coloque o <b>callback do n8n</b> como URL de callback.</li>
           <li>Copie o <b>Client ID</b> e o <b>Client Secret</b> e cole aqui.</li>
           <li>No n8n, crie uma credencial <b>OAuth2 API</b> e preencha campo a campo com os valores ao lado.</li>
@@ -185,7 +208,7 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
       <div id="results"></div>
       <div class="create">
         <h3>Criar direto no n8n da Autz</h3>
-        <p>Cria a credencial OAuth2 já preenchida. Depois é só abrir o link e clicar em Connect my account.</p>
+        <p id="createTxt">Cria a credencial OAuth2 já preenchida. Depois é só abrir o link e clicar em Connect my account.</p>
         <label for="chave">Chave de acesso</label>
         <div class="pw">
           <input id="chave" type="password" spellcheck="false" autocomplete="off">
@@ -196,7 +219,8 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
         <button type="button" class="btn primary" id="criar">Criar credencial no n8n</button>
         <div class="msg" id="msg" role="status"></div>
       </div>
-      <p class="note">Ignore SSL Issues e Allowed HTTP Request Domains são opções da credencial: deixe desmarcado e em "All". Elas entram no "Copiar tudo" como referência.</p>
+      <p class="note hide" id="noteConv">Credencial do tipo Header Auth. Não precisa de Connect: já funciona depois de criada.</p>
+      <p class="note" id="noteOauth">Ignore SSL Issues e Allowed HTTP Request Domains são opções da credencial: deixe desmarcado e em "All". Elas entram no "Copiar tudo" como referência.</p>
     </section>
   </div>
 
@@ -215,6 +239,7 @@ const FIELDS=[
   ["clientId","Client ID",1],["clientSecret","Client Secret",1],["scope","Scope",1],["authQueryParameters","Auth URI Query Parameters",1],
   ["authentication","Authentication",1],["tokenExpiredStatusCode","Token Expired Status Code",1],["ignoreSslIssues","Ignore SSL Issues",0],["allowedHttpRequestDomains","Allowed HTTP Request Domains",0]
 ];
+const FIELDS_CONV=[["credType","Tipo de credencial",1],["headerName","Name",1],["headerValue","Value",1]];
 const $=id=>document.getElementById(id);
 let platform="RD_MARKETING";
 const inst=$('instance'),cb=$('redirectUrl'),cid=$('clientId'),sec=$('clientSecret'),res=$('results'),alerts=$('alerts');
@@ -224,27 +249,40 @@ cb.value=saved;inst.value=saved===DEFAULT_REDIRECT?DEFAULT_REDIRECT:'custom';
 inst.addEventListener('change',()=>{if(inst.value!=='custom'){cb.value=inst.value}else{cb.value='https://';cb.focus()}update()});
 
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
-  platform=b.dataset.p;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()}));
+  if(platform===b.dataset.p)return;
+  platform=b.dataset.p;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  // troca de produto limpa as chaves para não misturar Marketing, CRM e Conversas
+  cid.value='';sec.value='';$('token').value='';sec.type='password';$('token').type='password';
+  alerts.classList.remove('show');alerts.innerHTML='';const m=$('msg');if(m){m.className='msg';m.innerHTML=''}
+  const conv=platform==='RD_CONVERSAS';
+  ['oauthA','oauthB','stepsOauth','noteOauth','appLink'].forEach(i=>$(i).classList.toggle('hide',conv));
+  ['convF','stepsConv','noteConv'].forEach(i=>$(i).classList.toggle('hide',!conv));
+  $('nomeHint').textContent='Usado só no nome da credencial criada direto no n8n: "'+({RD_MARKETING:'RD Marketing',RD_CRM:'RD CRM',RD_CONVERSAS:'RD Conversas'}[platform])+' - Cliente".';
+  $('createTxt').textContent=conv?'Cria a credencial Header Auth já com o token. Pronta para usar nos nós HTTP Request.':'Cria a credencial OAuth2 já preenchida. Depois é só abrir o link e clicar em Connect my account.';
+  update();if(typeof syncCriar==='function')syncCriar()}));
+$('toggleToken').addEventListener('click',()=>{const t=$('token');t.type=t.type==='password'?'text':'password'});
 
 $('toggleSecret').addEventListener('click',()=>{sec.type=sec.type==='password'?'text':'password'});
 
+function tok(){return $('token').value.trim().replace(/^Bearer\s+/i,'')}
 function config(){
+  if(platform==='RD_CONVERSAS'){const t=tok();return{credType:"Header Auth",headerName:"Authorization",headerValue:t?'Bearer '+t:''}}
   const p=PLATFORMS[platform],id=cid.value.trim(),u=cb.value.trim();
   return{oauthRedirectUrl:u,grantType:"Authorization Code",
     authorizationUrl:typeof p.authorizationUrl==='function'?(id?p.authorizationUrl(id,u):''):p.authorizationUrl,
     accessTokenUrl:p.accessTokenUrl,clientId:id,clientSecret:sec.value,scope:p.scope,authQueryParameters:p.authQueryParameters,
     authentication:p.authentication,tokenExpiredStatusCode:"401",ignoreSslIssues:"false",allowedHttpRequestDomains:"All"};
 }
-function errors(c){const e=[];if(!c.clientId)e.push("Informe o Client ID.");if(!c.clientSecret)e.push("Informe o Client Secret.");if(!/^https?:\/\/[^/]+\//i.test(c.oauthRedirectUrl))e.push("O callback do n8n precisa ser um endereço completo, começando com https://.");return e}
+function errors(c){const e=[];if(platform==='RD_CONVERSAS'){const t=tok();if(!t)e.push("Informe o token do RD Conversas.");else if(t.split('.').length!==3)e.push("O token parece incompleto. Copie de novo em Apps e Integrações > API.");return e}if(!c.clientId)e.push("Informe o Client ID.");if(!c.clientSecret)e.push("Informe o Client Secret.");if(!/^https?:\/\/[^/]+\//i.test(c.oauthRedirectUrl))e.push("O callback do n8n precisa ser um endereço completo, começando com https://.");return e}
 
 function render(c){
   res.innerHTML='';
-  FIELDS.forEach(([k,l,copy])=>{
+  (platform==='RD_CONVERSAS'?FIELDS_CONV:FIELDS).forEach(([k,l,copy])=>{
     const row=document.createElement('div');row.className='row';
     const box=document.createElement('div');
     const lb=document.createElement('div');lb.className='row-label';lb.textContent=l;
     const v=document.createElement('div');v.className='row-value'+(c[k]?'':' empty');
-    v.textContent=k==='clientSecret'&&c[k]?'•'.repeat(Math.min(c[k].length,24)):c[k];
+    v.textContent=(k==='clientSecret'||k==='headerValue')&&c[k]?(k==='headerValue'?'Bearer ':'')+'•'.repeat(Math.min(c[k].length,24)):c[k];
     box.append(lb,v);row.append(box);
     if(copy){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Copiar';b.dataset.label='Copiar';
       b.addEventListener('click',()=>{if(c[k])copy2(c[k],b)});row.append(b)}else row.append(document.createElement('span'));
@@ -265,8 +303,9 @@ function fallback(text,done){const a=document.createElement('textarea');a.value=
 
 $('copyAll').addEventListener('click',e=>{
   const c=config(),er=errors(c);showErr(er);if(er.length)return;
-  copy2(FIELDS.map(([k,l])=>l+":\n"+c[k]).join("\n\n"),e.currentTarget);
+  copy2((platform==='RD_CONVERSAS'?FIELDS_CONV:FIELDS).map(([k,l])=>l+":\n"+c[k]).join("\n\n"),e.currentTarget);
 });
+$('token').addEventListener('input',update);
 [cb,cid,sec].forEach(i=>i.addEventListener('input',()=>{if(i===cb)inst.value=cb.value.trim()===DEFAULT_REDIRECT?DEFAULT_REDIRECT:'custom';update()}));
 const WEBHOOK="https://webhook.autz.com.br/webhook/credenciais-rd-92bddd446d38";
 const KEY_STORE="autz-credenciais-rd-n8n:chave";
@@ -275,14 +314,14 @@ try{chave.value=localStorage.getItem(KEY_STORE)||''}catch(e){}
 $('toggleChave').addEventListener('click',()=>{chave.type=chave.type==='password'?'text':'password'});
 function setMsg(t,html){msg.className='msg '+t;msg.innerHTML=html}
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function syncCriar(){const autz=cb.value.trim()===DEFAULT_REDIRECT;criar.disabled=!autz;criar.title=autz?'':'Disponível só com o callback do n8n da Autz'}
+function syncCriar(){const autz=platform==='RD_CONVERSAS'||cb.value.trim()===DEFAULT_REDIRECT;criar.disabled=!autz;criar.title=autz?'':'Disponível só com o callback do n8n da Autz'}
 [cb,inst].forEach(i=>i.addEventListener('input',syncCriar));inst.addEventListener('change',syncCriar);
 criar.addEventListener('click',async()=>{
   const c=config(),er=errors(c);if(cli.value.trim().length<2)er.push("Informe o nome do cliente.");if(!chave.value.trim())er.push("Informe a chave de acesso.");
   showErr(er);if(er.length){setMsg('err','Confira os campos destacados no formulário.');return}
   criar.disabled=true;criar.textContent='Criando...';msg.className='msg';
   try{
-    const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chave:chave.value.trim(),produto:platform,cliente:cli.value.trim(),client_id:c.clientId,client_secret:c.clientSecret})});
+    const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chave:chave.value.trim(),produto:platform,cliente:cli.value.trim(),client_id:c.clientId||'',client_secret:c.clientSecret||'',token:platform==='RD_CONVERSAS'?tok():''})});
     let d={};try{d=await r.json()}catch(e){}
     if(r.ok&&d.ok){try{localStorage.setItem(KEY_STORE,chave.value.trim())}catch(e){}
       setMsg('ok','Credencial <b>'+esc(d.nome)+'</b> criada. <a href="'+esc(d.link)+'" target="_blank" rel="noopener">Abrir no n8n</a> e clicar em Connect my account.')}
