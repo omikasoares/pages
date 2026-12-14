@@ -156,6 +156,31 @@ footer p{font-size:13px;color:rgba(208,219,246,.72);max-width:780px;margin-botto
 .modal-box p{color:var(--soft);font-size:15px}
 .modal-box .btns{display:grid;gap:12px;margin-top:6px}
 
+
+/* hero produtos */
+.hero-prods{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.hero-prods ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px}
+.hero-prods a{font-family:var(--serif);font-size:clamp(22px,3vw,30px);text-decoration:none;color:#fff;transition:color .2s}
+.hero-prods a:hover{color:var(--accent)}
+.hero-prods small{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-left:4px;vertical-align:middle}
+/* portfolio */
+.prods{display:grid;gap:56px}
+.prod{display:grid;gap:26px;border-top:1px solid var(--line);padding-top:32px}
+.prod-ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111}
+.prod-ph img{width:100%;height:100%;object-fit:cover}
+.prod-body{display:grid;gap:14px;align-content:center}
+.prod-body h3{font-size:clamp(40px,7vw,64px);font-weight:300}
+.prod-lead{color:#fff;font-size:clamp(17px,2vw,20px);font-weight:300;max-width:560px}
+.prod-pts{list-style:none;display:grid;gap:0;border-top:1px solid rgba(140,146,207,.25);max-width:560px}
+.prod-pts li{padding:14px 0 14px 26px;border-bottom:1px solid rgba(140,146,207,.25);color:var(--soft);font-size:15px;position:relative}
+.prod-pts li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:1px;background:var(--accent)}
+.prod-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+@media (min-width:768px){
+  .prod{grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+  .prod:nth-child(even) .prod-ph{order:2}
+}
+@media (min-width:960px){.prods{gap:96px}.prod{gap:80px;padding-top:48px}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
@@ -208,9 +233,8 @@ footer p{font-size:13px;color:rgba(208,219,246,.72);max-width:780px;margin-botto
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Sinclair, início"><img src="img/sinclair-logo-branco.png" alt="Sinclair" width="171" height="16"></a>
     <ul>
+      <li><a href="#portfolio">Portfólio no Brasil</a></li>
       <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#injetaveis">Injetáveis e fios</a></li>
-      <li><a href="#tecnologias">Tecnologias</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn sm" href="#contato">Fale com a Sinclair</a>
@@ -218,9 +242,8 @@ footer p{font-size:13px;color:rgba(208,219,246,.72);max-width:780px;margin-botto
   </div>
 </header>
 <nav class="mobile-menu" id="mm" aria-label="Menu">
+  <a href="#portfolio">Portfólio no Brasil</a>
   <a href="#sobre">Sobre</a>
-  <a href="#injetaveis">Injetáveis e fios</a>
-  <a href="#tecnologias">Tecnologias</a>
   <a href="#contato">Contato</a>
   <a class="btn solid" href="#contato">Fale com a Sinclair</a>
 </nav>
@@ -234,13 +257,75 @@ footer p{font-size:13px;color:rgba(208,219,246,.72);max-width:780px;margin-botto
     <p class="lead rv">Décadas de ciência de polímeros, bioengenharia e pesquisa em energia para apoiar resultados estéticos duradouros. Agora com atendimento dedicado no Brasil.</p>
     <div class="ctas rv">
       <a class="btn solid" href="#contato">Falar com um consultor</a>
-      <a class="btn" href="#injetaveis">Conhecer o portfólio</a>
+      <a class="btn" href="#portfolio">Conhecer o portfólio</a>
     </div>
+    <nav class="hero-prods rv" aria-label="Produtos no Brasil">
+      <p class="label">No Brasil</p>
+      <ul>
+        <li><a href="#ellanse">Ellansé</a></li>
+        <li><a href="#perfectha">Perfectha</a></li>
+        <li><a href="#silhouette">Silhouette Soft</a></li>
+        <li><a href="#maili">MaiLi <small>em breve</small></a></li>
+      </ul>
+    </nav>
   </div>
 </section>
 <div class="wave" aria-hidden="true">
   <svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20 C 60 4, 120 4, 180 20 S 300 36, 360 20 S 480 4, 540 20 S 660 36, 720 20 S 840 4, 900 20 S 1020 36, 1080 20 S 1200 4, 1260 20 S 1380 36, 1440 20" fill="none" stroke="#8C92CF" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 </div>
+
+<!-- 5. Portfólio no Brasil -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Portfólio no Brasil</p>
+      <h2 class="rv">Um portfólio para as muitas dimensões da pele que envelhece.</h2>
+      <p class="lead rv">Bioestimulação, preenchimento com ácido hialurônico e fios de sustentação. Produtos com instruções de uso no Brasil, de aplicação exclusiva por profissionais de saúde.</p>
+    </div>
+    <div class="prods">
+      <article class="prod rv" id="ellanse">
+        <div class="prod-ph"><img src="img/ellanse.webp" alt="Retrato editorial de mulher madura" loading="lazy" width="900" height="1205"></div>
+        <div class="prod-body">
+          <p class="label">Injetável · Bioestimulador</p>
+          <h3>Ellansé</h3>
+          <p class="prod-lead">Tratamento bioestimulador à base de PCL (policaprolactona), desenvolvido para apoiar a resposta natural de colágeno do organismo ao longo do tempo.</p>
+          <ul class="prod-pts"><li>Gel carreador de CMC (carboximetilcelulose), que dá a correção visível logo após a aplicação.</li><li>Microesferas de PCL, que apoiam a formação de colágeno de forma gradual.</li><li>Aplicado somente por profissionais de saúde treinados.</li></ul>
+          <div class="prod-ctas"><a class="btn solid sm" href="#contato" data-interest="Ellansé">Falar sobre Ellansé</a><a class="btn sm" href="https://www.sinclair.com/brazil" target="_blank" rel="noopener">Instruções de uso</a></div>
+        </div>
+      </article>
+      <article class="prod rv" id="perfectha">
+        <div class="prod-ph"><img src="img/perfectha.webp" alt="Retrato editorial de mulher jovem" loading="lazy" width="900" height="504"></div>
+        <div class="prod-body">
+          <p class="label">Injetável · Ácido hialurônico</p>
+          <h3>Perfectha</h3>
+          <p class="prod-lead">Linha completa de preenchedores de ácido hialurônico para resultados naturais e expressivos em todo o rosto. Disponível também com lidocaína.</p>
+          <ul class="prod-pts"><li>Indicada para correção de rugas, contorno facial e reposição de volume.</li><li>Mesma concentração de ácido hialurônico (20 mg/ml) em toda a linha: o tamanho da partícula define a profundidade de aplicação.</li><li>Fabricada em Lyon, na França, com certificação ISO 13485.</li></ul>
+          <div class="prod-ctas"><a class="btn solid sm" href="#contato" data-interest="Perfectha">Falar sobre Perfectha</a><a class="btn sm" href="https://www.sinclair.com/brazil" target="_blank" rel="noopener">Instruções de uso</a></div>
+        </div>
+      </article>
+      <article class="prod rv" id="silhouette">
+        <div class="prod-ph"><img src="img/silhouette.webp" alt="Retrato editorial de mulher madura" loading="lazy" width="900" height="675"></div>
+        <div class="prod-body">
+          <p class="label">Fio · Sustentação</p>
+          <h3>Silhouette Soft</h3>
+          <p class="prod-lead">Fio biodegradável com cones bidirecionais, que reposiciona volumes na hora, com resultado de aparência natural e duradouro.</p>
+          <ul class="prod-pts"><li>Procedimento de consultório, de 30 a 60 minutos, com anestesia local.</li><li>Os cones são moldados no próprio fio, sem cortes, o que preserva a resistência da sutura.</li><li>Usado em cerca de 310 mil procedimentos, em mais de 70 países.</li></ul>
+          <div class="prod-ctas"><a class="btn solid sm" href="#contato" data-interest="Silhouette Soft">Falar sobre Silhouette Soft</a><a class="btn sm" href="https://www.sinclair.com/brazil" target="_blank" rel="noopener">Instruções de uso</a></div>
+        </div>
+      </article>
+      <article class="prod rv" id="maili">
+        <div class="prod-ph"><img src="img/maili.webp" alt="Retrato editorial em preto e branco" loading="lazy" width="900" height="1200"><span class="badge">Em breve no Brasil</span></div>
+        <div class="prod-body">
+          <p class="label">Injetável · Ácido hialurônico</p>
+          <h3>MaiLi</h3>
+          <p class="prod-lead">Portfólio de quatro preenchedores avançados de ácido hialurônico, que dão ao médico controle preciso sobre projeção e definição.</p>
+          <ul class="prod-pts"><li>Tecnologia OxiFree, que remove o oxigênio reativo durante a fabricação e protege as cadeias longas de ácido hialurônico.</li><li>Gel elástico, que se comprime sob pressão e se recupera, acompanhando a expressão do rosto.</li></ul>
+          <div class="prod-ctas"><a class="btn solid sm" href="#contato" data-interest="MaiLi">Falar sobre MaiLi</a><a class="btn sm" href="https://www.sinclair.com/brazil" target="_blank" rel="noopener">Instruções de uso</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- 3. Números -->
 <section id="numeros">
@@ -280,42 +365,6 @@ footer p{font-size:13px;color:rgba(208,219,246,.72);max-width:780px;margin-botto
     </div>
     <p class="signature rv"><span>Precisão</span><b aria-hidden="true">·</b><span>Personalização</span><b aria-hidden="true">·</b><span>Performance</span></p>
     <p class="fineprint">"Envelhecimento saudável" é o propósito corporativo e o posicionamento da Sinclair. Não descreve efeito terapêutico, resultado clínico ou desempenho de um produto específico.</p>
-  </div>
-</section>
-
-<!-- 5. Injetáveis e fios -->
-<section id="injetaveis">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label rv">Injetáveis e fios</p>
-      <h2 class="rv">Um portfólio para as muitas dimensões da pele que envelhece.</h2>
-    </div>
-    <div class="cards inj">
-      <article class="card rv"><div class="ph"><img src="img/ellanse.webp" alt="Retrato editorial de mulher madura" loading="lazy" width="900" height="1205"></div><div class="body"><p class="label">Injetável</p><h3>Ellansé</h3><p>Tratamento bioestimulador à base de PCL (policaprolactona), desenvolvido para apoiar a resposta natural de colágeno do organismo ao longo do tempo.</p><a class="btn sm" href="#contato" data-interest="Ellansé">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/perfectha.webp" alt="Retrato editorial de mulher jovem" loading="lazy" width="900" height="504"></div><div class="body"><p class="label">Injetável</p><h3>Perfectha</h3><p>Linha completa de preenchedores de ácido hialurônico para resultados naturais e expressivos em todo o rosto. Disponível também com lidocaína.</p><a class="btn sm" href="#contato" data-interest="Perfectha">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/silhouette.webp" alt="Retrato editorial de mulher madura" loading="lazy" width="900" height="675"></div><div class="body"><p class="label">Fio</p><h3>Silhouette Soft</h3><p>Fio biodegradável com cones bidirecionais, que reposiciona volumes na hora, com resultado de aparência natural e duradouro.</p><a class="btn sm" href="#contato" data-interest="Silhouette Soft">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/maili.webp" alt="Retrato editorial em preto e branco" loading="lazy" width="900" height="1200"><span class="badge">Em breve no Brasil</span></div><div class="body"><p class="label">Injetável</p><h3>MaiLi</h3><p>Portfólio de quatro preenchedores avançados de ácido hialurônico, que dão ao médico controle preciso sobre projeção e definição.</p><a class="btn sm" href="#contato" data-interest="MaiLi">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/lanluma.webp" alt="Retrato editorial" loading="lazy" width="900" height="1200"></div><div class="body"><p class="label">Injetável</p><h3>Lanluma</h3><p>Injetável de ácido poli-L-lático que restaura volume e melhora a flacidez da pele, com resultados que aparecem de forma gradual.</p><a class="btn sm" href="#contato" data-interest="Lanluma">Saiba mais</a></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Tecnologias baseadas em energia -->
-<section class="energy" id="tecnologias">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label rv">Tecnologias baseadas em energia</p>
-      <h2 class="rv">Energia com precisão, do rosto ao corpo.</h2>
-    </div>
-    <div class="cards en">
-      <article class="card rv"><div class="ph"><img src="img/cooltech.webp" alt="" loading="lazy"></div><div class="body"><h3>Cooltech</h3><p>Redução não invasiva de gordura subcutânea localizada por criolipólise controlada.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/primelase.webp" alt="" loading="lazy"></div><div class="body"><h3>Primelase</h3><p>Laser de diodo de alta potência, desenvolvido para uma grande variedade de tipos de pele.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/vseries.webp" alt="" loading="lazy"></div><div class="body"><h3>V-Series</h3><p>Plataforma versátil de energia para várias indicações estéticas no rosto e no corpo.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/reaction.webp" alt="" loading="lazy"></div><div class="body"><h3>Reaction</h3><p>Tecnologia de radiofrequência para contorno corporal e firmeza da pele.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/enerjet.webp" alt="" loading="lazy"></div><div class="body"><h3>EnerJet</h3><p>Sistema de injeção sem agulha que leva ativos terapêuticos à pele por um jato de fluido em alta velocidade.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/elysion.webp" alt="" loading="lazy"></div><div class="body"><h3>Elysion Pro</h3><p>Plataforma de laser de diodo para depilação eficiente.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-      <article class="card rv"><div class="ph"><img src="img/sculpt.webp" alt="" loading="lazy"></div><div class="body"><h3>Sculpt&amp;Shape</h3><p>Modelagem corporal e firmeza da pele em uma única plataforma.</p><a class="btn sm" href="#contato" data-interest="Tecnologias baseadas em energia">Saiba mais</a></div></article>
-    </div>
   </div>
 </section>
 
@@ -435,7 +484,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* Listas do formulário */
 const UFS=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const est=document.getElementById('estado');UFS.forEach(u=>est.add(new Option(u,u)));
-const INTERESSES=["Ellansé","Perfectha","Silhouette Soft","MaiLi","Lanluma","Tecnologias baseadas em energia","Ainda não sei"];
+const INTERESSES=["Ellansé","Perfectha","Perfectha com lidocaína","Silhouette Soft","MaiLi","Ainda não sei"];
 const chips=document.getElementById('chips');
 INTERESSES.forEach(v=>{const l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" name="interesse"><span></span>';l.querySelector('input').value=v;l.querySelector('span').textContent=v;chips.appendChild(l)});
 
