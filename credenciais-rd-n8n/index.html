@@ -142,8 +142,8 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
         <label>Produto RD Station</label>
         <div class="seg" role="group" aria-label="Produto">
           <button type="button" data-p="RD_MARKETING" aria-pressed="true">Marketing</button>
-          <button type="button" data-p="RD_CRM" aria-pressed="false">CRM</button>
-          <button type="button" data-p="RD_CONVERSAS" aria-pressed="false">Conversas</button>
+          <button type="button" data-p="RD_CRM" aria-pressed="false">Vendas</button>
+          <button type="button" data-p="RD_CONVERSAS" aria-pressed="false">Atendimento</button>
         </div>
         <div id="oauthA">
 
@@ -161,14 +161,14 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
         <p class="hint" id="nomeHint">Usado só no nome da credencial criada direto no n8n: "RD Marketing - Cliente".</p>
 
         <div id="convF" class="hide">
-        <label for="token">Token da API do RD Conversas</label>
+        <label for="token">Token da API do RD Atendimento</label>
         <div class="pw">
           <input id="token" type="password" spellcheck="false" autocomplete="off">
           <button type="button" class="icon-btn" id="toggleToken" aria-label="Mostrar ou ocultar o token">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
-        <p class="hint">No RD Conversas: Apps e Integrações &gt; API. Pode colar com ou sem o "Bearer".</p>
+        <p class="hint">No RD Atendimento: Apps e Integrações &gt; API. Pode colar com ou sem o "Bearer".</p>
         </div>
 
         <div id="oauthB">
@@ -189,7 +189,7 @@ header{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdro
       <div class="steps">
         <h2>Passo a passo</h2>
         <ol id="stepsConv" class="hide">
-          <li>No <b>RD Conversas</b> do cliente, abra <b>Apps e Integrações &gt; API</b> e copie o token.</li>
+          <li>No <b>RD Atendimento</b> do cliente, abra <b>Apps e Integrações &gt; API</b> e copie o token.</li>
           <li>Cole o token aqui e informe o nome do cliente.</li>
           <li>Clique em <b>Criar credencial no n8n</b>, ou crie no n8n uma credencial <b>Header Auth</b> com os valores ao lado.</li>
           <li>Nos nós HTTP Request, use a base <b>https://api.tallos.com.br</b> com essa credencial.</li>
@@ -257,7 +257,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
   const conv=platform==='RD_CONVERSAS';
   ['oauthA','oauthB','stepsOauth','noteOauth','appLink'].forEach(i=>$(i).classList.toggle('hide',conv));
   ['convF','stepsConv','noteConv'].forEach(i=>$(i).classList.toggle('hide',!conv));
-  $('nomeHint').textContent='Usado só no nome da credencial criada direto no n8n: "'+({RD_MARKETING:'RD Marketing',RD_CRM:'RD CRM',RD_CONVERSAS:'RD Conversas'}[platform])+' - Cliente".';
+  $('nomeHint').textContent='Usado só no nome da credencial criada direto no n8n: "'+({RD_MARKETING:'RD Marketing',RD_CRM:'RD Vendas',RD_CONVERSAS:'RD Atendimento'}[platform])+' - Cliente".';
   $('createTxt').textContent=conv?'Cria a credencial Header Auth já com o token. Pronta para usar nos nós HTTP Request.':'Cria a credencial OAuth2 já preenchida. Depois é só abrir o link e clicar em Connect my account.';
   update();if(typeof syncCriar==='function')syncCriar()}));
 $('toggleToken').addEventListener('click',()=>{const t=$('token');t.type=t.type==='password'?'text':'password'});
@@ -273,7 +273,7 @@ function config(){
     accessTokenUrl:p.accessTokenUrl,clientId:id,clientSecret:sec.value,scope:p.scope,authQueryParameters:p.authQueryParameters,
     authentication:p.authentication,tokenExpiredStatusCode:"401",ignoreSslIssues:"false",allowedHttpRequestDomains:"All"};
 }
-function errors(c){const e=[];if(platform==='RD_CONVERSAS'){const t=tok();if(!t)e.push("Informe o token do RD Conversas.");else if(t.split('.').length!==3)e.push("O token parece incompleto. Copie de novo em Apps e Integrações > API.");return e}if(!c.clientId)e.push("Informe o Client ID.");if(!c.clientSecret)e.push("Informe o Client Secret.");if(!/^https?:\/\/[^/]+\//i.test(c.oauthRedirectUrl))e.push("O callback do n8n precisa ser um endereço completo, começando com https://.");return e}
+function errors(c){const e=[];if(platform==='RD_CONVERSAS'){const t=tok();if(!t)e.push("Informe o token do RD Atendimento.");else if(t.split('.').length!==3)e.push("O token parece incompleto. Copie de novo em Apps e Integrações > API.");return e}if(!c.clientId)e.push("Informe o Client ID.");if(!c.clientSecret)e.push("Informe o Client Secret.");if(!/^https?:\/\/[^/]+\//i.test(c.oauthRedirectUrl))e.push("O callback do n8n precisa ser um endereço completo, começando com https://.");return e}
 
 function render(c){
   res.innerHTML='';
