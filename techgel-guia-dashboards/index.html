@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AUTZ · Techgel · Guia dos dashboards</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card.red{border-color:rgba(232,89,60,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.card.ok ul.lista li::before{content:"✓"; color:var(--green);}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+/* feixes de luz correndo nas linhas da grade */
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.card.red{box-shadow:inset 0 2px 0 var(--red);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.pulso{animation:respira 2.4s ease-in-out infinite;}
+@keyframes respira{0%,100%{box-shadow:0 0 0 0 rgba(233,255,74,.0)} 50%{box-shadow:0 0 0 8px rgba(233,255,74,.10)}}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+/* preço */
+.preco-box{display:inline-flex; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 32px; box-shadow:0 0 50px -18px rgba(233,255,74,.45); margin-bottom:20px;}
+.preco-box .rotulo{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray);}
+.preco-box .valor{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(40px,6vw,64px); font-weight:800; color:var(--lime); letter-spacing:-.02em; line-height:1; margin:2px 0;}
+.preco-box p{font-size:14px; color:var(--gray); max-width:56ch;}
+/* contato */
+.contato-box{display:inline-flex; flex-direction:column; gap:10px; background:var(--surface); border:2px solid var(--lime); border-radius:16px; padding:24px 30px; margin-top:12px;}
+.contato-box .linha{font-size:14.5px; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:8px;}
+.contato-box .linha strong{color:var(--white); font-weight:600;}
+.contato-box a{text-decoration:underline; font-weight:600;}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+  .preco-box{padding:20px 24px;}
+}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais,#feixes{display:none;}
+}
+/* funil gás verde */
+.funil{display:grid; grid-template-columns:repeat(8,1fr); gap:0; position:relative; margin:6px 0 18px;}
+.funil::before{content:""; position:absolute; left:6%; right:6%; top:23px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.funil .etp{padding:0 6px;}
+.funil .etp .bola{width:48px; height:48px; font-size:17px; margin-bottom:10px;}
+.funil .etp h3{font-size:13px; line-height:1.3;}
+.funil .etp p{font-size:11.5px;}
+.funil .etp.fim .bola{background:var(--lime); color:var(--bg2);}
+.linha-tempo{margin-top:6px;}
+.linha-tempo .faixa{display:flex; height:30px; border-radius:8px; overflow:hidden; border:1px solid var(--border-white);}
+.linha-tempo .seg{display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--bg2); background:var(--lime2); border-right:1px solid var(--bg2); transform-origin:left; animation:cresce .9s cubic-bezier(.2,.7,.2,1) both; white-space:nowrap; overflow:hidden;}
+.linha-tempo .seg.b{background:rgba(233,255,74,.55);}
+.linha-tempo .seg.c{background:rgba(233,255,74,.3); color:var(--white);}
+.linha-tempo .meses{display:flex; justify-content:space-between; font-size:11px; color:var(--gray); margin-top:6px;}
+.tab-etapas td{font-size:13.5px;}
+.tab-etapas td.l{white-space:normal; min-width:150px;}
+.tab-etapas td.p{white-space:nowrap; color:var(--lime); font-weight:700;}
+.cad{position:relative; display:grid; gap:10px; margin:4px 0 14px;}
+.cad.c9{grid-template-columns:repeat(9,1fr);}
+.cad.c4{grid-template-columns:repeat(4,1fr);}
+.cad.c5{grid-template-columns:repeat(5,1fr);}
+.cad::before{content:""; position:absolute; left:4%; right:4%; top:19px; height:2px; background:rgba(233,255,74,.35); transform-origin:left; animation:cresce 1.4s .2s cubic-bezier(.2,.7,.2,1) both;}
+.toque{text-align:center; position:relative; min-width:0;}
+.toque .ic{width:40px; height:40px; margin:0 auto 8px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--bg); border:1px solid rgba(233,255,74,.45); color:var(--lime); position:relative; z-index:1;}
+.toque .ic svg{width:18px; height:18px;}
+.toque .d{font-size:11px; font-weight:800; color:var(--lime); letter-spacing:.06em;}
+.toque b{display:block; font-size:12.5px; margin:2px 0 3px;}
+.toque small{display:block; font-size:11.5px; color:var(--gray); line-height:1.4;}
+.toque.fim .ic{background:var(--lime); color:var(--bg2);}
+.slide.ativo .toque{animation:entra .5s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .toque:nth-child(2){animation-delay:.1s} .slide.ativo .toque:nth-child(3){animation-delay:.2s} .slide.ativo .toque:nth-child(4){animation-delay:.3s} .slide.ativo .toque:nth-child(5){animation-delay:.4s} .slide.ativo .toque:nth-child(6){animation-delay:.5s} .slide.ativo .toque:nth-child(7){animation-delay:.6s} .slide.ativo .toque:nth-child(8){animation-delay:.7s} .slide.ativo .toque:nth-child(9){animation-delay:.8s}
+.legenda{display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--gray); margin-bottom:12px;}
+.legenda span{display:inline-flex; align-items:center; gap:6px;}
+.legenda svg{width:14px; height:14px; color:var(--lime);}
+.tarefa{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--border-white);}
+.tarefa:last-child{border-bottom:none;}
+.tarefa .ic{flex:none; width:28px; height:28px; border-radius:8px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center;}
+.tarefa .ic svg{width:15px; height:15px;}
+.tarefa b{color:var(--white); font-weight:600;}
+.tarefa .q{color:var(--lime2); font-weight:700; font-size:12px; margin-right:4px;}
+.tarefa span.t{color:var(--gray);}
+.campo{display:flex; justify-content:space-between; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--border-white); font-size:13.5px;}
+.campo:last-child{border-bottom:none;}
+.campo b{font-weight:600;}
+.campo small{color:var(--gray); font-size:12px; text-align:right;}
+.opcao{display:flex; flex-direction:column; gap:6px;}
+.decisao{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:stretch;}
+@media (min-width:761px) and (max-height:820px){
+  .funil .etp .bola{width:42px; height:42px; font-size:15px;} .funil::before{top:20px;}
+  .cad::before{top:17px;} .toque .ic{width:36px; height:36px;}
+  .tab-etapas td{padding-top:8px; padding-bottom:8px; font-size:13px;}
+}
+@media (max-width:1100px){ .cad.c9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .cad.c9::before{display:none;} }
+@media (max-width:760px){
+  .funil{grid-template-columns:1fr 1fr; row-gap:18px;} .funil::before{display:none;}
+  .cad.c9,.cad.c5,.cad.c4{grid-template-columns:1fr 1fr; row-gap:16px;} .cad::before{display:none;}
+  .decisao{grid-template-columns:1fr;}
+  .linha-tempo .seg{font-size:0;}
+  .tab-etapas td.l{min-width:0;}
+}
+
+/* oximag */
+.pill.blue{background:rgba(127,212,255,.12); color:#7fd4ff;}
+.funil.f9{grid-template-columns:repeat(9,1fr);}
+.funil .etp .quem{font-size:9.5px; padding:2px 7px;}
+.card.red ul.lista.evite li::before{content:"✕"; color:var(--red);}
+.tab-etapas td[rowspan]{vertical-align:middle;}
+@media (max-width:1100px){ .funil.f9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .funil.f9::before{display:none;} }
+@media (max-width:760px){ .funil.f9{grid-template-columns:1fr 1fr;} }
+
+.card.voce{border-color:rgba(120,170,255,.45);}
+.nota.atencao{margin-top:16px;border-left:3px solid #E9FF4A;padding-left:12px;}
+.duas-colunas .lista li{margin-bottom:6px;}
+
+/* guia dashboards */
+.pill.cinza{background:rgba(255,255,255,.08);color:var(--gray);}
+.pill.roxo{background:rgba(233,255,74,.12);color:var(--lime);}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.chips span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--border-white);color:var(--white);opacity:.9;}
+.card .tipo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);}
+.card .linha{font-size:13.5px;margin-top:8px;color:var(--white);opacity:.92;}
+.card .linha b{color:var(--lime2);font-weight:600;}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:rgba(233,255,74,.08);border:1px solid rgba(233,255,74,.25);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--white);}
+.funil.f5{grid-template-columns:repeat(5,1fr);}
+@media (max-width:760px){.funil.f5{grid-template-columns:1fr 1fr;row-gap:18px}.funil.f5::before{display:none}.tab-etapas .pill{white-space:normal}}
+.pergunta{font-size:15px;font-style:italic;color:var(--white);opacity:.9;margin-top:6px;}
+
+/* techgel: prints */
+.shot{margin:2px 0 16px; background:#fff; border-radius:12px; padding:12px; box-shadow:0 18px 40px -20px rgba(0,0,0,.8); display:flex; flex-direction:column; gap:10px;}
+.shot img{display:block; width:100%; height:auto; max-height:46vh; object-fit:contain;}
+.shot.duplo img{max-height:23vh;}
+.oq{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+.oq.c3{grid-template-columns:1fr 1fr 1fr;}
+.oq > div{border-left:3px solid var(--lime); padding-left:12px;}
+.oq > div.alerta{border-left-color:var(--amber);}
+.oq b{display:block; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); margin-bottom:4px;}
+.oq .alerta b{color:var(--amber);}
+.oq p{font-size:13.5px; color:rgba(255,255,255,.88);}
+.secao .titulo.grande{font-size:42px; line-height:1.1; margin:6px 0 14px;}
+.pill.red{background:rgba(232,89,60,.15); color:var(--red);}
+.card .n{font-size:12px;}
+@media (max-width:760px){ .oq,.oq.c3{grid-template-columns:1fr;} .secao .titulo.grande{font-size:30px;} }
+@media print{ .shot img{max-height:none;} }
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+
+<section class="slide capa" data-titulo="Capa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <div class="capa-grid">
+      <div>
+        <p class="label">Dashboards Personalizados no RD Station CRM</p>
+        <h1 class="titulo">Os dashboards da Techgel,<br><em>número por número.</em></h1>
+        <p class="lede">Gestão do dia a dia e saúde do funil (4S). Gráfico por gráfico: <strong>o que cada número mostra</strong>, de onde o dado vem no RD, <strong>qual data serve de referência</strong> e como ler. No fim, o que ainda não está disponível e o que precisa ser decidido.</p>
+        <div class="meta"><span>Cliente: <strong>Techgel</strong></span><span>Para: <strong>gestão comercial e vendedores</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Versão: <strong>dezembro de 2026</strong></span></div>
+        <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+      </div>
+      <div class="capa-vis" aria-hidden="true">
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg></span><div><b>2 dashboards</b><small>Dia a dia · Saúde do funil (4S)</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><div><b>Dados até ontem</b><small>atualização D-1, não é tempo real</small></div></div>
+        <div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><div><b>Tudo vai para o Excel</b><small>cada gráfico exporta com os filtros aplicados</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O pedido">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">O pedido</p>
+    <h2 class="titulo">Quatro necessidades para a gestão diária<br><em>e a revisão de forecast.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="n">1</div><h3>Cotações novas por dia</h3><p>Valor e quantidade, separando Funil de Equipamentos e Funil de Recorrentes, por vendedor e geral.</p></div>
+      <div class="card lime"><div class="n">2</div><h3>Vendas por dia</h3><p>Valor vendido em equipamentos e em recorrentes, por vendedor e geral.</p></div>
+      <div class="card lime"><div class="n">3</div><h3>Saúde do funil (4S)</h3><p>Size, Shape, Speed e Success, nos moldes dos exemplos enviados.</p></div>
+      <div class="card amb"><div class="n">4</div><h3>Meta x realizado diário</h3><p>Por vendedor e da empresa. Depende da meta por vendedor, que ainda não está no RD (veja o fim do guia).</p></div>
+    </div>
+    <p class="nota">Itens 1 e 2 estão no dashboard <strong>Dia a dia</strong>. Item 3 está no dashboard <strong>Saúde do funil (4S)</strong>.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Antes de começar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Antes de começar</p>
+    <h2 class="titulo">Onde ficam, quando atualizam<br><em>e quem consegue ver.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><h3>Onde ficam</h3><p>No RD Station CRM, em <strong>Analisar › Dashboards Personalizados</strong>: <strong>TECHGEL | Dia a dia</strong> e <strong>TECHGEL | Saúde do funil (4S)</strong>. Leem as negociações, empresas e contatos do próprio RD.</p></div>
+      <div class="card"><h3>Atualização D-1</h3><p>Os números vão até o <strong>dia anterior</strong>. Uma venda marcada hoje aparece amanhã. Não é um painel em tempo real.</p></div>
+      <div class="card"><h3>Quem vê</h3><p>Quem criou e quem recebe o compartilhamento (botão <strong>Compartilhar</strong>). O usuário precisa de visibilidade geral de negociações, empresas e contatos.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><h3>Período padrão</h3><p><strong>Dia a dia:</strong> este mês. <strong>Saúde do funil:</strong> últimos 12 meses. Dá para trocar no filtro do topo.</p></div>
+      <div class="card"><h3>Rotina sugerida</h3><p><strong>Dia a dia</strong> todo dia. <strong>Saúde do funil</strong> na revisão semanal de forecast.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Funis e valores">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dois conceitos que aparecem em todo o guia</p>
+    <h2 class="titulo">Os dois funis<br><em>e o valor somado.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><h3>Equipamentos e Recorrentes</h3><p>Os gráficos separam os dois funis pela cor:</p><div class="chips"><span><b style="color:#38b2e0">■</b> Funil de Equipamentos (azul)</span><span><b style="color:#3cc48a">■</b> Funil de Recorrentes (verde)</span></div><p class="linha">Pós-venda e Upsell ficam fora dos gráficos. Para ver um funil só, use o filtro <b>Funil</b> no topo.</p></div>
+      <div class="card"><h3>Valor único + recorrente</h3><p>O RD separa o valor da negociação em <strong>único</strong> e <strong>recorrente</strong>. Nos dashboards da Techgel os valores em R$ <strong>somam os dois</strong>. O valor vem dos produtos lançados na negociação: negociação sem produto entra com R$ 0.</p></div>
+    </div>
+    <p class="nota atencao"><strong>Números na tela:</strong> o RD mostra os valores no formato americano. 356,820.00 é R$ 356.820,00.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Probabilidade das etapas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Funil ponderado</p>
+    <h2 class="titulo">Cada etapa tem uma probabilidade.<br><em>É ela que pondera o forecast.</em></h2>
+    <table class="tab-etapas"><tr><th>Funil de Equipamentos</th><th>Prob.</th><th>Funil de Recorrentes</th><th>Prob.</th></tr>
+      <tr><td class="l">S0 Prospecção</td><td class="p">0%</td><td class="l">S0 Prospecção</td><td class="p">0%</td></tr>
+      <tr><td class="l">S1 Oportunidade Qualificada</td><td class="p">10%</td><td class="l">S1 Qualificação da Oportunidade</td><td class="p">10%</td></tr>
+      <tr><td class="l">S2 Necessidades Identificadas &amp; Aceitas</td><td class="p">30%</td><td class="l">S2 Solução Apresentada e Aceita</td><td class="p">50%</td></tr>
+      <tr><td class="l">S3 Valor / Solução Apresentada &amp; Aceita</td><td class="p">50%</td><td class="l">S3 Fechamento Negociação / Compromisso</td><td class="p">90%</td></tr>
+      <tr><td class="l">S4 Preço / Orçamento Específico Confirmado</td><td class="p">70%</td><td class="l">S4 Implantação e Faturamento</td><td class="p">100%</td></tr>
+      <tr><td class="l">S5 Comprometimento do Cliente</td><td class="p">90%</td><td></td><td></td></tr>
+      <tr><td class="l">S6 Pedido Confirmado</td><td class="p">100%</td><td></td><td></td></tr>
+    </table>
+    <div class="formula">Funil ponderado = soma de (valor da negociação × probabilidade da etapa)</div>
+    <p class="nota">A probabilidade já está no nome de cada etapa no RD. Negociação em S0 conta 0% no ponderado, qualquer que seja o valor.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Filtros">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Filtros</p>
+    <h2 class="titulo">Os filtros do topo<br><em>valem para o dashboard inteiro.</em></h2>
+    <table class="tab-etapas"><tr><th>Filtro</th><th>O que filtra</th><th>Origem no RD</th></tr>
+      <tr><td class="l">Intervalo de datas</td><td>Período de análise. Cada gráfico aplica o período à data indicada nele</td><td>Datas de criação, fechamento ou previsão</td></tr>
+      <tr><td class="l">Funil</td><td>Funil de Equipamentos, Funil de Recorrentes ou os dois</td><td>Funil da negociação</td></tr>
+      <tr><td class="l">Vendedor</td><td>Dono da negociação. Sem seleção, mostra a equipe toda</td><td>Campo Responsável da negociação</td></tr>
+      <tr><td class="l">Etapa</td><td>Etapa atual da negociação no funil</td><td>Etapa atual no funil</td></tr>
+      <tr><td class="l">Fonte</td><td>Canal ou origem de entrada da negociação</td><td>Campo Fonte da negociação</td></tr>
+      <tr><td class="l">Segmento</td><td>Segmento da empresa vinculada à negociação</td><td>Campo Segmento da empresa</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Qual data cada gráfico usa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Filtros e datas</p>
+    <h2 class="titulo">Mudou o período?<br><em>Cada gráfico olha uma data.</em></h2>
+    <table class="tab-etapas"><tr><th>Data de referência</th><th>Significado</th><th>Usada em</th></tr>
+      <tr><td class="l"><span class="pill roxo">Data de criação</span></td><td>Dia em que a negociação foi criada no RD</td><td>Cotações novas, entrada no funil, idade dos negócios</td></tr>
+      <tr><td class="l"><span class="pill roxo">Data de fechamento</span></td><td>Dia em que a negociação foi marcada como vendida ou perdida</td><td>Vendas, perdas, taxa de ganho, ciclo médio, saída do funil</td></tr>
+      <tr><td class="l"><span class="pill roxo">Previsão de fechamento</span></td><td>Data prevista preenchida na negociação</td><td>Valor em aberto por mês previsto, faixas de 30, 60 e 90 dias (Shape)</td></tr>
+      <tr><td class="l"><span class="pill cinza">Não usa o período</span></td><td>Mostra a situação atual, qualquer que seja o filtro</td><td>Funil em aberto, funil ponderado, negócios em aberto</td></tr>
+    </table>
+    <p class="nota atencao"><strong>Exemplo:</strong> com o período em Este mês, "Negociações vendidas" conta o que foi fechado como vendido neste mês, mesmo que a negociação tenha sido criada meses atrás. Já "Novas negociações" conta o que foi criado neste mês.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Exportar e agendar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Exportar e agendar</p>
+    <h2 class="titulo">Todo gráfico vira planilha<br><em>com os filtros já aplicados.</em></h2>
+    <div class="fluxo">
+      <div class="passo"><div class="t">1. Abra o menu</div><p>Passe o mouse sobre o gráfico ou a tabela e clique no botão ⋯ acima dele.</p></div><span class="seta">›</span>
+      <div class="passo"><div class="t">2. Exporte</div><p>Escolha Exportar para XLSX ou CSV. Sai com os filtros do topo aplicados.</p></div><span class="seta">›</span>
+      <div class="passo"><div class="t">3. Agende</div><p>Para receber por e-mail com frequência, use Agendar exportação no mesmo menu.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card"><h3>Dashboard inteiro</h3><p>No ⋯ do canto superior direito: <strong>Exportar para PDF</strong> ou <strong>Agendar envio por e-mail</strong>.</p></div>
+      <div class="card lime"><h3>Cruzar com outras bases</h3><p>Use as listagens: elas trazem o <strong>ID da negociação</strong>, que é único no RD, além do nome da negociação, funil, etapa e vendedor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide secao" data-titulo="Dashboard 1: Dia a dia">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dashboard 1</p>
+    <h2 class="titulo grande">TECHGEL | Dia a dia<br><em>cotações e vendas, dia a dia.</em></h2>
+    <p class="lede">Itens 1 e 2 do pedido: cotações novas e vendas por dia, separando Equipamentos e Recorrentes, por vendedor e total. Período padrão: <strong>este mês</strong>.</p>
+    <div class="chips"><span>Resultado do período</span><span>Cotações novas por dia</span><span>Cotações por vendedor</span><span>Vendas por dia</span><span>Vendas por vendedor</span><span>Listagens</span></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Resultado do período">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dia a dia · Resultado do período</p>
+    <h2 class="titulo">O mês em quatro números,<br><em>contra o mês anterior.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Novas negociações</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> quantas negociações foram criadas no período, nos dois funis</p><p class="linha"><b>Como ler:</b> é a contagem de cotações novas do item 1</p></div>
+      <div class="card"><div class="card-head"><h3>Valor das novas</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> soma do valor (único + recorrente) das negociações criadas no período</p><p class="linha"><b>Atenção:</b> negociação criada sem produto soma zero</p></div>
+      <div class="card"><div class="card-head"><h3>Negociações vendidas</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> quantidade de negociações marcadas como vendidas no período</p><p class="linha"><b>Origem:</b> métrica nativa do RD</p></div>
+      <div class="card lime"><div class="card-head"><h3>Valor vendido</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> soma do valor (único + recorrente) das negociações vendidas no período</p><p class="linha"><b>Como ler:</b> é o acumulado de vendas do mês, com o período em Este mês</p></div>
+    </div>
+    <p class="nota">Embaixo de cada número: a variação e o valor do período anterior de mesmo tamanho (este mês contra o mês passado). A seta verde ou vermelha é só o padrão visual do RD para subiu ou caiu.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Resultado do período na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Este mês</p>
+    <h2 class="titulo">Resultado do período <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/d1-resultado.jpg" alt="Indicadores do resultado do período no dashboard Dia a dia"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>Novas negociações e seu valor; negociações vendidas e o valor vendido.</p></div><div><b>O que cruza</b><p>Novas pela data de criação; vendas pela data de fechamento. Todos os filtros do topo.</p></div><div class="alerta"><b>Leitura atual</b><p>As novas de dezembro somam menos em R$ que as de novembro porque quase todas entram com valor zerado.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Cotações novas por dia">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dia a dia · Item 1</p>
+    <h2 class="titulo">Cotações novas por dia,<br><em>em quantidade e em R$.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Negociações criadas por dia</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Gráfico de colunas empilhadas</span><p class="linha"><b>Mostra:</b> uma coluna por dia com a quantidade de negociações criadas, dividida por funil</p><p class="linha"><b>Como ler:</b> o número em cima é o total do dia; dentro da coluna, quanto foi de cada funil</p></div>
+      <div class="card"><div class="card-head"><h3>Valor negociado por dia</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Gráfico de colunas empilhadas</span><p class="linha"><b>Mostra:</b> o valor total (único + recorrente) das negociações criadas em cada dia, por funil</p><p class="linha"><b>Atenção:</b> dia com quantidade e sem valor quer dizer negociações criadas sem produto</p></div>
+    </div>
+    <p class="nota atencao"><strong>Cotação nova, hoje:</strong> é a negociação criada no RD. O ideal é contar pela data em que ela recebeu o Número do Orçamento; isso depende do histórico de etapas (veja o fim do guia).</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Cotações novas por dia na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Este mês</p>
+    <h2 class="titulo">Cotações novas por dia <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/d1-cotacoes-dia.jpg" alt="Negociações criadas e valor negociado por dia e funil"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>A entrada de cotações novas dia a dia.</p></div><div><b>O que cruza</b><p>Negociações criadas e valor negociado × dia de criação × funil (azul Equipamentos, verde Recorrentes).</p></div><div class="alerta"><b>Leitura atual</b><p>Só o dia 01/12 tem valor: as novas de Recorrentes entram sem produtos na negociação.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Cotações por vendedor">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dia a dia · Item 1</p>
+    <h2 class="titulo">Quem está abrindo cotações<br><em>e em qual funil.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Novas por vendedor</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Gráfico de barras empilhadas</span><p class="linha"><b>Mostra:</b> para cada vendedor, quantas negociações criou no período, dividido por funil</p><p class="linha"><b>Como ler:</b> o número na ponta da barra é o total do vendedor</p></div>
+      <div class="card"><div class="card-head"><h3>Resumo por vendedor e funil</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> negociações criadas e valor negociado de cada vendedor, em colunas por funil</p><p class="linha"><b>Como ler:</b> role a tabela para o lado para ver o Funil de Recorrentes</p></div>
+    </div>
+    <p class="nota">O vendedor é o <strong>Responsável</strong> da negociação no RD. Trocou o responsável, a negociação passa para o novo vendedor em todos os gráficos.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Cotações por vendedor na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Este mês</p>
+    <h2 class="titulo">Cotações por vendedor <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/d1-cotacoes-vendedor.jpg" alt="Novas negociações por vendedor e funil"></figure>
+    <div class="oq"><div><b>O que é</b><p>Quantas negociações cada vendedor abriu no período.</p></div><div><b>O que cruza</b><p>Negociações criadas e valor negociado × vendedor × funil, com a tabela em colunas por funil.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Vendas por dia e por vendedor">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dia a dia · Item 2</p>
+    <h2 class="titulo">O ritmo de vendas do mês<br><em>e quem está vendendo.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><div class="card-head"><h3>Vendas por dia e funil</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Colunas empilhadas</span><p class="linha"><b>Mostra:</b> uma coluna por dia com o valor vendido, dividido entre Equipamentos e Recorrentes</p><p class="linha"><b>Como ler:</b> dia sem coluna não teve venda</p></div>
+      <div class="card"><div class="card-head"><h3>Vendas por vendedor e funil</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Barras empilhadas</span><p class="linha"><b>Mostra:</b> o valor vendido por cada vendedor, por funil</p><p class="linha"><b>Como ler:</b> o número na ponta é o total vendido pelo vendedor</p></div>
+      <div class="card"><div class="card-head"><h3>Resumo de vendas</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> negociações vendidas e valor vendido de cada vendedor, em colunas por funil</p><p class="linha"><b>Total:</b> está nos indicadores do topo</p></div>
+    </div>
+    <p class="nota atencao"><strong>Venda, hoje:</strong> é a negociação marcada como vendida no RD. Não é o faturado no Protheus.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Vendas por dia na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Este mês</p>
+    <h2 class="titulo">Vendas por dia <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/d1-vendas-dia.jpg" alt="Vendas por dia e funil"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>O valor vendido em cada dia do período.</p></div><div><b>O que cruza</b><p>Valor total vendido × dia da data de fechamento × funil.</p></div><div class="alerta"><b>Leitura atual</b><p>Duas vendas em dezembro: R$ 145,8 mil em Equipamentos (08/12) e R$ 23,7 mil em Recorrentes (09/12).</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Vendas por vendedor na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Este mês</p>
+    <h2 class="titulo">Vendas por vendedor <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/d1-vendas-vendedor.jpg" alt="Vendas por vendedor e funil"></figure>
+    <div class="oq"><div><b>O que é</b><p>Quanto cada vendedor vendeu no período.</p></div><div><b>O que cruza</b><p>Valor total vendido e quantidade de negociações vendidas × vendedor × funil.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Listagens">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dia a dia · Listagens</p>
+    <h2 class="titulo">Negócio a negócio,<br><em>para conferir e exportar.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Novas negociações no período</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Tabela</span><p class="linha"><b>Colunas:</b> criação, ID da negociação, negociação, funil, etapa, vendedor e status</p><p class="linha"><b>Para que serve:</b> ver quais negociações formam o número de cotações novas</p></div>
+      <div class="card"><div class="card-head"><h3>Vendas no período</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Tabela</span><p class="linha"><b>Colunas:</b> data da venda, ID da negociação, negociação, funil, vendedor e valor vendido (único + recorrente)</p><p class="linha"><b>Para que serve:</b> conferir cada venda que entrou no total</p></div>
+    </div>
+    <p class="nota">O status mostra se a negociação criada no período ainda está em andamento, foi vendida ou perdida.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Listagens na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Este mês</p>
+    <h2 class="titulo">Listagens <em>na tela.</em></h2>
+    <figure class="shot duplo"><img src="img/d1-lista-novas.jpg" alt="Listagem de novas negociações no período"><img src="img/d1-lista-vendas.jpg" alt="Listagem de vendas no período"></figure>
+    <div class="oq"><div><b>O que é</b><p>As novas negociações e as vendas do período, uma linha por negociação.</p></div><div><b>O que cruza</b><p>Cada linha é identificada pelo ID do RD, pronta para cruzar com outras bases.</p></div></div>
+  </div>
+</section>
+
+<section class="slide secao" data-titulo="Dashboard 2: Saúde do funil (4S)">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Dashboard 2</p>
+    <h2 class="titulo grande">TECHGEL | Saúde do funil (4S)<br><em>quatro perguntas sobre o funil.</em></h2>
+    <p class="lede">Item 3 do pedido. Período padrão: <strong>últimos 12 meses</strong>.</p>
+    <div class="grid-2">
+      <div class="card lime"><div class="n">SIZE</div><h3>O funil tem volume?</h3><p>Valor em aberto, funil ponderado e onde está o valor.</p></div>
+      <div class="card lime"><div class="n">SHAPE</div><h3>Está bem distribuído no tempo?</h3><p>O que fecha em 30, 60 e 90 dias.</p></div>
+      <div class="card lime"><div class="n">SPEED</div><h3>Os negócios andam?</h3><p>Idade dos negócios em aberto e ciclo médio.</p></div>
+      <div class="card lime"><div class="n">SUCCESS</div><h3>O funil gera resultado?</h3><p>Entrada x saída, taxa de ganho e perdas por motivo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Size: indicadores">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Size · o funil tem volume?</p>
+    <h2 class="titulo">O tamanho do funil hoje<br><em>e quanto ele vale ponderado.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Funil em aberto</h3><span class="pill cinza">Situação atual</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> soma do valor (único + recorrente) das negociações em andamento</p><p class="linha"><b>Atenção:</b> não depende do filtro de datas</p></div>
+      <div class="card lime"><div class="card-head"><h3>Funil ponderado (forecast)</h3><span class="pill cinza">Situação atual</span></div><span class="tipo">Indicador</span><p class="linha"><b>Fórmula:</b> soma de (valor × probabilidade da etapa)</p><p class="linha"><b>Como ler:</b> é a previsão de vendas do funil hoje</p></div>
+      <div class="card"><div class="card-head"><h3>Negócios em aberto</h3><span class="pill cinza">Situação atual</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> quantidade de negociações em andamento nos dois funis</p></div>
+      <div class="card"><div class="card-head"><h3>Ciclo médio de venda</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Indicador</span><p class="linha"><b>Mostra:</b> média de dias entre a criação e a venda das negociações vendidas no período</p><p class="linha"><b>Origem:</b> métrica nativa do RD</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Size: indicadores na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Últimos 12 meses</p>
+    <h2 class="titulo">Size <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/s-size.jpg" alt="Indicadores de Size"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>O tamanho do funil hoje e o ciclo médio de venda.</p></div><div><b>O que cruza</b><p>Negócios em andamento × valor total × probabilidade da etapa.</p></div><div class="alerta"><b>Leitura atual</b><p>Funil em aberto de R$ 4,05 mi, com R$ 133 mil no ponderado: quase todo o valor está em S0 Prospecção, que conta 0%.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Size: onde está o valor">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Size · onde está o valor</p>
+    <h2 class="titulo">Por etapa<br><em>e por mês previsto de fechamento.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Funil por etapa</h3><span class="pill cinza">Situação atual</span></div><span class="tipo">Gráfico de colunas</span><p class="linha"><b>Mostra:</b> o valor em aberto de cada etapa, não ponderado (azul) e ponderado (verde)</p><p class="linha"><b>Como ler:</b> as etapas dos dois funis aparecem lado a lado; filtre o funil para ver um só</p></div>
+      <div class="card"><div class="card-head"><h3>Funil por mês previsto</h3><span class="pill roxo">Previsão de fechamento</span></div><span class="tipo">Colunas empilhadas</span><p class="linha"><b>Mostra:</b> o valor em aberto pelo mês da previsão de fechamento, dividido por etapa</p><p class="linha"><b>Atenção:</b> negociação sem previsão preenchida não aparece aqui</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Size: onde está o valor na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Últimos 12 meses</p>
+    <h2 class="titulo">Onde está o valor <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/s-size-etapa-mes.jpg" alt="Funil por etapa e por mês da previsão de fechamento"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>A distribuição do funil por etapa e pelo mês em que se espera fechar.</p></div><div><b>O que cruza</b><p>Valor em aberto, não ponderado e ponderado × etapa; valor em aberto × mês da previsão × etapa.</p></div><div class="alerta"><b>Leitura atual</b><p>Só 2 negociações têm previsão de fechamento preenchida.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Shape">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Shape · está bem distribuído no tempo?</p>
+    <h2 class="titulo">O que fecha em 30, 60 e 90 dias<br><em>e os maiores negócios do horizonte.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Funil por faixa de prazo</h3><span class="pill roxo">Previsão de fechamento</span></div><span class="tipo">Três gráficos de barras</span><p class="linha"><b>Mostra:</b> o valor em aberto por etapa com previsão em até 30 dias, de 31 a 60 e de 61 a 90 dias</p><p class="linha"><b>Como ler:</b> azul é o valor cheio, verde o ponderado. "Sem dados" quer dizer nenhuma negociação prevista naquela faixa</p></div>
+      <div class="card"><div class="card-head"><h3>Top negócios em até 90 dias</h3><span class="pill roxo">Previsão de fechamento</span></div><span class="tipo">Tabela</span><p class="linha"><b>Colunas:</b> previsão de fechamento, ID, negociação, empresa, funil, etapa e vendedor</p><p class="linha"><b>Para que serve:</b> a pauta da revisão de forecast</p></div>
+    </div>
+    <p class="nota atencao"><strong>Depende da previsão:</strong> o Shape só funciona com a data prevista de fechamento preenchida em todas as negociações em aberto.</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Shape na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Últimos 12 meses</p>
+    <h2 class="titulo">Shape <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/s-shape.jpg" alt="Shape por faixa de prazo e top negócios"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>A distribuição do funil no tempo, com a lista dos maiores negócios previstos.</p></div><div><b>O que cruza</b><p>Valor em aberto × etapa × faixa de prazo da previsão de fechamento.</p></div><div class="alerta"><b>Leitura atual</b><p>Com poucas previsões preenchidas, as faixas mostram só 2 negociações.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Speed">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Speed · os negócios andam?</p>
+    <h2 class="titulo">Idade dos negócios em aberto<br><em>e ciclo médio por funil.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Idade dos negócios em aberto</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Gráfico de colunas</span><p class="linha"><b>Mostra:</b> as negociações em andamento pelo mês em que foram criadas, em quantidade e em valor</p><p class="linha"><b>Como ler:</b> muito valor em meses antigos indica negócios que não andam</p></div>
+      <div class="card"><div class="card-head"><h3>Ciclo médio por funil</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Tabela</span><p class="linha"><b>Mostra:</b> média de dias da criação até a venda e até a perda, e quantas foram vendidas, por funil</p><p class="linha"><b>Atenção:</b> com poucas vendas, a média muda muito de um mês para outro</p></div>
+    </div>
+    <p class="nota atencao"><strong>Negócios travados:</strong> ainda não saem. O RD não guarda a data em que a negociação mudou de etapa (veja o fim do guia).</p>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Speed na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Últimos 12 meses</p>
+    <h2 class="titulo">Speed <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/s-speed.jpg" alt="Speed: idade dos negócios e ciclo médio por funil"></figure>
+    <div class="oq"><div><b>O que é</b><p>Há quanto tempo os negócios em aberto existem e quanto tempo leva para ganhar ou perder.</p></div><div><b>O que cruza</b><p>Negócios e valor em aberto × mês de criação; ciclo médio de venda e de perda × funil.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Success">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Success · o funil gera resultado?</p>
+    <h2 class="titulo">O que entra, o que sai<br><em>e quanto vira venda.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Entrada no funil por mês</h3><span class="pill roxo">Data de criação</span></div><span class="tipo">Colunas empilhadas</span><p class="linha"><b>Mostra:</b> o valor das negociações criadas em cada mês, por funil</p></div>
+      <div class="card lime"><div class="card-head"><h3>Saída do funil por mês</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Gráfico de colunas</span><p class="linha"><b>Mostra:</b> o valor ganho e o valor perdido em cada mês</p><p class="linha"><b>Como ler:</b> entrada maior que a saída, o funil está crescendo</p></div>
+      <div class="card"><div class="card-head"><h3>Taxa de ganho por mês e por vendedor</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Tabelas</span><p class="linha"><b>Fórmula:</b> valor ganho ÷ (valor ganho + valor perdido)</p><p class="linha"><b>Como ler:</b> quanto do valor decidido virou venda</p></div>
+      <div class="card amb"><div class="card-head"><h3>Perdas por motivo</h3><span class="pill roxo">Data de fechamento</span></div><span class="tipo">Gráfico de barras</span><p class="linha"><b>Mostra:</b> valor perdido e quantidade de negociações perdidas por motivo de perda</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Success: entrada e saída na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Últimos 12 meses</p>
+    <h2 class="titulo">Entrada x saída <em>na tela.</em></h2>
+    <figure class="shot"><img src="img/s-success-entrada-saida.jpg" alt="Success: entrada e saída do funil por mês"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>Se o funil está crescendo: o que entrou contra o que foi decidido.</p></div><div><b>O que cruza</b><p>Valor criado × mês de criação × funil; valor ganho e perdido × mês de fechamento.</p></div><div class="alerta"><b>Leitura atual</b><p>Novembro concentra R$ 3,98 mi de valor criado, uma base alta para comparar os meses seguintes.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Success: taxa de ganho e perdas na tela">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Na tela · dezembro de 2026, filtro Últimos 12 meses</p>
+    <h2 class="titulo">Taxa de ganho e perdas <em>na tela.</em></h2>
+    <figure class="shot duplo"><img src="img/s-success-taxa.jpg" alt="Success: taxa de ganho por mês e por vendedor"><img src="img/s-success-perdas.jpg" alt="Success: perdas por motivo"></figure>
+    <div class="oq c3"><div><b>O que é</b><p>Quanto do valor decidido virou venda e por que os negócios foram perdidos.</p></div><div><b>O que cruza</b><p>Valor ganho ÷ valor decidido × mês e × vendedor; valor perdido × motivo de perda.</p></div><div class="alerta"><b>Leitura atual</b><p>Dezembro: 59,5% em valor, com 2 vendidas e 3 perdidas.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="O que ainda não está aqui">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Pedido x RD hoje</p>
+    <h2 class="titulo">O que já sai do RD<br><em>e o que ainda falta.</em></h2>
+    <table class="tab-etapas"><tr><th>Pedido</th><th>No RD hoje</th><th>O que falta</th></tr>
+      <tr><td class="l">Cotações novas por dia</td><td><span class="pill ok">Sim, pela criação</span></td><td>Contar pela data do Número do Orçamento</td></tr>
+      <tr><td class="l">Vendas por dia</td><td><span class="pill ok">Sim</span></td><td>Confirmar: vendido no RD ou faturado no Protheus</td></tr>
+      <tr><td class="l">Size</td><td><span class="pill ok">Sim</span></td><td>Cobertura da meta</td></tr>
+      <tr><td class="l">Shape</td><td><span class="pill ok">Sim</span></td><td>Previsão de fechamento preenchida</td></tr>
+      <tr><td class="l">Speed</td><td><span class="pill amb">Parcial</span></td><td>Negócios travados (histórico de etapas)</td></tr>
+      <tr><td class="l">Success</td><td><span class="pill ok">Sim</span></td><td>Corte por linha de produto e Key Account</td></tr>
+      <tr><td class="l">Meta x realizado diário</td><td><span class="pill red">Não</span></td><td>Meta por vendedor</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Qualidade dos dados">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Qualidade dos dados</p>
+    <h2 class="titulo">O gráfico mostra o que está no RD.<br><em>Isto afeta a leitura hoje.</em></h2>
+    <div class="grid-2">
+      <div class="card amb"><h3>Cotações de Recorrentes sem valor</h3><p>A maioria das negociações novas de Recorrentes entra sem produtos, e por isso soma R$ 0 nos gráficos de valor.</p></div>
+      <div class="card amb"><h3>Previsão de fechamento vazia</h3><p>Só 2 negociações em aberto têm previsão. O Size por mês e o Shape ficam quase vazios até ela ser preenchida.</p></div>
+      <div class="card amb"><h3>Valor parado em S0</h3><p>Quase todo o valor em aberto está em S0 Prospecção, que conta 0% no ponderado. Por isso o forecast parece baixo.</p></div>
+      <div class="card"><h3>Volume ainda pequeno</h3><p>Com poucas vendas e perdas por mês, taxa de ganho e ciclo médio oscilam muito. Evite conclusões nos primeiros meses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Para decidir">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Para decidir</p>
+    <h2 class="titulo">O que destrava<br><em>as visões que faltam.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="n">1</div><h3>Meta por vendedor</h3><p>Onde fica a meta mensal por vendedor e por funil, para meta x realizado e cobertura do funil.</p></div>
+      <div class="card lime"><div class="n">2</div><h3>Histórico de etapas</h3><p>Registrar a data de cada mudança de etapa (webhook do RD) para medir negócios travados e cotação nova pelo orçamento.</p></div>
+      <div class="card lime"><div class="n">3</div><h3>Preenchimento no RD</h3><p>Produtos (valor) nas cotações de Recorrentes e previsão de fechamento em todas as negociações em aberto.</p></div>
+      <div class="card lime"><div class="n">4</div><h3>Definições</h3><p>"Venda" é o vendido no RD ou o faturado no Protheus? Quantos dias sem mudar de etapa contam como travado?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-titulo="Resumo">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia dos dashboards</span></div>
+    <p class="label">Resumo</p>
+    <h2 class="titulo">Três regras<br><em>para ler qualquer número.</em></h2>
+    <div class="grid-3">
+      <div class="card lime"><div class="n">1</div><h3>Olhe a data do gráfico</h3><p>Criação, fechamento, previsão ou situação atual. É ela que diz o que o período significa.</p></div>
+      <div class="card lime"><div class="n">2</div><h3>Os dados são de ontem</h3><p>O que foi marcado hoje aparece amanhã. Para conferir na hora, use a lista de negociações do RD.</p></div>
+      <div class="card lime"><div class="n">3</div><h3>Na dúvida, exporte</h3><p>O ⋯ de cada gráfico leva para o Excel a lista que forma o total, com o ID de cada negociação.</p></div>
+    </div>
+    <p class="nota" style="margin-top:18px">Elaborado pela Autz para a Techgel. Dados: RD Station CRM (Dashboards Personalizados), atualizados até o dia anterior.</p>
+  </div>
+</section>
+
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
