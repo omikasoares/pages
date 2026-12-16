@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AUTZ · Techgel · Guia do funil</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card.red{border-color:rgba(232,89,60,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.card.ok ul.lista li::before{content:"✓"; color:var(--green);}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+/* feixes de luz correndo nas linhas da grade */
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.card.red{box-shadow:inset 0 2px 0 var(--red);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.pulso{animation:respira 2.4s ease-in-out infinite;}
+@keyframes respira{0%,100%{box-shadow:0 0 0 0 rgba(233,255,74,.0)} 50%{box-shadow:0 0 0 8px rgba(233,255,74,.10)}}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+/* preço */
+.preco-box{display:inline-flex; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 32px; box-shadow:0 0 50px -18px rgba(233,255,74,.45); margin-bottom:20px;}
+.preco-box .rotulo{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray);}
+.preco-box .valor{font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(40px,6vw,64px); font-weight:800; color:var(--lime); letter-spacing:-.02em; line-height:1; margin:2px 0;}
+.preco-box p{font-size:14px; color:var(--gray); max-width:56ch;}
+/* contato */
+.contato-box{display:inline-flex; flex-direction:column; gap:10px; background:var(--surface); border:2px solid var(--lime); border-radius:16px; padding:24px 30px; margin-top:12px;}
+.contato-box .linha{font-size:14.5px; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:8px;}
+.contato-box .linha strong{color:var(--white); font-weight:600;}
+.contato-box a{text-decoration:underline; font-weight:600;}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+  .preco-box{padding:20px 24px;}
+}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais,#feixes{display:none;}
+}
+/* funil gás verde */
+.funil{display:grid; grid-template-columns:repeat(8,1fr); gap:0; position:relative; margin:6px 0 18px;}
+.funil::before{content:""; position:absolute; left:6%; right:6%; top:23px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.funil .etp{padding:0 6px;}
+.funil .etp .bola{width:48px; height:48px; font-size:17px; margin-bottom:10px;}
+.funil .etp h3{font-size:13px; line-height:1.3;}
+.funil .etp p{font-size:11.5px;}
+.funil .etp.fim .bola{background:var(--lime); color:var(--bg2);}
+.linha-tempo{margin-top:6px;}
+.linha-tempo .faixa{display:flex; height:30px; border-radius:8px; overflow:hidden; border:1px solid var(--border-white);}
+.linha-tempo .seg{display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--bg2); background:var(--lime2); border-right:1px solid var(--bg2); transform-origin:left; animation:cresce .9s cubic-bezier(.2,.7,.2,1) both; white-space:nowrap; overflow:hidden;}
+.linha-tempo .seg.b{background:rgba(233,255,74,.55);}
+.linha-tempo .seg.c{background:rgba(233,255,74,.3); color:var(--white);}
+.linha-tempo .meses{display:flex; justify-content:space-between; font-size:11px; color:var(--gray); margin-top:6px;}
+.tab-etapas td{font-size:13.5px;}
+.tab-etapas td.l{white-space:normal; min-width:150px;}
+.tab-etapas td.p{white-space:nowrap; color:var(--lime); font-weight:700;}
+.cad{position:relative; display:grid; gap:10px; margin:4px 0 14px;}
+.cad.c9{grid-template-columns:repeat(9,1fr);}
+.cad.c4{grid-template-columns:repeat(4,1fr);}
+.cad.c5{grid-template-columns:repeat(5,1fr);}
+.cad::before{content:""; position:absolute; left:4%; right:4%; top:19px; height:2px; background:rgba(233,255,74,.35); transform-origin:left; animation:cresce 1.4s .2s cubic-bezier(.2,.7,.2,1) both;}
+.toque{text-align:center; position:relative; min-width:0;}
+.toque .ic{width:40px; height:40px; margin:0 auto 8px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--bg); border:1px solid rgba(233,255,74,.45); color:var(--lime); position:relative; z-index:1;}
+.toque .ic svg{width:18px; height:18px;}
+.toque .d{font-size:11px; font-weight:800; color:var(--lime); letter-spacing:.06em;}
+.toque b{display:block; font-size:12.5px; margin:2px 0 3px;}
+.toque small{display:block; font-size:11.5px; color:var(--gray); line-height:1.4;}
+.toque.fim .ic{background:var(--lime); color:var(--bg2);}
+.slide.ativo .toque{animation:entra .5s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .toque:nth-child(2){animation-delay:.1s} .slide.ativo .toque:nth-child(3){animation-delay:.2s} .slide.ativo .toque:nth-child(4){animation-delay:.3s} .slide.ativo .toque:nth-child(5){animation-delay:.4s} .slide.ativo .toque:nth-child(6){animation-delay:.5s} .slide.ativo .toque:nth-child(7){animation-delay:.6s} .slide.ativo .toque:nth-child(8){animation-delay:.7s} .slide.ativo .toque:nth-child(9){animation-delay:.8s}
+.legenda{display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--gray); margin-bottom:12px;}
+.legenda span{display:inline-flex; align-items:center; gap:6px;}
+.legenda svg{width:14px; height:14px; color:var(--lime);}
+.tarefa{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--border-white);}
+.tarefa:last-child{border-bottom:none;}
+.tarefa .ic{flex:none; width:28px; height:28px; border-radius:8px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center;}
+.tarefa .ic svg{width:15px; height:15px;}
+.tarefa b{color:var(--white); font-weight:600;}
+.tarefa .q{color:var(--lime2); font-weight:700; font-size:12px; margin-right:4px;}
+.tarefa span.t{color:var(--gray);}
+.campo{display:flex; justify-content:space-between; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--border-white); font-size:13.5px;}
+.campo:last-child{border-bottom:none;}
+.campo b{font-weight:600;}
+.campo small{color:var(--gray); font-size:12px; text-align:right;}
+.opcao{display:flex; flex-direction:column; gap:6px;}
+.decisao{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:stretch;}
+@media (min-width:761px) and (max-height:820px){
+  .funil .etp .bola{width:42px; height:42px; font-size:15px;} .funil::before{top:20px;}
+  .cad::before{top:17px;} .toque .ic{width:36px; height:36px;}
+  .tab-etapas td{padding-top:8px; padding-bottom:8px; font-size:13px;}
+}
+@media (max-width:1100px){ .cad.c9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .cad.c9::before{display:none;} }
+@media (max-width:760px){
+  .funil{grid-template-columns:1fr 1fr; row-gap:18px;} .funil::before{display:none;}
+  .cad.c9,.cad.c5,.cad.c4{grid-template-columns:1fr 1fr; row-gap:16px;} .cad::before{display:none;}
+  .decisao{grid-template-columns:1fr;}
+  .linha-tempo .seg{font-size:0;}
+  .tab-etapas td.l{min-width:0;}
+}
+
+/* oximag */
+.pill.blue{background:rgba(127,212,255,.12); color:#7fd4ff;}
+.funil.f9{grid-template-columns:repeat(9,1fr);}
+.funil .etp .quem{font-size:9.5px; padding:2px 7px;}
+.card.red ul.lista.evite li::before{content:"✕"; color:var(--red);}
+.tab-etapas td[rowspan]{vertical-align:middle;}
+@media (max-width:1100px){ .funil.f9{grid-template-columns:repeat(5,1fr); row-gap:18px;} .funil.f9::before{display:none;} }
+@media (max-width:760px){ .funil.f9{grid-template-columns:1fr 1fr;} }
+
+.card.voce{border-color:rgba(120,170,255,.45);}
+.nota.atencao{margin-top:16px;border-left:3px solid #E9FF4A;padding-left:12px;}
+.duas-colunas .lista li{margin-bottom:6px;}
+</style>
+<style>
+.funil{grid-template-columns:repeat(8,1fr);}
+.grid-3 .card ul.lista li{font-size:13.5px;}
+@media (max-width:1100px){ .funil{grid-template-columns:repeat(4,1fr); row-gap:18px;} .funil::before{display:none;} }
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+
+<section class="slide capa" data-titulo="Capa">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <div class="capa-grid">
+      <div>
+        <p class="label">RD Station CRM</p>
+        <h1 class="titulo">O funil da Techgel,<br><em>do lead ao pedido.</em></h1>
+        <p class="lede">Guia para o time comercial. Como o lead chega, quem atende, e em cada etapa: <strong>o que você faz</strong>, <strong>quais campos preencher</strong> e <strong>o que acontece sozinho</strong>.</p>
+        <div class="meta"><span>Cliente: <strong>Techgel</strong></span><span>Para: <strong>vendedores e gerentes de conta</strong></span><span>Preparado por: <strong>Autz</strong></span><span>Versão: <strong>dezembro de 2026</strong></span></div>
+        <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
+      </div>
+      <div class="capa-vis" aria-hidden="true">
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div><b>Lead qualificado antes</b><small>no RD Marketing</small></div></div>
+        <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Cliente da carteira</b><small>vai para o vendedor dele</small></div></div>
+        <div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><div><b>4 funis</b><small>Equipamentos, Recorrentes, Pós-venda e Upsell</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Antes de começar">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Antes de começar</p>
+    <h2 class="titulo">Você conduz a venda.<br><em>O CRM registra e lembra.</em></h2>
+    <p class="lede">Cada etapa tem uma página com três colunas: <strong>Você faz</strong>, <strong>Campos</strong> que precisam estar preenchidos para avançar e <strong>Acontece sozinho</strong>, o que o CRM faz sem ninguém pedir. É a mudança de etapa que aciona tarefas e avisos, então mantenha a negociação sempre na etapa certa.</p>
+    <div class="grid-2">
+      <div class="card lime"><h3>Uma negociação por oportunidade</h3><p>Cada cotação vira uma negociação, no funil certo: <strong>Equipamentos</strong> para projeto e máquina, <strong>Recorrentes</strong> para consumíveis, peças e recompra.</p></div>
+      <div class="card lime"><h3>Empresa antes de negociação</h3><p>Busque a empresa pelo CNPJ ou pelo nome antes de criar. A base da carteira já está no CRM: criar de novo gera duplicidade.</p></div>
+      <div class="card"><h3>Campos obrigatórios travam a etapa</h3><p>O CRM não deixa avançar sem os campos daquela etapa. Preencha na hora, com a informação real.</p></div>
+      <div class="card"><h3>O que você registra vira o dashboard</h3><p>Valor, etapa, previsão de fechamento e motivo de perda alimentam os dashboards Dia a dia e Saúde do funil (4S).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Tratativa de leads">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Tratativa de leads</p>
+    <h2 class="titulo">Do lead capturado<br><em>ao vendedor certo.</em></h2>
+    <div class="fluxo">
+      <div class="passo"><div class="t">Lead capturado</div><p>Site, formulário, WhatsApp, evento</p></div><span class="seta">→</span>
+      <div class="passo"><div class="t">Qualificação do lead</div><p>Feita no RD Marketing, antes do CRM</p></div><span class="seta">→</span>
+      <div class="passo"><div class="t">Lead viável?</div><p>Tem perfil e uma necessidade real</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="card red"><div class="card-head"><h3>Não é viável</h3><span class="pill amb">Base inativa</span></div><p>O lead fica no RD Marketing, na base inativa. <strong>Não vai para o CRM</strong>, para não poluir a base de clientes.</p></div>
+      <div class="card ok"><div class="card-head"><h3>Viável e já é cliente</h3><span class="pill blue">Carteira</span></div><ul class="lista"><li>Vai para o <strong>vendedor da carteira</strong>, dono da empresa no CRM</li><li>Ele abre a negociação no CRM</li><li>E responde ao lead</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Viável e não é cliente</h3><span class="pill blue">Vendas ativa</span></div><ul class="lista"><li>Vai para a <strong>equipe de vendas ativa</strong></li><li>Cadastra o cliente e abre a negociação no CRM</li><li>E responde ao lead</li></ul></div>
+    </div>
+    <p class="nota">Fluxo "Tratativa de leads" enviado pela Techgel em 11/12/2026.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Qualificação e carteira">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Qualificação e carteira</p>
+    <h2 class="titulo">Só lead qualificado<br><em>entra no CRM.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Qualificação no RD Marketing</h3><span class="pill amb">Em implantação</span></div><ul class="lista"><li>O lead é qualificado ainda no RD Marketing</li><li>Uma automação manda para o CRM só os leads qualificados</li><li>Lead sem perfil fica na base inativa e pode voltar a ser trabalhado por e-mail</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Quem é o vendedor da carteira</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Key Account: o gerente de conta (Nivaldo Moreira ou Gabriel Paulino)</li><li>Demais clientes: o Vendedor Interno da empresa (Delma, Thamy, Lucilene, Patrícia, Gustavo, Diogo, Angélica ou Elaine)</li><li>Na empresa, confira os campos Vendedor Interno, Gerente de Conta, Key Account e Tipo KA antes de abrir a negociação</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Lead que já é cliente</strong> não vira empresa nova: a negociação é aberta na empresa que já existe, com o vendedor dela.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Os 4 funis">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Os funis</p>
+    <h2 class="titulo">4 funis,<br><em>cada um com um papel.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Funil de Equipamentos</h3><span class="pill blue">Você</span></div><p>Projetos e máquinas: sistemas de jateamento, Techflex, pintura, projetos especiais. Venda consultiva, 8 etapas, de S0 Prospecção a S7 Implantação.</p></div>
+      <div class="card lime"><div class="card-head"><h3>Funil de Recorrentes</h3><span class="pill blue">Você</span></div><p>Consumíveis, peças, abrasivos, EPI e recompra. Venda mais rápida, 5 etapas, de S0 Prospecção a S4 Implantação e Faturamento.</p></div>
+      <div class="card"><div class="card-head"><h3>Pós-venda</h3><span class="pill lime">Automação</span></div><p>Contrato de manutenção. A negociação nasce sozinha quando um equipamento é vendido sem contrato de manutenção.</p></div>
+      <div class="card"><div class="card-head"><h3>Upsell</h3><span class="pill blue">Você</span></div><p>Venda adicional para cliente ativo: consumíveis, peças ou novo equipamento identificados no relacionamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Funil de Equipamentos">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Funil de Equipamentos em uma tela</p>
+    <h2 class="titulo">8 etapas, do primeiro contato<br><em>ao cliente implantado.</em></h2>
+    <div class="funil"><div class="etp"><div class="bola">S0</div><h3>Prospecção</h3><p>0%</p></div><div class="etp"><div class="bola">S1</div><h3>Oportunidade Qualificada</h3><p>10%</p></div><div class="etp"><div class="bola">S2</div><h3>Necessidades Identificadas</h3><p>30%</p></div><div class="etp"><div class="bola">S3</div><h3>Solução Apresentada</h3><p>50%</p></div><div class="etp"><div class="bola">S4</div><h3>Orçamento Confirmado</h3><p>70%</p></div><div class="etp"><div class="bola">S5</div><h3>Comprometimento do Cliente</h3><p>90%</p></div><div class="etp fim"><div class="bola">S6</div><h3>Pedido Confirmado</h3><p>100%</p></div><div class="etp fim"><div class="bola">S7</div><h3>Implantação e Sucesso</h3><p></p></div></div>
+    <div class="grid-2">
+      <div class="card"><h3>A porcentagem é a chance de fechar</h3><p>Ela multiplica o valor da negociação no funil ponderado do dashboard. Etapa errada distorce a previsão de vendas.</p></div>
+      <div class="card amb"><h3>Perdeu?</h3><p>Marque a negociação como perdida e escolha o motivo real. Orçamento recusado: Status do Orçamento como Reprovado e o motivo no campo Motivo Reprovação Orçamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S0 Prospecção">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S0 · 0%</p>
+    <h2 class="titulo">S0 Prospecção<br><em>o primeiro contato.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Confira se a empresa já existe no CRM antes de criar</li><li>Qualifique o perfil: segmento, aplicação e origem</li><li>Registre a primeira interação</li><li>Mova para S1 quando houver necessidade real e interesse em aprofundar</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Origem do Lead</li><li>Descrição da Necessidade</li><li>Linha de Produto de Interesse</li><li>Produto de Maior Interesse</li><li>Próxima Ação</li><li>Gerente de Conta</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Ao entrar na etapa, o CRM cria as tarefas de S0 para o responsável</li><li>O gerente de conta recebe um e-mail avisando da nova negociação</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Mudança:</strong> as tarefas de S0 e o e-mail para o gerente de conta passam a disparar quando a negociação é <strong>movida</strong> para a etapa, e não mais na criação.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S1 Oportunidade Qualificada">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S1 · 10%</p>
+    <h2 class="titulo">S1 Oportunidade Qualificada<br><em>existe uma oportunidade real.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Entenda o problema do cliente</li><li>Estime o potencial financeiro e quando ele pretende comprar</li><li>Mapeie os primeiros influenciadores</li><li>Agende o diagnóstico técnico</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Valor Estimado</li><li>Capacidade de Investimento</li><li>Previsão de fechamento (recomendado)</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Tarefas e avisos da etapa, conforme configurado no CRM</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Critério para avançar:</strong> problema definido, potencial identificado e diagnóstico técnico aprovado.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S2 Necessidades Identificadas">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S2 · 30%</p>
+    <h2 class="titulo">S2 Necessidades Identificadas<br><em>o diagnóstico da operação.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Levante equipamentos, processos, consumo, produtividade, normas e riscos</li><li>Mapeie especificador, comprador e aprovadores</li><li>Valide a faixa de investimento (CAPEX ou OPEX)</li><li>Monte o cronograma preliminar</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Valor Estimado e Capacidade de Investimento atualizados</li><li>Previsão de fechamento</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Tarefas e avisos da etapa, conforme configurado no CRM</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Critério para avançar:</strong> diagnóstico concluído e informação suficiente para desenhar a solução.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S3 Solução Apresentada">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S3 · 50%</p>
+    <h2 class="titulo">S3 Solução Apresentada<br><em>o cliente aceitou a solução.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Apresente a solução com ganhos operacionais, econômicos e de segurança</li><li>Envolva o decisor econômico</li><li>Confirme o cronograma de implantação</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li><strong>Número do Orçamento</strong> (obrigatório a partir daqui)</li><li>Status do Orçamento</li><li>Produtos e valor da negociação</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Tarefas e avisos da etapa, conforme configurado no CRM</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Critério para avançar:</strong> solução validada técnica e economicamente pelo cliente.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S4 Orçamento Confirmado">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S4 · 70%</p>
+    <h2 class="titulo">S4 Orçamento Confirmado<br><em>proposta formal em análise.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Envie a proposta técnica e comercial: escopo, preço, prazo e condições</li><li>Garanta que o decisor recebeu a proposta</li><li>Confirme a data prevista de decisão</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Status do Orçamento: Em aprovação</li><li>Valor da negociação igual ao da proposta</li><li>Previsão de fechamento = data de decisão</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Tarefas e avisos da etapa, conforme configurado no CRM</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Critério para avançar:</strong> proposta apresentada, compreendida e em análise formal.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S5 Comprometimento">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S5 · 90%</p>
+    <h2 class="titulo">S5 Comprometimento do Cliente<br><em>falta a ordem de compra.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Negocie preço e condições</li><li>Resolva as últimas objeções técnicas, comerciais e financeiras</li><li>Confirme quando sai a ordem de compra</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Status do Orçamento: Aprovado</li><li>Valor final negociado</li><li>Previsão de fechamento</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Tarefas e avisos da etapa, conforme configurado no CRM</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Critério para avançar:</strong> objeções resolvidas e compromisso formal de compra.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S6 Pedido Confirmado">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S6 · 100%</p>
+    <h2 class="titulo">S6 Pedido Confirmado<br><em>a venda virou pedido.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Recebeu a ordem de compra: registre e marque a negociação como <strong>ganha</strong></li><li>Passe as informações para as áreas internas</li><li>Confirme datas de faturamento e entrega</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Pedido de Compra do Cliente</li><li>Número do Pedido</li><li>Status do Pedido</li><li>Número da NF e Data de Faturamento, quando faturar</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Equipamento vendido sem contrato de manutenção gera uma negociação no funil <strong>Pós-venda</strong>, em S0</li></ul></div>
+    </div>
+    <p class="nota atencao"><strong>Atenção:</strong> a venda conta no dashboard na data em que a negociação é marcada como ganha.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="S7 Implantação e Sucesso">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Equipamentos · S7</p>
+    <h2 class="titulo">S7 Implantação e Sucesso<br><em>entregar e expandir a conta.</em></h2>
+    <div class="grid-3">
+      <div class="card voce"><div class="card-head"><h3>Você faz</h3><span class="pill blue">Você</span></div><ul class="lista"><li>Acompanhe a entrega e a implantação da solução</li><li>Confirme a satisfação do cliente</li><li>Identifique novas oportunidades e abra no funil Upsell</li><li>Defina o plano de visitas da conta</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Campos</h3><span class="pill amb">Preencher</span></div><ul class="lista"><li>Status do Pedido até Entregue</li><li>Recompra Estimada em, quando fizer sentido</li></ul></div>
+      <div class="card lime"><div class="card-head"><h3>Acontece sozinho</h3><span class="pill lime">Automação</span></div><ul class="lista"><li>Tarefas e avisos da etapa, conforme configurado no CRM</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Funil de Recorrentes">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Funil de Recorrentes</p>
+    <h2 class="titulo">Consumíveis, peças e recompra<br><em>em 5 etapas.</em></h2>
+    <table class="tab-etapas"><tr><th>Etapa</th><th>Chance</th><th>Você faz</th><th>Campos</th></tr>
+    <tr><td class="l">S0 Prospecção</td><td class="p">0%</td><td>Confira a empresa, entenda o pedido e registre o primeiro contato</td><td>Origem, Necessidade, Linha e Produto de Interesse, Próxima Ação, Gerente de Conta</td></tr>
+    <tr><td class="l">S1 Qualificação da Oportunidade</td><td class="p">10%</td><td>Confirme item, quantidade e prazo do cliente</td><td>Produtos e valor da negociação</td></tr>
+    <tr><td class="l">S2 Solução Apresentada e Aceita</td><td class="p">50%</td><td>Envie o orçamento</td><td><strong>Número do Orçamento</strong>, Status do Orçamento</td></tr>
+    <tr><td class="l">S3 Fechamento / Compromisso</td><td class="p">90%</td><td>Negocie condições e confirme a compra</td><td>Status do Orçamento: Aprovado, previsão de fechamento</td></tr>
+    <tr><td class="l">S4 Implantação e Faturamento</td><td class="p">100%</td><td>Marque como ganha e acompanhe o faturamento</td><td>Pedido de Compra do Cliente, Número do Pedido, NF, Recompra Estimada em</td></tr></table>
+    <p class="nota atencao"><strong>Valor:</strong> preencha os produtos e o valor da negociação também em Recorrentes. Sem valor, a venda não aparece no dashboard.</p>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Pós-venda e Upsell">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Pós-venda e Upsell</p>
+    <h2 class="titulo">Depois da venda,<br><em>a conta continua.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><div class="card-head"><h3>Pós-venda: contrato de manutenção</h3><span class="pill lime">Nasce sozinho</span></div><ul class="lista"><li>S0 Elegível, sem contrato: criada ao fechar um equipamento sem manutenção</li><li>S1 Contato realizado (20%)</li><li>S2 Contrato proposto (50%)</li><li>S3 Em negociação (75%)</li><li>S4 Contrato fechado (100%)</li></ul></div>
+      <div class="card"><div class="card-head"><h3>Upsell: venda adicional</h3><span class="pill blue">Você</span></div><ul class="lista"><li>S0 Oportunidade identificada com cliente ativo</li><li>S1 Contato realizado (20%)</li><li>S2 Proposta enviada (50%)</li><li>S3 Em negociação (75%)</li><li>S4 Venda realizada (100%)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Previsão de fechamento">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Previsão de fechamento</p>
+    <h2 class="titulo">A data que faz<br><em>a previsão de vendas funcionar.</em></h2>
+    <div class="grid-2">
+      <div class="card lime"><h3>Por que preencher</h3><ul class="lista"><li>Mostra quanto deve fechar em 30, 60 e 90 dias</li><li>Aponta as negociações vencidas, com data no passado</li><li>Hoje só 2 negociações têm previsão: a previsão de vendas fica vazia</li></ul></div>
+      <div class="card amb"><div class="card-head"><h3>Como vai funcionar</h3><span class="pill amb">Em implantação</span></div><ul class="lista"><li>O campo não será obrigatório, para não travar a etapa</li><li>Uma tarefa automática lembra você de preencher</li><li>Data vencida: atualize ou mova a negociação</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Campos da negociação">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Campos da negociação</p>
+    <h2 class="titulo">O que preencher<br><em>e quando.</em></h2>
+    <table class="tab-etapas"><tr><th>Campo</th><th>Quando é obrigatório</th><th>Para que serve</th></tr>
+    <tr><td class="l">Origem do Lead</td><td>Ao criar</td><td>De onde vem a venda (dashboard por canal)</td></tr>
+    <tr><td class="l">Descrição da Necessidade</td><td>Ao criar</td><td>Por que o cliente está comprando</td></tr>
+    <tr><td class="l">Linha e Produto de Interesse</td><td>Ao criar</td><td>Corte por produto nos dashboards</td></tr>
+    <tr><td class="l">Próxima Ação</td><td>Ao criar</td><td>O próximo passo combinado</td></tr>
+    <tr><td class="l">Gerente de Conta</td><td>Ao criar</td><td>Nivaldo, Gabriel ou Transacional</td></tr>
+    <tr><td class="l">Valor Estimado e Capacidade de Investimento</td><td>Equipamentos, a partir de S1</td><td>Potencial da oportunidade</td></tr>
+    <tr><td class="l">Número do Orçamento</td><td>Equipamentos a partir de S3, Recorrentes a partir de S2</td><td>Liga a negociação ao orçamento do ERP</td></tr>
+    <tr><td class="l">Status do Orçamento, Pedido, NF</td><td>Quando acontecer</td><td>Acompanhar aprovação, pedido e faturamento</td></tr></table>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Regras de ouro">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Regras de ouro</p>
+    <h2 class="titulo">O que fazer e<br><em>o que evitar.</em></h2>
+    <div class="grid-2">
+      <div class="card ok"><h3>Faça</h3><ul class="lista"><li>Busque a empresa antes de criar</li><li>Abra a negociação no funil certo: Equipamentos ou Recorrentes</li><li>Mova a negociação sempre que a venda avançar</li><li>Preencha valor e previsão de fechamento</li><li>Marque como ganha quando a ordem de compra chegar</li><li>Escolha o motivo real da perda</li></ul></div>
+      <div class="card red"><h3>Evite</h3><ul class="lista evite"><li>Criar empresa duplicada para cliente da carteira</li><li>Deixar negociação parada em etapa que já passou</li><li>Negociação sem valor ou sem produto</li><li>Marcar perda com motivo genérico</li><li>Trazer para o CRM lead que não foi qualificado</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-titulo="Em definição">
+  <div class="slide-inner">
+    <div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Techgel · Guia do funil</span></div>
+    <p class="label">Para alinhar com a Techgel</p>
+    <h2 class="titulo">Pontos ainda<br><em>em definição.</em></h2>
+    <table class="tab-etapas"><tr><th>Ponto</th><th>O que precisa ser definido</th></tr>
+    <tr><td class="l">Lead viável</td><td>Quais critérios tornam o lead qualificado no RD Marketing (segmento, porte, necessidade, região)</td></tr>
+    <tr><td class="l">Envio para o CRM</td><td>Automação que manda só o lead qualificado do RD Marketing para o CRM, já com o vendedor da carteira</td></tr>
+    <tr><td class="l">Equipe de vendas ativa</td><td>Quem recebe o lead que ainda não é cliente</td></tr>
+    <tr><td class="l">Previsão de fechamento</td><td>Prazo da tarefa automática de lembrete</td></tr>
+    <tr><td class="l">Valor em Recorrentes</td><td>Hoje zerado: Valor Estimado e Capacidade de Investimento só existem no funil de Equipamentos e Recorrentes não tem campo de valor obrigatório. Definir como o valor será preenchido</td></tr>
+    <tr><td class="l">Descrições do funil Recorrentes</td><td>No CRM, as descrições de S2 a S4 estão deslocadas uma etapa em relação ao nome. Este guia segue o nome da etapa; validar e corrigir o texto no CRM</td></tr></table>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card lime"><h3>Dúvida sobre o processo</h3><p>Gerente de conta ou gestor comercial da Techgel.</p></div>
+      <div class="card"><h3>O CRM não fez o que deveria</h3><p>Avise o gestor com o nome da negociação. A Autz ajusta a automação.</p></div>
+    </div>
+    <p class="nota" style="margin-top:18px;">© 2026 Autz Soluções Digitais Integradas · CNPJ 54.489.785/0001-37</p>
+  </div>
+</section>
+
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
