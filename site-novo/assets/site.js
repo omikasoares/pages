@@ -77,14 +77,6 @@ var ASSET_BASE = (document.currentScript && document.currentScript.src) ? docume
     window.addEventListener('resize', () => { if (window.innerWidth >= 1100 && mm.classList.contains('is-open')) setMenu(false); });
   }
 
-  /* ---------- Seletor de idioma ---------- */
-  $$('.lang').forEach(group => group.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const code = b.dataset.lang;
-    $$('.lang button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === code)));
-    document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[code];
-  }));
-
   /* ---------- Reveal na rolagem ---------- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -142,11 +134,12 @@ var ASSET_BASE = (document.currentScript && document.currentScript.src) ? docume
   }
 
   /* ---------- FAQ ---------- */
+  $$('.faq-q[aria-expanded="false"]').forEach(q => { document.getElementById(q.getAttribute('aria-controls')).inert = true; });
   $$('.faq-q').forEach(q => q.addEventListener('click', () => {
     const open = q.getAttribute('aria-expanded') !== 'true';
     q.setAttribute('aria-expanded', String(open));
     const a = document.getElementById(q.getAttribute('aria-controls'));
-    a.setAttribute('aria-hidden', String(!open));
+    a.inert = !open;
   }));
 
   /* ---------- Carrossel ---------- */
@@ -165,36 +158,55 @@ var ASSET_BASE = (document.currentScript && document.currentScript.src) ? docume
     track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   });
 
-  /* ---------- Formulário (validação de demonstração, não envia) ---------- */
-  const form = $('#demo-form');
+  /* ---------- Formulário ---------- */
+  // Com data-endpoint: envia em JSON. Sem data-endpoint: não envia nada, avisa e oferece o WhatsApp.
+  const form = $('#form-contato');
   if (form) {
     const rules = {
-      nome: v => v.trim().length >= 2 || 'Conte pra gente o seu nome.',
-      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Use um e-mail válido, de preferência o corporativo.',
-      empresa: v => v.trim().length >= 2 || 'Qual é a empresa?',
-      whats: v => v.replace(/\D/g, '').length >= 10 || 'Informe DDD e número.',
+      nome: i => i.value.trim().length >= 2 || 'Conte pra gente o seu nome.',
+      email: i => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value) || 'Use um e-mail válido, de preferência o corporativo.',
+      empresa: i => i.value.trim().length >= 2 || 'Qual é a empresa?',
+      whats: i => i.value.replace(/\D/g, '').length >= 10 || 'Informe DDD e número.',
+      aceite: i => i.checked || 'Precisamos do seu aceite para entrar em contato.',
     };
     const check = input => {
-      const f = input.closest('.field'); const rule = rules[input.name]; if (!rule) return true;
-      const res = rule(input.value); const ok = res === true;
-      f.classList.toggle('is-error', !ok); f.classList.toggle('is-ok', ok && input.value !== '');
-      const msg = $('.msg span', f); if (msg && !ok) msg.textContent = res;
+      const f = input.closest('.field'), res = rules[input.name](input), ok = res === true;
+      f.classList.toggle('is-error', !ok); f.classList.toggle('is-ok', ok && input.type !== 'checkbox');
+      $('.msg span', f).textContent = ok ? '' : res;
       input.setAttribute('aria-invalid', String(!ok));
       return ok;
     };
-    $$('input', form).forEach(i => i.addEventListener('blur', () => { if (i.value) check(i); }));
-    const wa = form.querySelector('[name="whats"]');
-    wa && wa.addEventListener('input', () => { // máscara (16) 99999-9999
+    const campos = $$('input[name]', form).filter(i => rules[i.name]);
+    campos.forEach(i => i.addEventListener(i.type === 'checkbox' ? 'change' : 'blur', () => { if (i.type === 'checkbox' || i.value) check(i); }));
+    const wa = form.elements.whats;
+    wa.addEventListener('input', () => { // máscara (16) 99999-9999
       const d = wa.value.replace(/\D/g, '').slice(0, 11);
       wa.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
     });
-    form.addEventListener('submit', e => {
+    const mostra = (alvo, texto) => {
+      $$('.form-ok, .form-aviso', form).forEach(x => x.classList.toggle('show', x === alvo));
+      if (texto) $('p', alvo).textContent = texto;
+      alvo.focus();
+    };
+    const paraWhats = () => {
+      const setor = $('input[name="setor"]:checked', form).dataset.nome;
+      const t = `Olá, sou ${form.elements.nome.value.trim()}, da ${form.elements.empresa.value.trim()}. Quero falar com um consultor. Setor: ${setor}. ${form.elements.mensagem.value.trim()}`.trim();
+      $('.form-aviso a', form).href = form.dataset.whatsapp + '?text=' + encodeURIComponent(t);
+    };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      const all = $$('input[name]', form).filter(i => rules[i.name]).map(check);
-      if (all.every(Boolean)) {
-        const btn = $('button[type="submit"]', form); btn.classList.add('is-loading');
-        setTimeout(() => { btn.classList.remove('is-loading'); $('.form-ok', form).classList.add('show'); }, 1100);
-      } else { const bad = $('.is-error input', form); bad && bad.focus(); }
+      if (!campos.map(check).every(Boolean)) { $('[aria-invalid="true"]', form).focus(); return; }
+      paraWhats();
+      const ok = $('.form-ok', form), aviso = $('.form-aviso', form), url = form.dataset.endpoint;
+      if (!url) { mostra(aviso); return; }
+      const btn = $('button[type="submit"]', form); btn.classList.add('is-loading'); btn.disabled = true;
+      try {
+        const corpo = { ...Object.fromEntries(new FormData(form)), aceite: true, pagina: location.pathname, origem: location.search, referencia: document.referrer };
+        const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+        if (!r.ok) throw new Error(r.status);
+        form.reset(); $$('.is-ok', form).forEach(x => x.classList.remove('is-ok')); mostra(ok);
+      } catch { mostra(aviso, 'Não conseguimos enviar agora. Tente de novo ou continue pelo WhatsApp.'); }
+      finally { btn.classList.remove('is-loading'); btn.disabled = false; }
     });
   }
 

@@ -1,0 +1,37 @@
+# Autz
+
+> Consultoria de marketing, vendas e tecnologia para médias e grandes empresas. Conecta processos, sistemas, dados e inteligência artificial em uma operação comercial só.
+
+Fundada em 2021, em Ribeirão Preto/SP. Contato: contato@autz.com.br, +55 (16) 99289-6549. Os clientes dos cases são mantidos em sigilo.
+
+## Soluções
+
+- [Marketing](https://autz.com.br/solucoes/consultoria-de-marketing/): Captação, segmentação, automação e e-mail ligados a vendas. Consultoria de marketing para o cliente chegar pronto para comprar.
+- [Vendas](https://autz.com.br/solucoes/consultoria-de-vendas/): Funil, cadência, atendimento no WhatsApp e gestão do time comercial. Consultoria de vendas e CRM para nenhum negócio ficar esquecido.
+- [Tecnologia](https://autz.com.br/solucoes/consultoria-de-tecnologia/): Consultoria de tecnologia para a operação comercial: sistemas integrados, processos automáticos, dados tratados e painéis para a diretoria.
+- [IA para Negócios](https://autz.com.br/solucoes/consultoria-de-ia/): Consultoria de inteligência artificial com o conhecimento do seu negócio, ligada aos seus sistemas, com equipes treinadas e resultado medido.
+- [Claude para empresas](https://autz.com.br/claude-para-empresas/): como implementar o Claude na empresa, em seis passos, com conta, dados, integração e regras de uso.
+
+## Empresa
+
+- [Método Sem Ilhas](https://autz.com.br/metodo-sem-ilhas/): as cinco etapas da consultoria, com entregas e prazos.
+- [Sobre](https://autz.com.br/sobre/): história, princípios e parcerias.
+- [Contato](https://autz.com.br/contato/): formulário, WhatsApp e e-mail.
+
+## Cases
+
+- [Escola de cursos para contadores aumenta em 54% o retorno dos anúncios](https://autz.com.br/cases/educacao-contadores-retorno-midia/): Com anúncios, checkout e CRM ligados, a escola passou a saber qual campanha vende. O retorno da mídia subiu 54%, e as vendas por mês mais que dobraram.
+- [Instituição de ensino na área da saúde cresce 53% em matrículas com o comercial dividido por vertical](https://autz.com.br/cases/educacao-saude-matriculas/): Interessados que ficavam em planilhas passaram a cair no funil certo, com dono e sem duplicidade. As matrículas foram de 825 para 1.261.
+- [Distribuidora industrial liga o ERP ao CRM e acompanha 1.140 vendas no mesmo funil](https://autz.com.br/cases/industria-energia-crm-erp/): Cada pedido do ERP vira negociação sozinho e o ganho é marcado sem digitação. Em cinco meses e meio, 1.140 vendas ficaram visíveis de ponta a ponta.
+- [Imobiliária entrega 99,5% dos interessados a um corretor entre agosto e outubro de 2026](https://autz.com.br/cases/imobiliaria-roleta-corretores/): Um check-in de plantão e uma roleta automática acabaram com a fila sem dono. De março a junho, dois em cada três interessados ficavam parados.
+- [Grupo de móveis chega a 10 mil atendimentos por mês com chatbot ligado ao ERP](https://autz.com.br/cases/varejo-moveis-chatbot-erp/): O cliente informa o CPF e o chatbot encontra pedido, entrega, montagem e assistência no ERP. A conversa já chega na loja e no setor certos.
+- [Loteadora mais que triplica os interessados qualificados por mês](https://autz.com.br/cases/loteadora-qualificacao-propostas/): Funil com temperatura, motivo de perda padronizado e propostas de imobiliárias parceiras no mesmo CRM. Os qualificados foram de 7 para 23,4 por mês.
+- [Espaço de eventos vende 90% mais eventos com funil, catálogo e painel semanal](https://autz.com.br/cases/eventos-funil-propostas/): As propostas passaram a ter dono, data e valor. De julho a novembro, os eventos vendidos foram de 20 para 38, e o valor vendido subiu 79%.
+- [Fabricante de equipamentos fitness sai de 1 para 148 vendas registradas no CRM](https://autz.com.br/cases/industria-fitness-previsao-vendas/): Cadência de contato, carteira por consultor e funil de previsão deram dono a cada orçamento. As vendas ganhas passaram a ser registradas e previstas.
+- [Rede de seminovos identifica a loja certa pela placa do carro](https://autz.com.br/cases/automotivo-seminovos-distribuicao/): O interessado passou a chegar à loja dona do carro, inclusive o que vem de marketplace.
+- [Indústria de máquinas troca horas de planilha por simulação de financiamento em segundos, dentro do CRM](https://autz.com.br/cases/industria-simulacao-financiamento/): O vendedor simula o financiamento do equipamento direto no negócio do CRM, com os dados do ERP, e gera a proposta na hora.
+- [E-commerce de cama, mesa e banho transforma a base parada em vendas com relacionamento automatizado](https://autz.com.br/cases/ecommerce-relacionamento-automatizado/): Fluxos de relacionamento automáticos, do carrinho abandonado à recompra, transformaram a base de clientes em receita recorrente.
+- [Indústria B2B integra CRM e ERP e o cancelamento volta ao comercial em 1 minuto](https://autz.com.br/cases/industria-b2b-crm-erp/): Pedidos, faturamento e cancelamentos do ERP aparecem no CRM em tempo real, e o vendedor age antes de perder o cliente.
+- [Varejo de colchões quase triplica a base em 3 semanas](https://autz.com.br/cases/varejo-colchoes-base/): Captação estruturada e campanha de conversão fizeram a base de contatos quase triplicar em três semanas.
+- [Instituição de ensino reduz em 86% o custo de disparo de WhatsApp](https://autz.com.br/cases/educacao-whatsapp-custo/): Disparos de WhatsApp reorganizados com automação própria e régua por etapa do funil cortaram o custo sem perder alcance.
+- [Clínica coloca agente de IA para agendar, remarcar e cancelar consultas no sistema](https://autz.com.br/cases/saude-agente-ia-agenda/): Um agente de IA no WhatsApp consulta a agenda real da clínica e agenda, remarca ou cancela, a qualquer hora.
