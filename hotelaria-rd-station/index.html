@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotelaria e RD Station | AUTZ</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --bg2:#001e23; --surface:#00323A; --surface2:#003D47;
+  --lime:#E9FF4A; --lime2:#D2E132; --white:#ffffff;
+  --gray:#7a9fa8; --gray2:#4a7078;
+  --green:#4ade80; --amber:#fbbf24; --red:#E8593C;
+  --border:rgba(233,255,74,0.15); --border-white:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--white); font-family:'Poppins',system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3{margin:0; text-wrap:balance;}
+p{margin:0;}
+.deck{position:fixed; inset:0 0 56px 0;}
+.slide{position:absolute; inset:0; display:none; overflow-y:auto; padding:40px 56px 28px;}
+.slide.ativo{display:flex;}
+.slide-inner{margin:auto; width:100%; max-width:1080px; position:relative;}
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.logo{height:24px; width:auto; display:block;}
+.cliente{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray);}
+.label{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:8px;}
+.titulo{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px;}
+.lede{font-size:16px; color:var(--gray); max-width:74ch; margin-bottom:22px;}
+.lede strong{color:var(--white); font-weight:600;}
+.capa .titulo{font-size:50px; line-height:1.08; margin:10px 0 18px;}
+.capa .lede{font-size:18px;}
+.meta{display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--gray); border-top:1px solid var(--border-white); padding-top:16px; margin-top:26px;}
+.meta strong{color:var(--white); font-weight:600;}
+.card{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:20px 22px; min-width:0;}
+.card.lime{border-color:rgba(233,255,74,.35);}
+.card.ok{border-color:rgba(74,222,128,.35);}
+.card.amb{border-color:rgba(251,191,36,.35);}
+.card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+.card p{font-size:14px; color:var(--gray);}
+.card .n{font-size:12px; font-weight:700; color:var(--lime); letter-spacing:.1em; margin-bottom:6px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+ul.lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+ul.lista li{font-size:14.5px; padding-left:22px; position:relative;}
+ul.lista li::before{content:"→"; position:absolute; left:0; color:var(--lime); font-weight:700;}
+.card.ok ul.lista li::before{content:"✓"; color:var(--green);}
+.pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.pill.ok{background:rgba(74,222,128,.15); color:var(--green);}
+.pill.lime{background:rgba(233,255,74,.12); color:var(--lime);}
+.pill.amb{background:rgba(251,191,36,.14); color:var(--amber);}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.card-head h3{margin:0;}
+.fluxo{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap;}
+.passo{flex:1 1 150px; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px; position:relative; min-width:0;}
+.passo .t{font-size:13px; font-weight:700; color:var(--lime2); margin-bottom:4px;}
+.passo p{font-size:13.5px; color:var(--white); opacity:.9;}
+.seta{align-self:center; color:var(--lime); font-weight:700;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); padding:0 14px 10px 0; border-bottom:1px solid var(--border-white);}
+td{padding:11px 14px 11px 0; border-bottom:1px solid var(--border-white); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.l{font-weight:600; color:var(--lime2); white-space:nowrap;}
+.nota{font-size:12.5px; color:var(--gray); margin-top:14px;}
+.nota strong{color:var(--white);}
+a{color:var(--lime);}
+.barra{position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--bg2); border-top:1px solid var(--border-white); z-index:5;}
+.barra button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--bg2); background:var(--lime); border:0; border-radius:999px; width:44px; height:36px; cursor:pointer;}
+.barra button:disabled{opacity:.25; cursor:default;}
+.contador{font-size:13px; color:var(--gray); min-width:64px; text-align:center;}
+.titulo-atual{flex:1; font-size:13px; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.progresso{position:fixed; left:0; bottom:56px; height:3px; background:var(--lime); transition:width .25s; z-index:5;}
+.mais{position:fixed; left:50%; bottom:68px; transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--bg2); background:var(--lime); padding:6px 14px; border-radius:999px; display:none; pointer-events:none; z-index:6;}
+.mais.visivel{display:block;}
+.dica{font-size:12px; color:var(--gray2); margin-top:14px;}
+/* camada visual */
+body{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(0,180,170,.14), transparent 60%),
+  var(--bg);}
+body::before{content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%); -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--lime),#9dffb0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.label{display:inline-flex; align-items:center; gap:8px;}
+.label::before{content:""; width:18px; height:2px; background:var(--lime); border-radius:2px;}
+.card,.passo{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)) , var(--surface); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.card:hover,.passo:hover{transform:translateY(-3px); border-color:rgba(233,255,74,.35); box-shadow:0 14px 34px -18px rgba(0,0,0,.7);}
+.card.lime{box-shadow:inset 0 2px 0 var(--lime);}
+.card.ok{box-shadow:inset 0 2px 0 var(--green);}
+.card.amb{box-shadow:inset 0 2px 0 var(--amber);}
+.passo .t{display:flex; align-items:center; gap:8px;}
+.passo .t::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(233,255,74,.15);}
+.seta{font-size:18px; animation:pulso 1.6s ease-in-out infinite;}
+@keyframes pulso{0%,100%{transform:translateX(0); opacity:.6} 50%{transform:translateX(4px); opacity:1}}
+.slide.ativo .slide-inner > *{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .slide-inner > *:nth-child(2){animation-delay:.05s}
+.slide.ativo .slide-inner > *:nth-child(3){animation-delay:.12s}
+.slide.ativo .slide-inner > *:nth-child(4){animation-delay:.2s}
+.slide.ativo .slide-inner > *:nth-child(5){animation-delay:.28s}
+.slide.ativo .slide-inner > *:nth-child(6){animation-delay:.36s}
+.slide.ativo .slide-inner > *:nth-child(7){animation-delay:.44s}
+@keyframes entra{from{opacity:0; transform:translateY(16px); filter:blur(6px)} to{opacity:1; transform:none; filter:none}}
+.slide.ativo .grid-3 > *{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.ativo .grid-3 > *:nth-child(2){animation-delay:.28s}
+.slide.ativo .grid-3 > *:nth-child(3){animation-delay:.36s}
+@keyframes cresce{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.capa-grid{display:grid; grid-template-columns:1.5fr .6fr; gap:40px; align-items:center;}
+.table-scroll{overflow-x:auto; max-width:100%;}
+.versao{display:inline-flex; align-items:center; gap:0; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:clamp(20px,3.4vw,40px); font-weight:700; letter-spacing:.02em; background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:14px 20px; box-shadow:0 0 50px -18px rgba(233,255,74,.45);}
+.versao span{padding:0 2px; position:relative;}
+.versao .a{color:#9dffb0;} .versao .d{color:var(--lime);} .versao .n{color:#7fd4ff;} .versao .v{color:#ffb38a;}
+.versao-leg{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px;}
+.versao-leg div{background:var(--surface); border:1px solid var(--border-white); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--gray);}
+.versao-leg b{display:block; font-family:ui-monospace,Menlo,monospace; font-size:14px;}
+.versao-leg .a b{color:#9dffb0;} .versao-leg .d b{color:var(--lime);} .versao-leg .n b{color:#7fd4ff;} .versao-leg .v b{color:#ffb38a;}
+.etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin:8px 0 6px;}
+.etapas::before{content:""; position:absolute; left:12%; right:12%; top:27px; height:3px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:3px;}
+.etp{text-align:center; padding:0 10px; position:relative;}
+.etp .bola{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:3px solid var(--lime); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--lime); box-shadow:0 0 0 8px rgba(233,255,74,.08); position:relative; z-index:1;}
+.etp.auto .bola{background:var(--lime); color:var(--bg2);}
+.etp h3{font-size:15px; margin-bottom:6px;}
+.etp p{font-size:13px; color:var(--gray);}
+.etp .quem{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(127,212,255,.12); color:#7fd4ff;}
+.etp.auto .quem{background:rgba(233,255,74,.12); color:var(--lime);}
+.nota-rd{background:#ffffff; color:#1f2d3d; border-radius:14px; padding:16px 18px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); position:relative; min-width:0;}
+.nota-rd .cab{display:flex; align-items:center; gap:10px; border-bottom:1px solid #e6ebf0; padding-bottom:10px; margin-bottom:10px;}
+.nota-rd .ic{width:30px; height:30px; border-radius:8px; background:#fff4cc; color:#a37a00; display:flex; align-items:center; justify-content:center; flex:none;}
+.nota-rd .cab b{font-size:13px; display:block;}
+.nota-rd .cab small{font-size:11.5px; color:#7a8794;}
+.nota-rd .tag-auto{margin-left:auto; font-size:10.5px; font-weight:700; background:#eef7ff; color:#1a6fd1; padding:3px 8px; border-radius:999px; white-space:nowrap;}
+.nota-rd p{font-size:13px; line-height:1.55;}
+.nota-rd .dest{background:#f6f8fa; border-radius:8px; padding:8px 10px; margin:8px 0; font-size:13px;}
+.nota-rd .dest b{color:#0b5c4b;}
+.nota-rd ul{list-style:none; margin:6px 0 0; padding:0; columns:3; column-gap:14px; font-size:12.5px;}
+.nota-rd li{padding:2px 0; break-inside:avoid; border-bottom:1px dashed #edf1f4;}
+.nota-rd li b{display:inline-block; min-width:30px; color:#0b5c4b;}
+.nota-rd li{animation:entra .4s both; animation-delay:calc(var(--k,0) * 25ms + .3s);}
+.lado{display:grid; grid-template-columns:1.15fr .85fr; gap:22px; align-items:start;}
+.leitura{display:flex; flex-direction:column; gap:10px;}
+.leitura .item{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:12px 14px;}
+.leitura .num{width:30px; height:30px; border-radius:50%; background:rgba(233,255,74,.12); color:var(--lime); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;}
+.leitura h3{font-size:14px; margin-bottom:2px;}
+.leitura p{font-size:13px; color:var(--gray);}
+.juros{display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center;}
+.prod{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:14px 16px;}
+.prod .lin{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-white); font-size:14px;}
+.prod .lin:last-child{border-bottom:none; font-weight:700;}
+.prod .barra-p{grid-column:1/-1; height:8px; background:var(--bg2); border-radius:6px; overflow:hidden;}
+.prod .barra-p i{display:block; height:100%; background:var(--gray2); transform-origin:left; animation:cresce .9s .4s both;}
+.prod.depois .barra-p i{background:linear-gradient(90deg,var(--lime),#9dffb0);}
+.prod h3{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); margin-bottom:6px;}
+.mais10{font-size:13px; font-weight:800; color:var(--bg2); background:var(--lime); border-radius:999px; padding:8px 12px; white-space:nowrap; box-shadow:0 0 30px -6px rgba(233,255,74,.6);}
+.rotina{display:flex; gap:14px; align-items:flex-start;}
+.rotina .rel{flex:none; width:64px; height:64px; border-radius:16px; background:var(--bg2); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--lime); font-weight:800; font-size:18px; line-height:1;}
+.rotina .rel small{font-size:10px; color:var(--gray); font-weight:600; margin-top:4px;}
+.rotina h3{font-size:15px; margin-bottom:4px;}
+.rotina p{font-size:13.5px; color:var(--gray);}
+.pulso{animation:respira 2.4s ease-in-out infinite;}
+@keyframes respira{0%,100%{box-shadow:0 0 0 0 rgba(233,255,74,.0)} 50%{box-shadow:0 0 0 8px rgba(233,255,74,.10)}}
+.capa-vis{position:relative; display:flex; flex-direction:column; gap:12px; align-items:stretch; max-width:340px; margin-left:auto; width:100%;}
+.mini{background:var(--surface); border:1px solid var(--border-white); border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:12px; animation:entra .6s both;}
+.mini:nth-child(2){animation-delay:.25s; margin-left:22px;} .mini:nth-child(3){animation-delay:.45s; margin-left:44px;}
+.mini .ico{width:34px; height:34px; border-radius:10px; background:rgba(233,255,74,.12); color:var(--lime); display:flex; align-items:center; justify-content:center; flex:none;}
+.mini b{font-size:13.5px; display:block;}
+.mini small{font-size:12px; color:var(--gray);}
+.ico svg{width:18px; height:18px;}
+.badge-novo{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:3px 8px; border-radius:6px; background:var(--lime); color:var(--bg2); margin-left:8px; vertical-align:middle;}
+table.reps td,table.reps th{font-size:13px;}
+.ok-t{color:var(--green); font-weight:600;} .no-t{color:#ff8a70; font-weight:600;}
+.res td.l{white-space:normal;}
+.mail{background:#F1F4F5; border-radius:14px; padding:12px; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); min-width:0;}
+.mail .in{background:#fff; border-radius:10px; overflow:hidden; color:#0F2A30;}
+.mail .hd{background:#00272C; padding:14px 16px;}
+.mail .hd small{display:block; font-size:10px; font-weight:700; letter-spacing:.1em; color:#E9FF4A; text-transform:uppercase;}
+.mail .hd b{display:block; font-size:15px; color:#fff; margin-top:4px; line-height:1.3;}
+.mail .bd{padding:12px 16px; font-size:12.5px; line-height:1.5;}
+.mail .al{background:#FFF4E5; border-left:3px solid #E8890C; border-radius:5px; padding:8px 10px; font-weight:700; color:#7A4504; margin:8px 0;}
+.mail .ln{display:grid; grid-template-columns:110px 1fr; gap:8px; padding:5px 0; border-bottom:1px solid #E6ECEE;}
+.mail .ln span{color:#5B7076;} .mail .ln b{font-size:12.5px;}
+.mail .bt{display:inline-block; margin-top:10px; background:#00272C; color:#fff; font-weight:700; font-size:12px; padding:8px 12px; border-radius:6px;}
+.campo{display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; background:var(--bg2); border:1px solid var(--border); color:var(--lime2); padding:2px 8px; border-radius:6px;}
+table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:normal; min-width:130px;}
+.q{font-style:normal; color:#d9e7ea; background:rgba(255,255,255,.04); border-left:2px solid var(--lime2); padding:2px 8px; display:inline-block; border-radius:4px;}
+.slide-inner{min-width:0;}
+.fluxo6{flex-wrap:nowrap; gap:6px;} .fluxo6 .passo{flex:1 1 0; padding:12px 12px;} @media (max-width:900px){.fluxo6{flex-wrap:wrap;} .fluxo6 .passo{flex:1 1 140px;}}
+@media (max-width:760px){
+  table.ficha,table.res{display:block;} table.ficha tbody,table.res tbody{display:block;}
+  table.ficha tr,table.res tr{display:block; padding:12px 0; border-bottom:1px solid var(--border-white);}
+  table.ficha tr:first-child,table.res tr:first-child{display:none;}
+  table.ficha td,table.res td{display:block; border:0; padding:3px 0;}
+  table.ficha td.l,table.res td.l{font-size:14px; padding-bottom:6px;}
+  .q{display:block;}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important; transition:none !important;} }
+@media (min-width:761px) and (max-height:820px){
+  .slide{padding:24px 48px 16px;}
+  .topo{margin-bottom:12px;}
+  .titulo{font-size:25px; margin-bottom:6px;}
+  .lede{font-size:14.5px; margin-bottom:14px;}
+  .card{padding:14px 18px;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  ul.lista{gap:5px;}
+  ul.lista li{font-size:13.5px;}
+  .nota{margin-top:8px; font-size:12px;}
+  td{padding:7px 12px 7px 0; font-size:13px;}
+  .nota-rd{padding:12px 14px;} .nota-rd ul{font-size:12px;} .nota-rd li{padding:1px 0;}
+  .etp .bola{width:48px; height:48px; font-size:17px;} .etapas::before{top:23px;}
+  .leitura .item{padding:9px 12px;}
+  .versao{padding:10px 16px;}
+}
+@media (max-width:900px){ .lado{grid-template-columns:1fr;} .nota-rd ul{columns:2;} }
+@media (max-width:760px){
+  .slide{padding:24px 18px 20px;}
+  .titulo{font-size:23px;}
+  .capa .titulo{font-size:34px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .barra{padding:0 12px;}
+  .dica{display:none;}
+  .seta{display:none;}
+  .capa-grid{grid-template-columns:1fr; gap:20px;}
+  .etapas{grid-template-columns:1fr 1fr; row-gap:22px;} .etapas::before{display:none;}
+  .versao-leg{grid-template-columns:1fr 1fr;}
+  .juros{grid-template-columns:1fr;} .mais10{justify-self:center;}
+  .capa-vis{margin:0 auto;} .mini:nth-child(2),.mini:nth-child(3){margin-left:0;}
+}
+@media print{
+  html,body{height:auto;} body{overflow:visible;}
+  .deck{position:static;} .slide{position:static; display:flex !important; min-height:100vh; page-break-after:always;}
+  .barra,.progresso,.mais{display:none;}
+}
+
+#feixes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.feixe{position:absolute; border-radius:999px; opacity:0; mix-blend-mode:screen; filter:blur(.5px);}
+.feixe.h{height:1px; width:90px; background:linear-gradient(90deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+.feixe.v{width:1px; height:90px; background:linear-gradient(180deg, transparent, rgba(233,255,74,.4), transparent); box-shadow:0 0 4px rgba(233,255,74,.25);}
+@keyframes feixe-h{0%{transform:translateX(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateX(100vw); opacity:0;}}
+@keyframes feixe-v{0%{transform:translateY(-100px); opacity:0;} 20%{opacity:.5;} 80%{opacity:.5;} 100%{transform:translateY(100vh); opacity:0;}}
+.deck{z-index:1;}
+.cr{display:grid; grid-template-columns:repeat(var(--w),1fr); gap:10px; position:relative;}
+.cr::before{content:""; position:absolute; left:0; right:0; top:11px; height:2px; background:linear-gradient(90deg,var(--lime),#9dffb0); transform-origin:left; animation:cresce 1.2s .2s cubic-bezier(.2,.7,.2,1) both; border-radius:2px;}
+.cr-col{display:flex; flex-direction:column; gap:8px; min-width:0;}
+.cr-s{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); background:var(--bg); align-self:flex-start; padding:4px 10px; border:1px solid var(--border); border-radius:999px; position:relative; z-index:1; margin-bottom:6px;}
+.cr-m{background:var(--surface); border:1px solid var(--border-white); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; animation:entra .5s both;}
+.cr-m.uso{border-color:rgba(74,222,128,.45); box-shadow:inset 0 2px 0 var(--green);}
+.cr-m .pill{align-self:flex-start;}
+.cr-m.uso .pill{background:rgba(74,222,128,.15); color:var(--green);}
+.cr-r{font-size:12px; font-weight:800; color:var(--lime);}
+.cr-n{font-size:13.5px; font-weight:600; line-height:1.35;}
+.cr-vazio{font-size:12.5px; color:var(--gray); border:1px dashed var(--border); border-radius:12px; padding:10px 12px;}
+.passo.feito{border-color:rgba(74,222,128,.35);} .passo.hoje{border-color:rgba(233,255,74,.5); box-shadow:0 0 0 4px rgba(233,255,74,.08);}
+.passo .t .pill{margin-left:auto;}
+.cr-m.hoje{border-color:rgba(233,255,74,.6); box-shadow:0 0 0 4px rgba(233,255,74,.08);}
+.glos .num{font-size:14px;}
+.usol{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:-8px 0 16px; padding:10px 14px; border-radius:12px; background:rgba(74,222,128,.08); border:1px solid rgba(74,222,128,.35); font-size:14px; color:var(--gray);} .usol strong{color:var(--white);}
+.sub-t{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); margin:0 0 8px;}
+.pqs{gap:12px;}
+.pq{padding:14px 16px;} .pq ul.lista{gap:5px;} .pq ul.lista li{font-size:13.5px;}
+.faz{margin-top:12px; padding:14px 18px;}
+.fzs{display:flex; flex-direction:column; gap:6px;}
+.fz{font-size:13.5px; color:var(--gray); line-height:1.5;}
+.fz b{color:var(--lime2); margin-right:8px; font-weight:700;}
+.fz span + span::before{content:" · "; color:var(--gray2);}
+.fz span{color:var(--white); opacity:.9;}
+.leitura.grid-3,.leitura.grid-2{display:grid; gap:10px;}
+.leitura.grid-3{grid-template-columns:repeat(3,1fr);} .leitura.grid-2{grid-template-columns:repeat(2,1fr);}
+.leitura h3 .pill{margin-left:6px; vertical-align:middle;}
+@media (max-width:900px){.cr{grid-template-columns:1fr 1fr;} .cr::before{display:none;} .leitura.grid-3{grid-template-columns:1fr 1fr;}}
+@media (max-width:760px){.cr{grid-template-columns:1fr;} .leitura.grid-3,.leitura.grid-2{grid-template-columns:1fr;}}
+@media print{#feixes{display:none;}}
+.validar{display:inline-block; font-size:.78em; font-weight:700; color:#fbbf24; border:1px solid rgba(251,191,36,.5); border-radius:999px; padding:1px 8px; margin-left:4px; white-space:nowrap;}
+
+/* hotelaria */
+:root{--gray:#9dbcc3; --gray2:#6f959d;}
+.svc{background:rgba(127,212,255,.14); color:#7fd4ff;}
+.mapa{width:100%; height:auto; display:block;}
+.mapa text{font-family:'Poppins',system-ui,sans-serif;}
+.mapa .cx{fill:#00323A; stroke:rgba(255,255,255,.16); stroke-width:1.2;}
+.mapa .hub{fill:#E9FF4A;}
+.mapa .rd{fill:#003D47; stroke:rgba(233,255,74,.55); stroke-width:1.4;}
+.mapa .t{fill:#fff; font-size:16px; font-weight:700;} .mapa .s{fill:#b9d0d5; font-size:13px;}
+.mapa .hub-t{fill:#00272C; font-size:18px; font-weight:800;} .mapa .hub-s{fill:#00272C; font-size:13px; font-weight:500;}
+.mapa .k{fill:#9dbcc3; font-size:13px; font-weight:600;}
+.mapa .ida{fill:none; stroke:#E9FF4A; stroke-width:2.4; stroke-dasharray:7 7; animation:anda 1.6s linear infinite;}
+.mapa .volta{fill:none; stroke:#7fd4ff; stroke-width:2.2; stroke-dasharray:3 7; animation:anda 1.8s linear infinite;}
+@keyframes anda{to{stroke-dashoffset:-28}}
+.mapa-m{display:none; flex-direction:column; gap:10px;}
+.mapa-m .passo{flex:none;} .mapa-m .desce{color:var(--lime); text-align:center; font-weight:700; line-height:1;}
+.linha{display:grid; grid-template-columns:repeat(8,1fr); position:relative; margin:30px 0 26px;}
+.linha::before{content:""; position:absolute; left:6%; right:6%; top:8px; height:3px; border-radius:3px; background:var(--lime); transform-origin:left; animation:cresce 1.2s .2s both;}
+.pt{padding:0 8px; text-align:center;} .pt i{display:block; width:19px; height:19px; margin:0 auto 14px; border-radius:50%; background:var(--bg); border:4px solid var(--lime); position:relative; z-index:1;}
+.pt h3{font-size:14.5px; margin-bottom:5px;} .pt p{font-size:13px; color:var(--gray); line-height:1.45;}
+.reg td{font-size:13.5px;} .reg td:nth-child(4){color:#fff;} .reg .pill{letter-spacing:.02em; text-transform:none; font-size:12px;}
+.pecas{display:grid; gap:18px;} .pecas.q{all:unset; display:grid; grid-template-columns:repeat(4,1fr); gap:18px;} .pecas.t{grid-template-columns:repeat(3,1fr);}
+.peca{display:flex; flex-direction:column; gap:10px; text-decoration:none; color:var(--white); min-width:0;}
+.peca .jan{display:block; height:min(46vh,400px); border-radius:10px; overflow:hidden; background:#EAEEF4; border:1px solid var(--border-white); transition:border-color .25s;}
+.peca:hover .jan,.peca:focus-visible .jan{border-color:var(--lime);} .peca img{width:100%; display:block;}
+.peca b{font-size:14.5px; display:block;} .peca small{font-size:13px; color:var(--gray); display:block; line-height:1.45;} .peca u{font-size:13px; font-weight:600; color:var(--lime); text-underline-offset:3px;}
+.funil{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:18px;}
+.funil div{background:var(--surface); border-top:3px solid var(--lime); border-radius:0 0 10px 10px; padding:14px;} .funil b{font-size:14.5px; display:block; margin-bottom:4px;} .funil span{font-size:13px; color:var(--gray); display:block; line-height:1.45;}
+.fontes{font-size:12.5px; color:var(--gray); margin-top:14px;}
+:focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+.barra button{width:48px; height:44px;}
+@media (min-width:761px) and (max-height:820px){.linha{margin:20px 0 18px;} .reg td{padding:6px 12px 6px 0;} .peca .jan{height:min(42vh,340px);} .pecas.t .jan{height:400px;}}
+@media (max-width:900px){.pecas.q{grid-template-columns:1fr 1fr;}}
+@media (max-width:760px){
+ .mapa{display:none;} .mapa-m{display:flex;}
+ .linha{grid-template-columns:1fr; gap:14px;} .linha::before{left:8px; right:auto; top:6px; bottom:20px; width:3px; height:auto; animation:none;}
+ .pt{text-align:left; padding:0 0 0 34px; position:relative;} .pt i{position:absolute; left:0; top:2px; margin:0;}
+ .pecas.t{grid-template-columns:1fr;} .peca .jan{height:240px;} .pecas.t .jan{height:400px;} .funil{grid-template-columns:1fr;}
+ table.res td::before{content:attr(data-r); display:block; font-size:12px; font-weight:600; color:var(--gray);} table.res td.l::before{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="feixes" aria-hidden="true"></div>
+<main class="deck" id="deck">
+<section class="slide capa" data-titulo="Capa"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><div class="capa-grid"><div><h1 class="titulo">Da cotação à próxima estadia, <em>o hotel conversa com o mesmo hóspede</em></h1>
+<p class="lede">Como ligar reservas, PMS e RD Station em uma jornada só, com a AUTZ cuidando da gestão, da implementação e da integração.</p>
+<div class="meta"><span>Preparado pela <strong>AUTZ</strong></span><span>Consultoria parceira TOTVS, especializada na unidade de negócios <strong>RD Station, nível Diamante</strong></span></div>
+<p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p></div>
+<div class="capa-vis" aria-hidden="true"><div class="mini"><div><b>Reserva confirmada</b><small>PMS avisa o RD pelo iPaaS</small></div></div><div class="mini"><div><b>Faltam 7 dias</b><small>e-mail de preferências</small></div></div><div class="mini"><div><b>Check-in é hoje</b><small>e-mail e WhatsApp pela manhã</small></div></div></div></div></div></section>
+
+<section class="slide " data-titulo="O que a rede precisa"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">A rede pede. <em>A AUTZ faz.</em></h2><p class="lede">Uma rede de hotéis não precisa aprender mais uma ferramenta. Precisa que a comunicação com o hóspede saia certa, na hora certa.</p><div class="grid-3"><div class="card lime"><h3>Operação feita por nós</h3><ul class="lista"><li>A equipe do hotel manda o pedido</li><li>A AUTZ escreve, monta, testa e envia</li><li>Nada sai sem aprovação da rede</li></ul></div><div class="card lime"><h3>Sistemas ligados</h3><ul class="lista"><li>Reservas e PMS chegam ao RD pelo iPaaS</li><li>Sem planilha exportada à mão</li><li>Falha de integração é registrada e tratada</li></ul></div><div class="card lime"><h3>Hóspede de vários países</h3><ul class="lista"><li>Mensagem no idioma do contato</li><li>Texto adaptado, e não só traduzido</li><li>Consentimento e descadastro no padrão europeu</li></ul></div></div></div></section>
+
+<section class="slide " data-titulo="Mapa mental da operação"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">O caminho da reserva <em>até a mensagem</em></h2><svg class="mapa" viewBox="0 0 1120 470" role="img" aria-label="Omnibees, Booking e site enviam reservas para a agenda, que alimenta o PMS. O iPaaS leva os dados do PMS ao RD Vendas, RD Marketing e RD Atendimento, e traz de volta preferências, consentimento e avaliação.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E9FF4A"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7fd4ff"/></marker></defs>
+<path class="ida" marker-end="url(#a)" d="M186 61C226 61 214 175 250 175"/><path class="ida" marker-end="url(#a)" d="M186 185H250"/><path class="ida" marker-end="url(#a)" d="M186 309C226 309 214 195 250 195"/>
+<path class="ida" marker-end="url(#a)" d="M424 185H478"/><path class="ida" marker-end="url(#a)" d="M662 185H716"/>
+<path class="ida" marker-end="url(#a)" d="M878 175C914 175 898 61 934 61"/><path class="ida" marker-end="url(#a)" d="M878 185H934"/><path class="ida" marker-end="url(#a)" d="M878 195C914 195 898 309 934 309"/>
+<path class="volta" marker-end="url(#b)" d="M1027 356V410H797V270"/><path class="volta" marker-end="url(#b)" d="M797 410H570V270"/><rect class="cx" x="0" y="14" width="186" height="94" rx="12"/><text class="t" x="16" y="43">Omnibees</text><text class="s" x="16" y="67">motor de reservas</text><text class="s" x="16" y="88">e distribuição</text><rect class="cx" x="0" y="138" width="186" height="94" rx="12"/><text class="t" x="16" y="167">Booking</text><text class="s" x="16" y="191">reserva com e-mail</text><text class="s" x="16" y="212">mascarado</text><rect class="cx" x="0" y="262" width="186" height="94" rx="12"/><text class="t" x="16" y="291">Site do hotel</text><text class="s" x="16" y="315">cotação e busca</text><text class="s" x="16" y="336">sem reserva</text><rect class="cx" x="252" y="114" width="172" height="142" rx="12"/><text class="t" x="268" y="143">Reservas</text><text class="s" x="268" y="167">datas da estadia</text><text class="s" x="268" y="188">quarto e tarifa</text><text class="s" x="268" y="209">canal de origem</text><text class="s" x="268" y="230">confirmada ou não</text><rect class="cx" x="480" y="114" width="182" height="142" rx="12"/><text class="t" x="496" y="143">PMS e ERP</text><text class="s" x="496" y="167">cadastro do hóspede</text><text class="s" x="496" y="188">check-in e check-out</text><text class="s" x="496" y="209">consumo</text><text class="s" x="496" y="230">histórico</text><rect class="hub" x="718" y="114" width="160" height="142" rx="12"/><text class="hub-t" x="734" y="143">iPaaS</text><text class="hub-s" x="734" y="167">junta cadastros</text><text class="hub-s" x="734" y="188">checa permissão</text><text class="hub-s" x="734" y="209">entrega na hora</text><text class="hub-s" x="734" y="230">registra falhas</text><rect class="rd" x="936" y="14" width="184" height="94" rx="12"/><text class="t" x="952" y="43">RD Vendas</text><text class="s" x="952" y="67">cotações, grupos</text><text class="s" x="952" y="88">e eventos</text><rect class="rd" x="936" y="138" width="184" height="94" rx="12"/><text class="t" x="952" y="167">RD Marketing</text><text class="s" x="952" y="191">réguas, e-mails</text><text class="s" x="952" y="212">e idioma</text><rect class="rd" x="936" y="262" width="184" height="94" rx="12"/><text class="t" x="952" y="291">RD Atendimento</text><text class="s" x="952" y="315">WhatsApp, fila</text><text class="s" x="952" y="336">e conversas</text><path d="M0 410h26" class="ida"/><text class="k" x="36" y="415">vai do hotel para o RD</text><path d="M0 440h26" class="volta"/><text class="k" x="36" y="445">volta do RD para o hotel</text><text class="s" x="570" y="440" style="fill:#fff">Preferências, horário de chegada, consentimento, descadastro e avaliação</text></svg><div class="mapa-m"><div class="passo"><div class="t">Omnibees, Booking e site</div><p>reserva, cotação e busca sem reserva</p></div><div class="desce" aria-hidden="true">↓</div><div class="passo"><div class="t">Reservas</div><p>datas, quarto, tarifa, canal e status</p></div><div class="desce" aria-hidden="true">↓</div><div class="passo"><div class="t">PMS e ERP</div><p>cadastro, check-in, check-out, consumo e histórico</p></div><div class="desce" aria-hidden="true">↓</div><div class="passo"><div class="t">iPaaS</div><p>junta cadastros, checa permissão, entrega e registra falhas</p></div><div class="desce" aria-hidden="true">↓</div><div class="passo"><div class="t">RD Vendas, RD Marketing e RD Atendimento</div><p>negócios, réguas, e-mails e WhatsApp</p></div><div class="card"><h3>O que volta para o hotel</h3><p>Preferências, horário de chegada, consentimento, descadastro e avaliação.</p></div></div></div></section>
+
+<section class="slide " data-titulo="Dados que vão e voltam"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Cada dado <em>tem um motivo</em></h2><p class="lede">Só passa pela integração o que muda uma mensagem ou ajuda a equipe.</p><div class="table-scroll"><table class="res reg"><tr><th>Evento</th><th>Caminho</th><th>Dados</th><th>O que acontece</th></tr><tr><td class=l data-r="Evento">Pedido de cotação</td><td data-r="Caminho">Site ou WhatsApp para RD Vendas</td><td data-r="Dados">Nome, contato, datas, hóspedes, hotel</td><td data-r="O que acontece">Abre negócio e tarefa para reservas</td></tr><tr><td class=l data-r="Evento">Reserva confirmada</td><td data-r="Caminho">PMS para RD Marketing</td><td data-r="Dados">Datas, quarto, canal, idioma</td><td data-r="O que acontece">Começa a régua de pré-estadia</td></tr><tr><td class=l data-r="Evento">Check-in feito</td><td data-r="Caminho">PMS para RD Marketing e Atendimento</td><td data-r="Dados">Status "hospedado"</td><td data-r="O que acontece">Pausa as ofertas e libera o canal da estadia</td></tr><tr><td class=l data-r="Evento">Check-out feito</td><td data-r="Caminho">PMS para RD Marketing</td><td data-r="Dados">Data de saída e valor da estadia</td><td data-r="O que acontece">Dispara a pesquisa e conta para o retorno</td></tr><tr><td class=l data-r="Evento">Resposta do hóspede</td><td data-r="Caminho">RD para PMS</td><td data-r="Dados">Preferências, chegada, nota</td><td data-r="O que acontece">Recepção vê antes de receber</td></tr><tr><td class=l data-r="Evento">Permissão</td><td data-r="Caminho">RD para PMS e de volta</td><td data-r="Dados">Consentimento, data, origem, descadastro</td><td data-r="O que acontece">Todos os sistemas respeitam a mesma escolha</td></tr></table></div><p class="nota"><strong>Atenção à Booking:</strong> o hotel recebe um e-mail mascarado, que não serve para relacionamento. O contato próprio e a permissão são pedidos no check-in.</p></div></section>
+
+<section class="slide " data-titulo="Jornada do hóspede"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Oito momentos, <em>uma conversa só</em></h2><p class="lede">A data da estadia comanda a régua. Se a reserva muda ou é cancelada no PMS, as mensagens mudam junto.</p><div class="linha"><div class="pt"><i></i><h3>Cotação</h3><p>responder rápido e com contexto</p></div><div class="pt"><i></i><h3>Reserva</h3><p>confirmar e tranquilizar</p></div><div class="pt"><i></i><h3>Pré-estadia</h3><p>conhecer as preferências</p></div><div class="pt"><i></i><h3>Check-in</h3><p>chegar sem fila</p></div><div class="pt"><i></i><h3>Estadia</h3><p>resolver antes da reclamação</p></div><div class="pt"><i></i><h3>Check-out</h3><p>sair sem pendência</p></div><div class="pt"><i></i><h3>Avaliação</h3><p>ouvir todos os hóspedes</p></div><div class="pt"><i></i><h3>Retorno</h3><p>voltar direto com o hotel</p></div></div><div class="grid-2"><div class="card"><h3>Reserva abandonada</h3><p>Quem buscou datas, deixou contato e parou recebe um convite para retomar. A régua é interrompida assim que a reserva entra.</p></div><div class="card"><h3>Grupos e eventos</h3><p>Casamentos, empresas e agências seguem um funil próprio no RD Vendas, com proposta, bloqueio de quartos e prazo.</p></div></div></div></section>
+
+<section class="slide " data-titulo="Antes da estadia"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Antes da chegada: <em>gatilho, canal e mensagem</em></h2><div class="table-scroll"><table class="res reg"><tr><th>Momento</th><th>Gatilho</th><th>Canal</th><th>Mensagem</th><th>Tipo</th></tr><tr><td class=l data-r="Momento">Cotação</td><td data-r="Gatilho">Pedido no site ou WhatsApp</td><td data-r="Canal">WhatsApp e tarefa no RD Vendas</td><td data-r="Mensagem">“Recebemos seu pedido para 12 a 15 de março. Prefere quarto com varanda?”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Cotação sem resposta</td><td data-r="Gatilho">24 horas depois do envio</td><td data-r="Canal">WhatsApp ou e-mail</td><td data-r="Mensagem">“Ficou alguma dúvida sobre os quartos? Posso ajudar por aqui.”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Reserva abandonada</td><td data-r="Gatilho">1 hora sem concluir, com contato e permissão</td><td data-r="Canal">E-mail</td><td data-r="Mensagem">“Quer retomar de onde parou? Suas datas estão salvas.”</td><td data-r="Tipo"><span class="pill lime">Oferta</span></td></tr><tr><td class=l data-r="Momento">Reserva confirmada</td><td data-r="Gatilho">Status confirmado no PMS</td><td data-r="Canal">E-mail</td><td data-r="Mensagem">“Tudo certo com a sua reserva. Guarde estes dados.”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Pré-estadia</td><td data-r="Gatilho">7 dias antes da entrada</td><td data-r="Canal">E-mail e WhatsApp</td><td data-r="Mensagem">“Falta uma semana. Como você gosta de chegar?”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Check-in</td><td data-r="Gatilho">Manhã do dia da entrada</td><td data-r="Canal">E-mail e WhatsApp</td><td data-r="Mensagem">“Seu check-in é hoje. Preencha a ficha e pegue a chave sem fila.”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr></table></div><p class="nota"><strong>Serviço</strong> trata da reserva. <strong>Oferta</strong> só sai para quem deu permissão ou se encaixa na exceção de cliente. Os prazos são ponto de partida e mudam conforme o hotel.</p></div></section>
+
+<section class="slide " data-titulo="Durante e depois"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Da estadia ao retorno: <em>cuidar, ouvir, convidar</em></h2><div class="table-scroll"><table class="res reg"><tr><th>Momento</th><th>Gatilho</th><th>Canal</th><th>Mensagem</th><th>Tipo</th></tr><tr><td class=l data-r="Momento">Estadia</td><td data-r="Gatilho">Segundo dia de hospedagem</td><td data-r="Canal">WhatsApp</td><td data-r="Mensagem">“Está tudo certo com o quarto? Se precisar, é só responder.”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Problema relatado</td><td data-r="Gatilho">Resposta negativa na conversa</td><td data-r="Canal">RD Atendimento, fila da recepção</td><td data-r="Mensagem">“Já avisei a equipe. Alguém fala com você em instantes.”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Check-out</td><td data-r="Gatilho">Véspera da saída</td><td data-r="Canal">WhatsApp</td><td data-r="Mensagem">“Sua saída é amanhã até as 12h. Quer deixar a conta pronta?”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Avaliação</td><td data-r="Gatilho">1 dia depois da saída</td><td data-r="Canal">E-mail</td><td data-r="Mensagem">“Como foi ficar com a gente? Um clique já ajuda.”</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Nota baixa</td><td data-r="Gatilho">Nota 1 ou 2 na pesquisa</td><td data-r="Canal">Tarefa para a gerência</td><td data-r="Mensagem">Contato pessoal da gerência, com o histórico em mãos</td><td data-r="Tipo"><span class="pill svc">Serviço</span></td></tr><tr><td class=l data-r="Momento">Retorno</td><td data-r="Gatilho">Meses depois, perto da mesma época</td><td data-r="Canal">E-mail</td><td data-r="Mensagem">“A quarta noite é por nossa conta, reservando direto.”</td><td data-r="Tipo"><span class="pill lime">Oferta</span></td></tr></table></div><p class="nota">O convite para avaliar em público vai para todos os hóspedes, com nota alta ou baixa.</p></div></section>
+
+<section class="slide " data-titulo="Grupos e eventos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Grupos e eventos <em>pedem um funil próprio</em></h2><p class="lede">O ciclo é mais longo, há mais gente decidindo e o bloqueio de quartos tem prazo.</p><div class="funil"><div><b>Pedido</b><span>tipo de evento, datas, número de quartos</span></div><div><b>Disponibilidade</b><span>consulta ao PMS e aos salões</span></div><div><b>Proposta</b><span>enviada com data de validade</span></div><div><b>Bloqueio</b><span>quartos reservados até o prazo do sinal</span></div><div><b>Contrato</b><span>lista de hóspedes e operação</span></div></div><div class="grid-3"><div class="card "><h3>Automático no RD Vendas</h3><ul class="lista"><li>Tarefa quando a proposta fica sem retorno</li><li>Aviso antes de vencer o bloqueio</li><li>Motivo registrado em toda perda</li></ul></div><div class="card "><h3>Depois do contrato</h3><ul class="lista"><li>Cada convidado entra na régua de pré-estadia</li><li>Comunicação com a identidade do evento</li><li>Contato único para o organizador</li></ul></div><div class="card "><h3>Depois do evento</h3><ul class="lista"><li>Pesquisa com o organizador</li><li>Convite para a próxima edição</li><li>Convidado só recebe ofertas se autorizar</li></ul></div></div></div></section>
+
+<section class="slide " data-titulo="E-mails de hotel"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Modelos de campanha <em>para a jornada do hotel</em></h2><p class="lede">Exemplo de aplicação com uma marca criada pela AUTZ. Na rede, entram a identidade, os textos e os dados de cada hotel.</p><div class="pecas q"><a class="peca" href="emails/hotel-pre-estadia/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-hotel-pre-estadia.jpg" alt="Modelo de e-mail: Pré-estadia"></span><span><b>Pré-estadia</b><small>7 dias antes</small><u>Abrir e-mail</u></span></a><a class="peca" href="emails/hotel-check-in-hoje/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-hotel-check-in-hoje.jpg" alt="Modelo de e-mail: Seu check-in é hoje"></span><span><b>Seu check-in é hoje</b><small>manhã da chegada</small><u>Abrir e-mail</u></span></a><a class="peca" href="emails/hotel-pos-estadia/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-hotel-pos-estadia.jpg" alt="Modelo de e-mail: Avaliação"></span><span><b>Avaliação</b><small>1 dia depois da saída</small><u>Abrir e-mail</u></span></a><a class="peca" href="emails/hotel-volte/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-hotel-volte.jpg" alt="Modelo de e-mail: Volta com oferta"></span><span><b>Volta com oferta</b><small>meses depois</small><u>Abrir e-mail</u></span></a></div></div></section>
+
+<section class="slide " data-titulo="Três idiomas"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">O mesmo evento, <em>escrito em três idiomas</em></h2><p class="lede">Exemplo de aplicação: um campeonato de jiu-jitsu em Lisboa, com atletas de vários países. Cada mensagem nasce no idioma de quem lê.</p><div class="pecas t"><a class="peca" href="emails/jiu-jitsu-pt/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-jiu-jitsu-pt.jpg" alt="Modelo de e-mail: Português de Portugal"></span><span><b>Português de Portugal</b><small>Abertura das inscrições</small><u>Abrir e-mail</u></span></a><a class="peca" href="emails/jiu-jitsu-en/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-jiu-jitsu-en.jpg" alt="Modelo de e-mail: Inglês"></span><span><b>Inglês</b><small>Guia para quem já se inscreveu</small><u>Abrir e-mail</u></span></a><a class="peca" href="emails/jiu-jitsu-it/" target="_blank" rel="noopener"><span class="jan"><img src="img/peca-jiu-jitsu-it.jpg" alt="Modelo de e-mail: Italiano"></span><span><b>Italiano</b><small>Últimos dias de inscrição</small><u>Abrir e-mail</u></span></a></div></div></section>
+
+<section class="slide " data-titulo="RGPD"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Hóspede na Europa: <em>permissão que se prova</em></h2><p class="lede">O RGPD também alcança empresas de fora da União Europeia que oferecem serviços a quem está lá.</p><div class="table-scroll"><table class="res reg"><tr><th>Tema</th><th>O que a regra pede</th><th>O que a AUTZ configura</th></tr><tr><td class=l data-r="Tema">Permissão</td><td data-r="O que a regra pede">Consentimento prévio para e-mail de oferta. Há exceção para clientes, com serviços análogos e recusa fácil na coleta e em cada mensagem</td><td data-r="O que a AUTZ configura">Base legal gravada por contato e régua que separa serviço de oferta</td></tr><tr><td class=l data-r="Tema">Prova</td><td data-r="O que a regra pede">O hotel precisa demonstrar que o consentimento foi dado</td><td data-r="O que a AUTZ configura">Data, origem, texto aceito e idioma guardados no cadastro</td></tr><tr><td class=l data-r="Tema">Descadastro</td><td data-r="O que a regra pede">Oposição ao marketing a qualquer momento. Depois dela, o envio termina</td><td data-r="O que a AUTZ configura">Saída em um clique, repassada ao PMS pelo iPaaS</td></tr><tr><td class=l data-r="Tema">Alergias</td><td data-r="O que a regra pede">Dado que revela a saúde tem proteção especial</td><td data-r="O que a AUTZ configura">Pergunta opcional, consentimento explícito e acesso restrito</td></tr><tr><td class=l data-r="Tema">Contrato</td><td data-r="O que a regra pede">Quem trata dados em nome do hotel segue instruções por contrato</td><td data-r="O que a AUTZ configura">Acordo de tratamento de dados com a AUTZ e os fornecedores</td></tr><tr><td class=l data-r="Tema">Brasil</td><td data-r="O que a regra pede">Há decisão de adequação da União Europeia para o Brasil, de janeiro de 2026</td><td data-r="O que a AUTZ configura">Mapa de onde cada dado fica e de quem acessa</td></tr></table></div><p class="fontes">Fontes: <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/HTML/?uri=CELEX:02002L0058-20091219" target="_blank" rel="noopener">Diretiva 2002/58/CE, artigo 13</a>, <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/HTML/?uri=CELEX:32016R0679" target="_blank" rel="noopener">RGPD, artigos 3, 7, 9, 21, 28 e 45</a> e <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en" target="_blank" rel="noopener">Comissão Europeia</a>. Cada país tem regras próprias, e a validação final é do jurídico da rede.</p></div></section>
+
+<section class="slide " data-titulo="Como a AUTZ trabalha"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Do pedido ao envio, <em>sem sobrecarregar o hotel</em></h2><div class="fluxo fluxo6" style="margin-bottom:18px"><div class="passo"><div class="t">Pedido</div><p>o hotel conta o que precisa</p></div><span class="seta" aria-hidden="true">→</span><div class="passo"><div class="t">Plano</div><p>público, idioma e data</p></div><span class="seta" aria-hidden="true">→</span><div class="passo"><div class="t">Produção</div><p>texto, arte e montagem</p></div><span class="seta" aria-hidden="true">→</span><div class="passo"><div class="t">Aprovação</div><p>a rede confere e libera</p></div><span class="seta" aria-hidden="true">→</span><div class="passo"><div class="t">Envio</div><p>teste e disparo</p></div><span class="seta" aria-hidden="true">→</span><div class="passo"><div class="t">Leitura</div><p>resultado e próximo ajuste</p></div></div><div class="grid-3"><div class="card lime"><h3>Gestão</h3><ul class="lista"><li>Calendário de campanhas por hotel</li><li>Réguas, segmentações e e-mails</li><li>Relatório e reunião de acompanhamento</li></ul></div><div class="card lime"><h3>Implementação</h3><ul class="lista"><li>Conta, domínio e autenticação de envio</li><li>Campos, funis e modelos da rede</li><li>Um hotel primeiro, depois os outros</li></ul></div><div class="card lime"><h3>Integração</h3><ul class="lista"><li>Mapa de dados com a equipe do iPaaS</li><li>Testes com reservas de teste</li><li>Monitoramento e correção de falhas</li></ul></div></div></div></section>
+
+<section class="slide " data-titulo="Próximos passos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="AUTZ"><span class="cliente">Hotelaria e RD Station</span></div><h2 class="titulo">Para começar, <em>precisamos de cinco respostas</em></h2><div class="grid-2"><div class="card amb"><h3>Sobre os sistemas</h3><ul class="lista"><li>Qual PMS e qual ERP cada hotel usa?</li><li>O iPaaS já recebe algum dado do PMS?</li><li>Quem libera os acessos do Omnibees, da Booking e do site?</li></ul></div><div class="card amb"><h3>Sobre os hóspedes</h3><ul class="lista"><li>De quais países vêm e em que idiomas falam?</li><li>Que base existe hoje e como a permissão foi registrada?</li></ul></div></div><div class="card lime" style="margin-top:16px"><h3>Na primeira reunião</h3><p style="font-size:15px;color:#fff">Escolhemos o hotel que começa, desenhamos o mapa de dados e definimos as três primeiras réguas: reserva confirmada, pré-estadia e avaliação.</p></div></div></section>
+</main>
+<div class="progresso" id="progresso"></div>
+<div class="mais" id="mais">Role para ver o resto</div>
+<nav class="barra">
+  <button id="anterior" aria-label="Anterior">‹</button>
+  <span class="titulo-atual" id="titulo-atual"></span>
+  <span class="contador" id="contador"></span>
+  <button id="proximo" aria-label="Próximo">›</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('ativo', n === atual); });
+    slides[atual].scrollTop = 0;
+    document.getElementById('contador').textContent = (atual + 1) + ' / ' + slides.length;
+    document.getElementById('titulo-atual').textContent = slides[atual].dataset.titulo || '';
+    document.getElementById('progresso').style.width = ((atual + 1) / slides.length * 100) + '%';
+    document.getElementById('anterior').disabled = atual === 0;
+    document.getElementById('proximo').disabled = atual === slides.length - 1;
+    avisar();
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+  function avisar() {
+    var s = slides[atual];
+    document.getElementById('mais').classList.toggle('visivel', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  slides.forEach(function (s) { s.addEventListener('scroll', avisar, { passive: true }); });
+  window.addEventListener('resize', avisar);
+  document.getElementById('anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  document.getElementById('proximo').addEventListener('click', function () { mostrar(atual + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+  mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('feixes');
+  var gridSize = 48;
+  function criarFeixe() {
+    var el = document.createElement('div');
+    var horizontal = Math.random() > 0.5;
+    el.className = 'feixe ' + (horizontal ? 'h' : 'v');
+    var duracao = Math.random() * 4 + 5;
+    el.style.animation = (horizontal ? 'feixe-h' : 'feixe-v') + ' ' + duracao + 's linear forwards';
+    if (horizontal) {
+      var maxRows = Math.floor(window.innerHeight / gridSize);
+      el.style.top = (Math.floor(Math.random() * maxRows) * gridSize) + 'px';
+      el.style.left = '0px';
+    } else {
+      var maxCols = Math.floor(window.innerWidth / gridSize);
+      el.style.left = (Math.floor(Math.random() * maxCols) * gridSize) + 'px';
+      el.style.top = '0px';
+    }
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, duracao * 1000 + 100);
+  }
+  setInterval(criarFeixe, 2200);
+})();
+</script>
+</body>
+</html>
