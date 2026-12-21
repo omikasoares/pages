@@ -274,6 +274,10 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
 @media (max-width:760px){.cr{grid-template-columns:1fr;} .leitura.grid-3,.leitura.grid-2{grid-template-columns:1fr;}}
 @media print{#feixes{display:none;}}
 .validar{display:inline-block; font-size:.78em; font-weight:700; color:#fbbf24; border:1px solid rgba(251,191,36,.5); border-radius:999px; padding:1px 8px; margin-left:4px; white-space:nowrap;}
+.funil-et{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:8px;} .funil-et.q4{grid-template-columns:repeat(4,1fr);} .funil-et .passo{padding:10px 12px; min-width:0;} .funil-et .passo p{font-size:12px;} .sub-f{font-size:15px; margin:14px 0 0;} .funil-et .passo p.trava{margin-top:8px; opacity:1; font-size:11.5px; line-height:1.45; color:var(--lime);}
+@media (max-width:900px){.funil-et,.funil-et.q4{grid-template-columns:1fr 1fr;}}
+@media (max-width:760px){table.campos td:last-child::before{content:"Obrigatório: "; color:var(--gray);}}
+@media (max-width:480px){.funil-et,.funil-et.q4{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -281,16 +285,16 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
 <main class="deck" id="deck">
 <section class="slide capa" data-titulo="Capa"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <div class="capa-grid"><div>
-<p class="label">Planejamento da implantação · rascunho</p>
+<p class="label">Implantação · o que já está no CRM</p>
 <h1 class="titulo">RD Station CRM na <em>CP Cuidadores</em></h1>
-<p class="lede">Versão 1 para validação na reunião 2. Feita a partir do kickoff de 17/12/2026, do fluxo de acompanhamento comercial, do modelo de follow-up e da planilha de clientes ativos.</p>
-<div class="meta"><span>Cliente: <strong>CP Cuidadores Profissionais</strong></span><span>Condução: <strong>Edson Bráz · Autz</strong></span><span>Contrato: <strong>08/12/2026 a 08/03/2027</strong></span><span>Versão: <strong>20/12/2026</strong></span></div>
+<p class="lede">Funis, etapas, campos e listas desta página são os que já estão no RD Station CRM da CP, conferidos em 21/12/2026. O que ainda não existe está marcado como próxima etapa.</p>
+<div class="meta"><span>Cliente: <strong>CP Cuidadores Profissionais</strong></span><span>Condução: <strong>Edson Bráz · Autz</strong></span><span>Contrato: <strong>08/12/2026 a 08/03/2027</strong></span><span>Versão: <strong>21/12/2026</strong></span></div>
 <p class="dica">Use as setas do teclado ou os botões abaixo para avançar.</p>
 </div>
 <div class="capa-vis" aria-hidden="true">
 <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><div><b>3 funis</b><small>vendas, relacionamento e carteira</small></div></div>
-<div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Follow-up 24h · 48h · 48h</b><small>tarefas automáticas por etapa</small></div></div>
-<div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>Planilha → CRM</b><small>primeiro CRM da empresa</small></div></div>
+<div class="mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Follow-up D+1 · D+3 · D+5</b><small>tarefas automáticas já ligadas</small></div></div>
+<div class="mini pulso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>171 clientes no CRM</b><small>148 ativos e 23 cancelados</small></div></div>
 </div></div>
 </div></section>
 
@@ -306,89 +310,107 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
 <p class="label">Arquitetura</p>
 <h2 class="titulo">Três funis, <em>um para cada momento</em></h2>
 <p class="lede">O desenho do Wallace cobre a venda depois do orçamento. Separamos o que é venda ativa do que é relacionamento de longo prazo, e criamos um lugar para a carteira que já contrata.</p>
-<div class="grid-3"><div class="card lime"><div class="n">FUNIL 1</div><h3>Vendas · Novos pacientes</h3><p>Do primeiro contato no WhatsApp até a contratação. Tem a cadência de follow-up de 24h e 48h.</p></div><div class="card"><div class="n">FUNIL 2</div><h3>Relacionamento e reativação</h3><p>Quem pediu prazo ou não pôde contratar agora, mas aceita contato futuro. Recebe campanhas (ex.: Black Friday) e volta ao Funil 1 se reabrir.</p></div><div class="card"><div class="n">FUNIL 3</div><h3>Carteira · Clientes ativos</h3><p>Quem já é cliente. Início do serviço, acompanhamento, reajuste anual e pedido de indicação. <span class="pill amb">a validar</span></p></div></div>
-<p class="nota">Ganhou no Funil 1 → cria a negociação no Funil 3. Perdeu com contato autorizado → vai para o Funil 2. Reabriu no Funil 2 → volta ao Funil 1.</p>
+<div class="grid-3"><div class="card lime"><div class="n">FUNIL 1</div><h3>Vendas</h3><p>Do primeiro contato no WhatsApp até a contratação. 6 etapas, com follow-up automático em D+1, D+3 e D+5.</p></div><div class="card"><div class="n">FUNIL 2</div><h3>Relacionamento e reativação</h3><p>Quem pediu prazo ou não pôde contratar agora, mas aceita contato futuro. Recebe campanhas (ex.: Black Friday) e volta ao funil Vendas se reabrir. 4 etapas.</p></div><div class="card"><div class="n">FUNIL 3</div><h3>Carteira / Clientes ativos</h3><p>Quem já é cliente, do início do serviço ao pedido de indicação, e o histórico de quem cancelou. 6 etapas.</p></div></div>
+<p class="nota"><strong>Passagem entre os funis:</strong> hoje a equipe faz à mão. Ganhou em Vendas, segue para a Carteira. Pediu prazo e autorizou contato, vai para Relacionamento. Reabriu, volta para Vendas. Deixar isso automático é <span class="pill amb">próxima etapa</span></p>
 </div></section>
 
 <section class="slide" data-titulo="Funil 1"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Funil 1 · Vendas</p>
 <h2 class="titulo">Do WhatsApp <em>à contratação</em></h2>
-<p class="lede">Etapas tiradas do fluxo de acompanhamento comercial, na ordem em que a equipe já trabalha.</p>
-<div class="fluxo fluxo6">
-<div class="passo"><div class="t">1. Novo lead</div><p>Chegou no WhatsApp. Origem, serviço procurado, responsável.</p></div><span class="seta">→</span>
-<div class="passo"><div class="t">2. Qualificação</div><p>Bairro (cobertura), quadro clínico, peso, altura, complexidade.</p></div><span class="seta">→</span>
-<div class="passo"><div class="t">3. Orçamento enviado</div><p>Data e valor apresentado. Dispara o 1º follow-up.</p></div><span class="seta">→</span>
-<div class="passo"><div class="t">4. Em follow-up</div><p>2º e 3º contatos. Registro de cada resposta.</p></div><span class="seta">→</span>
-<div class="passo"><div class="t">5. Avaliação agendada</div><p>Visita gratuita da supervisora técnica.</p></div><span class="seta">→</span>
-<div class="passo"><div class="t">6. Fechamento</div><p>Objeção tratada, condição final, início combinado.</p></div>
+<p class="lede">As 6 etapas como estão no CRM. Em amarelo, os campos que ele exige para a negociação entrar na etapa.</p>
+<div class="funil-et">
+<div class="passo"><div class="t">1. Novo lead</div><p>Responder o contato e entender o que a família procura.</p><p class="nota" style="margin-top:6px">Esfria em 2 dias</p></div>
+<div class="passo"><div class="t">2. Qualificação</div><p>Levantar os dados do paciente para montar o orçamento.</p><p class="trava">Exige: tipo de atendimento e bairro</p><p class="nota" style="margin-top:6px">Esfria em 2 dias</p></div>
+<div class="passo"><div class="t">3. Orçamento enviado</div><p>Confirmar o recebimento e tirar dúvidas. Cria as tarefas de follow-up.</p><p class="trava">Exige: produto e valor, data do orçamento, nome do paciente, escala, complexidade, peso, altura e patologias</p><p class="nota" style="margin-top:6px">Esfria em 3 dias</p></div>
+<div class="passo"><div class="t">4. Em follow-up</div><p>Retomar o contato, entender a objeção e oferecer a visita gratuita.</p><p class="nota" style="margin-top:6px">Esfria em 3 dias</p></div>
+<div class="passo"><div class="t">5. Avaliação agendada</div><p>Visita da supervisora técnica e decisão da família.</p><p class="trava">Exige: endereço</p><p class="nota" style="margin-top:6px">Esfria em 3 dias</p></div>
+<div class="passo"><div class="t">6. Fechamento</div><p>Confirmar valor, escala e data de início. Passar para a operação.</p><p class="nota" style="margin-top:6px">Esfria em 3 dias</p></div>
 </div>
-<div class="grid-2" style="margin-top:16px"><div class="card ok"><h3>Ganho = Conversão</h3><p>Data de fechamento, escala, data de início. Encaminha para a operação e abre a negociação na carteira.</p></div><div class="card amb"><h3>Perda = Encerrado</h3><p>Motivo obrigatório. Se a família autorizar contato futuro, a negociação vai para o Funil 2 com data de retomada.</p></div></div>
+<div class="grid-2" style="margin-top:16px"><div class="card ok"><h3>Contratou: marcar como venda</h3><p>Com valor final, escala e data de início registrados. Depois, o cliente segue para a Carteira.</p></div><div class="card amb"><h3>Desistiu: marcar perda com o motivo</h3><p>Se a família só pediu prazo e autorizou contato, não é perda: vai para Relacionamento e reativação, com data de retomada.</p></div></div>
 </div></section>
 
 <section class="slide" data-titulo="Funis 2 e 3"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Funis 2 e 3</p>
 <h2 class="titulo">Ninguém some da base, <em>nem quem já é cliente</em></h2>
-<div class="grid-2"><div class="card lime"><h3>Funil 2 · Relacionamento e reativação</h3><ul class="lista"><li><b>Aguardando momento</b>: pediu prazo, com data prevista de retomada</li><li><b>Contato programado</b>: tarefa criada para a data combinada</li><li><b>Campanha enviada</b>: registra qual material, para quem e quando</li><li><b>Reabriu interesse</b>: volta para o Funil 1 na etapa Qualificação</li></ul><p class="nota">Respeita o pedido da família: sem autorização, não entra aqui.</p></div><div class="card"><h3>Funil 3 · Carteira de clientes ativos <span class="pill amb">a validar</span></h3><ul class="lista"><li><b>Início do serviço</b>: profissional alocado, escala, horário</li><li><b>Primeiros 30 dias</b>: contato de satisfação</li><li><b>Ativo</b>: cliente em atendimento</li><li><b>Reajuste anual</b>: tarefa 30 dias antes do aniversário do contrato</li><li><b>Pedido de indicação</b>: a indicação já traz quase metade dos clientes</li></ul></div></div>
-<p class="nota">A planilha da Emelyn tem <strong>87 clientes ativos</strong>, com início entre 2020 e dez/2026. Eles entram direto aqui na importação.</p>
+<h3 class="sub-f">Funil 2 · Relacionamento e reativação</h3>
+<div class="funil-et q4">
+<div class="passo"><div class="t">1. Aguardando momento</div><p>Pediu prazo e autorizou novo contato. Guarda a data de retomada.</p><p class="nota" style="margin-top:6px">Esfria em 30 dias</p></div>
+<div class="passo"><div class="t">2. Contato programado</div><p>Retomar a conversa na data combinada.</p><p class="nota" style="margin-top:6px">Esfria em 3 dias</p></div>
+<div class="passo"><div class="t">3. Campanha enviada</div><p>Acompanhar a resposta de quem recebeu campanha.</p><p class="nota" style="margin-top:6px">Esfria em 7 dias</p></div>
+<div class="passo"><div class="t">4. Reabriu interesse</div><p>Devolver para Vendas, na etapa Qualificação.</p><p class="nota" style="margin-top:6px">Esfria em 2 dias</p></div>
+</div>
+<h3 class="sub-f">Funil 3 · Carteira / Clientes ativos</h3>
+<div class="funil-et">
+<div class="passo"><div class="t">1. Início do serviço</div><p>Garantir que o atendimento comece na data.</p><p class="nota" style="margin-top:6px">Esfria em 3 dias</p></div>
+<div class="passo"><div class="t">2. Primeiros 30 dias</div><p>Acompanhar a adaptação da família.</p><p class="nota" style="margin-top:6px">Esfria em 7 dias</p></div>
+<div class="passo"><div class="t">3. Ativo</div><p>Manter contato com quem está em atendimento.</p><p class="nota" style="margin-top:6px">Esfria em 30 dias</p></div>
+<div class="passo"><div class="t">4. Reajuste anual</div><p>Comunicar e concluir o reajuste.</p><p class="nota" style="margin-top:6px">Esfria em 7 dias</p></div>
+<div class="passo"><div class="t">5. Pedido de indicação</div><p>Pedir indicação a clientes satisfeitos.</p><p class="nota" style="margin-top:6px">Esfria em 7 dias</p></div>
+<div class="passo"><div class="t">6. Cancelados</div><p>Histórico de quem encerrou, com o motivo.</p><p class="nota" style="margin-top:6px">Sem prazo</p></div>
+</div>
+<p class="nota">Sem autorização da família, ninguém entra no Funil 2. A Carteira já tem <strong>148 clientes em Ativo</strong> e <strong>23 em Cancelados</strong>.</p>
 </div></section>
 
 <section class="slide" data-titulo="Campos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Campos personalizados</p>
 <h2 class="titulo">O que a vendedora precisa <em>para dar o preço</em></h2>
-<p class="lede">Do kickoff (bairro, peso, altura, patologias, nível de assistência, complexidade), do fluxo do Wallace e das colunas da planilha.</p>
-<div class="table-scroll"><table class="ficha"><tr><th>Campo</th><th>Tipo</th><th>Opções / uso</th><th>Onde</th></tr>
-<tr><td class="l">Nome do paciente</td><td>Texto</td><td>O contato é o familiar responsável; o paciente fica na negociação</td><td>Negociação</td></tr>
-<tr><td class="l">Bairro de atendimento</td><td>Texto</td><td>Confirma a cobertura. Junto com a Zona</td><td>Negociação</td></tr>
-<tr><td class="l">Zona</td><td>Lista</td><td>Sul · Norte · Oeste · Barra/Recreio · Centro · Niterói (a confirmar)</td><td>Negociação</td></tr>
-<tr><td class="l">Tipo de atendimento</td><td>Lista</td><td>Residencial · Hospitalar · Técnico de enfermagem · Pontual (cirurgia/exame)</td><td>Negociação</td></tr>
-<tr><td class="l">Escala</td><td>Lista</td><td>8h · 12h · 24h · 48h · Mista</td><td>Negociação</td></tr>
-<tr><td class="l">Peso (kg) e Altura (m)</td><td>Número</td><td>Entram no cálculo do preço</td><td>Negociação</td></tr>
-<tr><td class="l">Patologias</td><td>Texto longo</td><td>Quadro clínico informado pela família</td><td>Negociação</td></tr>
-<tr><td class="l">Dispositivos</td><td>Múltipla</td><td>Sonda · Cateter · Traqueostomia · Oxigênio · Nenhum (a confirmar)</td><td>Negociação</td></tr>
-<tr><td class="l">Nível de assistência</td><td>Lista</td><td>Opções a definir com o Wallace</td><td>Negociação</td></tr>
-<tr><td class="l">Complexidade</td><td>Lista</td><td>Baixa · Média · Alta</td><td>Negociação</td></tr>
-<tr><td class="l">Data do orçamento</td><td>Data</td><td>Valor apresentado vai no valor da negociação</td><td>Negociação</td></tr>
-<tr><td class="l">Objeção</td><td>Lista</td><td>Preço · Prazo · Saúde do paciente · Disponibilidade · Outro</td><td>Negociação</td></tr>
-<tr><td class="l">Autoriza contato futuro</td><td>Sim/Não</td><td>Decide se vai para o Funil 2</td><td>Negociação</td></tr>
-<tr><td class="l">Data prevista de retomada</td><td>Data</td><td>Gera a tarefa de reativação</td><td>Negociação</td></tr>
-<tr><td class="l">Campanha enviada</td><td>Lista</td><td>Black Friday · Institucional · outras</td><td>Negociação</td></tr>
-<tr><td class="l">Profissional alocado, Horário, Data de início</td><td>Texto / Data</td><td>Só na carteira (Funil 3), vindos da planilha</td><td>Negociação</td></tr>
+<p class="lede">São 20 campos na negociação, já criados no CRM. A última coluna mostra a partir de qual etapa do funil Vendas o campo é obrigatório.</p>
+<div class="table-scroll"><table class="ficha campos"><tr><th>Campo</th><th>Tipo</th><th>Opções / uso</th><th>Obrigatório a partir de</th></tr>
+<tr><td class="l">Nome do paciente</td><td>Texto</td><td>O contato é o familiar responsável; o paciente fica na negociação</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Bairro de atendimento</td><td>Texto</td><td>Confirma a cobertura</td><td>Qualificação</td></tr>
+<tr><td class="l">Peso (kg)</td><td>Número</td><td>Entra no cálculo do preço</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Altura (m)</td><td>Número</td><td>Entra no cálculo do preço</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Patologias</td><td>Texto</td><td>Quadro clínico informado pela família</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Data do orçamento</td><td>Data</td><td>O valor apresentado vai em Produto e valor</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Data prevista de retomada</td><td>Data</td><td>Quando voltar a falar com a família</td><td>Opcional</td></tr>
+<tr><td class="l">Zona</td><td>Lista</td><td>Sul · Norte · Oeste · Barra/Recreio · Centro · Niterói · Outra cidade</td><td>Opcional</td></tr>
+<tr><td class="l">Tipo de atendimento</td><td>Lista</td><td>Residencial · Hospitalar · Técnico de enfermagem · Pontual</td><td>Qualificação</td></tr>
+<tr><td class="l">Complexidade</td><td>Lista</td><td>Baixa · Média · Alta</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Escala</td><td>Lista</td><td>8h · 12h · 24h · 48h · Mista</td><td>Orçamento enviado</td></tr>
+<tr><td class="l">Dispositivos</td><td>Múltipla</td><td>Sonda · Cateter · Traqueostomia · Oxigênio · Nenhum</td><td>Opcional</td></tr>
+<tr><td class="l">Objeção</td><td>Lista</td><td>Preço · Prazo · Saúde do paciente · Disponibilidade · Outro</td><td>Opcional</td></tr>
+<tr><td class="l">Autoriza contato futuro</td><td>Lista</td><td>Sim · Não</td><td>Opcional</td></tr>
+<tr><td class="l">Campanha enviada</td><td>Lista</td><td>Black Friday · Institucional · Outra</td><td>Opcional</td></tr>
+<tr><td class="l">Profissional alocado, Horário e Data de início</td><td>Texto e data</td><td>Aparecem só no funil Carteira / Clientes ativos</td><td>Opcional</td></tr>
+<tr><td class="l">Marca</td><td>Lista</td><td>Cuida Rio · CIP Cuidadores · CP Cuidadores Profissionais</td><td>Opcional</td></tr>
+<tr><td class="l">Endereço</td><td>Texto</td><td>Local da visita e do atendimento</td><td>Avaliação agendada</td></tr>
 </table></div>
-<p class="nota">Nome, telefone/WhatsApp, e-mail e endereço ficam nos campos padrão do contato. Data do último contato e número de tentativas o CRM já registra pelas tarefas e anotações.</p>
+<p class="nota"><strong>Produto e valor</strong>, campo padrão do CRM, também é obrigatório a partir de Orçamento enviado. Telefone e e-mail ficam no contato. <strong>Nível de assistência</strong> ainda não foi criado: falta a CP definir as opções. <span class="pill amb">próxima etapa</span></p>
 </div></section>
 
 <section class="slide" data-titulo="Perdas, fontes e produtos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Listas do CRM</p>
 <h2 class="titulo">Saber <em>por que perde</em> e de onde vem</h2>
-<div class="grid-3"><div class="card amb"><h3>Motivos de perda</h3><ul class="lista"><li>Preço acima do orçamento da família</li><li>Condição de saúde do paciente (internação, óbito)</li><li>Fechou com outra empresa</li><li>Família vai cuidar por conta própria</li><li>Fora da área de atendimento</li><li>Sem retorno após a cadência</li><li>Pediu para não ser contatado</li><li>Serviço que a CP não oferece</li><li>Contato inválido ou duplicado</li></ul></div><div class="card lime"><h3>Fontes</h3><ul class="lista"><li>Google Ads</li><li>Meta Ads (a confirmar)</li><li>Google orgânico / site</li><li>Indicação de cliente</li><li>Indicação de hospital ou médico</li><li>WhatsApp direto</li><li>Reativação (Funil 2)</li></ul><p class="nota">Na carteira: cerca de metade internet, 47% indicação.</p></div><div class="card"><h3>Produtos</h3><ul class="lista"><li>Agrupar as 100+ variações por <b>tipo × escala</b> (ex.: Cuidador residencial 24h)</li><li>Sem preço fixo: o valor vai na negociação</li><li>Serve para relatório de quanto se vende de cada serviço</li></ul><p class="nota">Precisamos da lista de serviços da CP.</p></div></div>
+<div class="grid-3"><div class="card amb"><h3>Motivos de perda</h3><ul class="lista"><li>Preço acima do orçamento da família</li><li>Condição de saúde do paciente</li><li>Paciente faleceu</li><li>Família vai cuidar por conta própria</li><li>Fora da área de atendimento</li><li>Sem retorno após a cadência</li><li>Pediu para não ser contatado</li><li>Serviço que a CP não oferece</li><li>Contato inválido ou duplicado</li><li>Fechou com outra empresa</li><li>Outros</li></ul><p class="nota">O CRM ainda mostra 4 motivos que vêm de fábrica: Preço, Demora no follow, Não gosto do produto/serviço e Cliente optou por não realizar o projeto.</p></div><div class="card lime"><h3>Fontes</h3><ul class="lista"><li>Google Ads</li><li>Google orgânico/site</li><li>WhatsApp direto</li><li>Indicação por Clientes</li><li>Indicação de hospital ou médico</li><li>Reativação</li></ul><p class="nota">Na carteira: cerca de metade internet, 47% indicação.</p><p class="nota">O CRM ainda mostra 10 fontes de fábrica, como Redes Sociais e Feiras e Eventos. Meta Ads não foi criada: depende de a CP anunciar lá.</p></div><div class="card"><h3>Produtos</h3><ul class="lista"><li><b>Cuidador residencial</b>: 8h, 12h, 24h e 48h</li><li><b>Cuidador hospitalar</b>: 8h, 12h, 24h e 48h</li><li><b>Técnico de enfermagem</b>: 8h, 12h, 24h e 48h</li><li><b>Atendimento pontual (cirurgia/exame)</b></li></ul><p class="nota">13 produtos no CRM, sem preço fixo: o valor vai em cada negociação. Falta a CP conferir se a lista cobre todos os serviços.</p></div></div>
 </div></section>
 
 <section class="slide" data-titulo="Cadência de follow-up"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Cadência</p>
 <h2 class="titulo">O follow-up que a CP já usa, <em>no automático</em></h2>
-<p class="lede">Quando a negociação entra em <b>Orçamento enviado</b>, o CRM cria a próxima tarefa. A vendedora só abre a agenda do dia e manda a mensagem.</p>
-<div class="etapas"><div class="etp auto"><div class="bola">D+1</div><h3>1º follow-up</h3><p>24h após o orçamento. "Alguma dúvida sobre o orçamento enviado?"</p><span class="quem">tarefa automática</span></div><div class="etp auto"><div class="bola">D+3</div><h3>2º follow-up</h3><p>48h depois. Oferece a visita inicial gratuita com a supervisora técnica.</p><span class="quem">tarefa automática</span></div><div class="etp auto"><div class="bola">D+5</div><h3>3º follow-up</h3><p>48h depois. Condição especial: 10% nos 6 primeiros meses e sem o 1º reajuste anual.</p><span class="quem">tarefa automática</span></div><div class="etp"><div class="bola">D+8</div><h3>Decisão</h3><p>Sem resposta: perda "Sem retorno" ou Funil 2, se houver autorização.</p><span class="quem">vendedora</span></div></div>
-<div class="grid-2" style="margin-top:18px"><div class="card"><h3>Modelos de mensagem</h3><p>Os três textos do PDF viram modelos salvos, com o nome de cada vendedora (hoje o texto traz só "Emelyn") e o valor preenchido.</p></div><div class="card"><h3>Respostas e objeções</h3><p>Cada retorno vira anotação. Se a família responder, a vendedora move a etapa e a cadência para. Objeção vai no campo próprio, sem pressão, como pede o fluxo.</p></div></div>
+<p class="lede">Quando a negociação entra em <b>Orçamento enviado</b>, o CRM cria as três tarefas de WhatsApp de uma vez, cada uma com sua data. A vendedora abre a agenda do dia e manda a mensagem.</p>
+<div class="etapas"><div class="etp auto"><div class="bola">D+1</div><h3>1º follow-up</h3><p>24h após o orçamento. "Alguma dúvida sobre o orçamento enviado?"</p><span class="quem">tarefa automática</span></div><div class="etp auto"><div class="bola">D+3</div><h3>2º follow-up</h3><p>48h depois. Oferece a visita inicial gratuita com a supervisora técnica.</p><span class="quem">tarefa automática</span></div><div class="etp auto"><div class="bola">D+5</div><h3>3º follow-up</h3><p>48h depois. Último contato. Condição especial só com autorização da gestão da CP.</p><span class="quem">tarefa automática</span></div><div class="etp"><div class="bola">D+8</div><h3>Decisão</h3><p>Sem resposta: perda "Sem retorno após a cadência" ou Funil 2, se houver autorização.</p><span class="quem">vendedora</span></div></div>
+<div class="grid-2" style="margin-top:18px"><div class="card"><h3>Modelos de mensagem <span class="pill amb">próxima etapa</span></h3><p>Hoje cada tarefa traz a orientação do que falar. Os três textos do PDF ainda vão virar modelos prontos, com o nome de cada vendedora.</p></div><div class="card"><h3>Respostas e objeções</h3><p>A vendedora anota o retorno e registra a objeção no campo próprio. Se a família já respondeu, ela move a etapa e só conclui as tarefas que sobraram: o CRM não cancela sozinho.</p></div></div>
 </div></section>
 
 <section class="slide" data-titulo="Importação"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Importação da base</p>
 <h2 class="titulo">Da planilha para o CRM, <em>limpa</em></h2>
-<div class="grid-2"><div class="card ok"><h3>Recebido</h3><ul class="lista"><li>Clientes ativos da Emelyn: 87 clientes com e-mail, telefone, paciente, endereço, escala, horário, profissional, data de início e origem</li></ul><p class="nota">Entram no Funil 3 como clientes ativos, na etapa Ativo.</p></div><div class="card amb"><h3>Falta</h3><ul class="lista"><li>Clientes ativos da Jéssica</li><li>Base de leads em negociação (a planilha do dia a dia), para o Funil 1</li><li>Leads antigos que aceitam contato, para o Funil 2</li></ul></div></div>
-<div class="card" style="margin-top:16px"><h3>Ajustes que fazemos antes de importar</h3><ul class="lista"><li>Padronizar bairros (ex.: "Barra da tijuca" e "Barra da Tijuca") e preencher a Zona</li><li>Unificar origem: internet, Internet, google → Google; indicação, Indicação → Indicação; "?" fica em branco</li><li>Escala e horário em lista (8h, 12h, 24h, 48h, Mista)</li><li>Telefone no formato +55 21 9XXXX-XXXX e checagem de duplicados</li><li>Contato = familiar responsável; paciente no campo da negociação</li></ul></div>
+<div class="grid-2"><div class="card ok"><h3>Já no CRM</h3><ul class="lista"><li><b>148 clientes ativos</b>, marcados como venda, na etapa Ativo</li><li><b>23 cancelados</b>, marcados como perda com motivo, na etapa Cancelados</li><li>Datas informadas de início e cancelamento guardadas na negociação</li></ul><p class="nota">Tudo no funil Carteira / Clientes ativos, importado em 21/12/2026. A data de venda e de perda no CRM é a do dia da importação.</p></div><div class="card amb"><h3>Falta entrar</h3><ul class="lista"><li>Clientes com dado faltando ou em dúvida: aguardam a resposta da CP</li><li>Clientes ativos da Jéssica</li><li>Leads em negociação, para o funil Vendas</li><li>Leads antigos que aceitam contato, para Relacionamento e reativação</li></ul></div></div>
+<div class="card" style="margin-top:16px"><h3>Como organizamos os dados</h3><ul class="lista"><li>Contato = familiar responsável; paciente em campo próprio da negociação</li><li>Escala em lista (8h, 12h, 24h, 48h, Mista); horário em texto</li><li>Origem unificada: internet e indicação</li><li>Conferência de duplicados antes de importar</li></ul></div>
 </div></section>
 
 <section class="slide" data-titulo="Automações e tarefas"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Automações</p>
 <h2 class="titulo">O CRM lembra, <em>a equipe atende</em></h2>
-<div class="table-scroll"><table class="ficha"><tr><th>Quando</th><th>O CRM faz</th></tr>
-<tr><td class="l">Entra em Orçamento enviado</td><td>Cria a tarefa do 1º follow-up para D+1; depois D+3 e D+5</td></tr>
-<tr><td class="l">Entra em Avaliação agendada</td><td>Cria tarefa de confirmar a visita na véspera</td></tr>
-<tr><td class="l">Ganho no Funil 1</td><td>Cria a negociação no Funil 3, etapa Início do serviço</td></tr>
-<tr><td class="l">Perdido com contato autorizado</td><td>Cria negociação no Funil 2 com tarefa na data de retomada</td></tr>
-<tr><td class="l">Negociação parada</td><td>Alerta de esfriamento: 2 dias em Novo lead ou Qualificação, 3 dias nas demais</td></tr>
-<tr><td class="l">Cliente ativo faz aniversário de contrato</td><td>Tarefa de reajuste 30 dias antes e de pedido de indicação</td></tr>
-<tr><td class="l">Novo lead</td><td>Distribuição entre Jéssica e Emelyn (regra a definir: rodízio ou por horário)</td></tr>
+<div class="table-scroll"><table class="ficha"><tr><th>Quando</th><th>O que acontece</th><th>Situação</th></tr>
+<tr><td class="l">Entra em Orçamento enviado</td><td>Cria 3 tarefas de WhatsApp: D+1, D+3 e D+5</td><td><span class="pill ok">no CRM</span></td></tr>
+<tr><td class="l">Muda de etapa em Vendas</td><td>Só avança com os campos obrigatórios preenchidos</td><td><span class="pill ok">no CRM</span></td></tr>
+<tr><td class="l">Negociação sem interação</td><td>Fica destacada como esfriando, com prazo próprio em cada etapa (só Cancelados não tem)</td><td><span class="pill ok">no CRM</span></td></tr>
+<tr><td class="l">Venda marcada no funil Vendas</td><td>Criar a negociação na Carteira, em Início do serviço</td><td><span class="pill amb">próxima etapa</span></td></tr>
+<tr><td class="l">Entra em Avaliação agendada</td><td>Criar tarefa para confirmar a visita na véspera</td><td><span class="pill amb">próxima etapa</span></td></tr>
+<tr><td class="l">Pediu prazo e autorizou contato</td><td>Levar para o Funil 2, com tarefa na data de retomada</td><td><span class="pill amb">próxima etapa</span></td></tr>
+<tr><td class="l">Aniversário do contrato</td><td>Criar tarefa de reajuste 30 dias antes e de pedido de indicação</td><td><span class="pill amb">próxima etapa</span></td></tr>
+<tr><td class="l">Novo lead no WhatsApp</td><td>Entrar sozinho no CRM e ser dividido entre Jéssica e Emelyn (regra a definir)</td><td><span class="pill amb">próxima etapa</span></td></tr>
 </table></div>
 <p class="nota">O que o RD CRM não fizer nativamente, fazemos com automação externa (n8n), sem custo de licença para a CP. A extensão do WhatsApp entra na semana 4.</p>
 </div></section>
@@ -396,7 +418,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
 <section class="slide" data-titulo="Equipe e treinamento"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Equipe e treinamento</p>
 <h2 class="titulo">Duas vendedoras e a gestão, <em>cada um no seu nível</em></h2>
-<div class="grid-3"><div class="card"><h3>Usuários</h3><ul class="lista"><li>Jéssica e Emelyn: vendedoras, veem as próprias negociações</li><li>Wallace e Sandro: gestão, veem tudo e os relatórios</li><li>Autz: administrador durante o contrato</li></ul></div><div class="card lime"><h3>Treinamento operacional</h3><ul class="lista"><li>Rotina do dia: agenda de tarefas, mover etapa, registrar objeção</li><li>Extensão do WhatsApp</li><li>Ganhar e perder com motivo</li></ul></div><div class="card lime"><h3>Treinamento gerencial</h3><ul class="lista"><li>Relatórios de conversão por fonte e por vendedora</li><li>Motivos de perda e tempo em cada etapa</li><li>Metas por vendedora</li></ul></div></div>
+<div class="grid-3"><div class="card"><h3>Usuários <span class="pill amb">próxima etapa</span></h3><ul class="lista"><li>Jéssica e Emelyn: vendedoras, veem as próprias negociações</li><li>Wallace e Sandro: gestão, veem tudo e os relatórios</li><li>Autz: administrador durante o contrato</li></ul><p class="nota">Hoje só existem o acesso da Autz e o acesso geral da CP. O plano tem 4 licenças, com 2 livres.</p></div><div class="card lime"><h3>Treinamento operacional</h3><ul class="lista"><li>Rotina do dia: agenda de tarefas, mover etapa, registrar objeção</li><li>Extensão do WhatsApp</li><li>Ganhar e perder com motivo</li></ul></div><div class="card lime"><h3>Treinamento gerencial</h3><ul class="lista"><li>Relatórios de conversão por fonte e por vendedora</li><li>Motivos de perda e tempo em cada etapa</li><li>Metas por vendedora, ainda a criar</li></ul></div></div>
 </div></section>
 
 <section class="slide" data-titulo="Cronograma"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
@@ -404,10 +426,10 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
 <h2 class="titulo">Configuração antes do recesso, <em>uso em janeiro</em></h2>
 <p class="lede">O kickoff foi em 17/12. A Autz entra em recesso em 18/12 e volta em 04/01. O contrato vai até 08/03/2027.</p>
 <div class="table-scroll"><table class="ficha"><tr><th>Semana</th><th>Datas</th><th>O que acontece</th><th>Responsável</th></tr>
-<tr><td class="l">1</td><td>17 a 23/12</td><td>Kickoff e acessos (feito). Base e fluxo recebidos. Este planejamento</td><td>Autz e CP</td></tr>
-<tr><td class="l">Recesso</td><td>24/12 a 04/01</td><td>CP valida o planejamento e manda a base que falta. Autz deixa funis e campos prontos, se a CP aprovar antes</td><td>CP</td></tr>
-<tr><td class="l">2</td><td>05 a 09/01</td><td>Reunião 2: validação do funil. Motivos de perda, fontes, cadastro da equipe</td><td>CP aprova, Autz configura</td></tr>
-<tr><td class="l">3</td><td>12 a 16/01</td><td>Importação da base, cadência, automações, produtos e metas por vendedora</td><td>Autz</td></tr>
+<tr><td class="l">1</td><td>17 a 23/12</td><td>Feito: kickoff, acessos, funis, campos, listas, follow-up automático e importação da carteira</td><td>Autz e CP</td></tr>
+<tr><td class="l">Recesso</td><td>24/12 a 04/01</td><td>CP valida o que já está no CRM e manda a base que falta</td><td>CP</td></tr>
+<tr><td class="l">2</td><td>05 a 09/01</td><td>Reunião 2: ajustes nos funis, motivos de perda e fontes. Cadastro da equipe</td><td>CP aprova, Autz configura</td></tr>
+<tr><td class="l">3</td><td>12 a 16/01</td><td>Importação da base que falta, automações da próxima etapa e metas por vendedora</td><td>Autz</td></tr>
 <tr><td class="l">4</td><td>19 a 23/01</td><td>Treinamento operacional e extensão do WhatsApp. Início do uso</td><td>Autz</td></tr>
 <tr><td class="l">5</td><td>26 a 30/01</td><td>Treinamento gerencial: relatórios e IA</td><td>Autz</td></tr>
 <tr><td class="l">Acompanhamento</td><td>fev. até 08/03</td><td>Uso acompanhado, ajustes e otimizações do contrato</td><td>Autz</td></tr></table></div>
@@ -416,7 +438,7 @@ table.ficha td,table.ficha th{font-size:12.5px;} table.ficha td.l{white-space:no
 <section class="slide" data-titulo="O que precisamos"><div class="slide-inner"><div class="topo"><img class="logo" src="/assets/autz-logo-white.png" alt="Autz"><span class="cliente">CP Cuidadores · Planejamento do RD CRM</span></div>
 <p class="label">Dúvidas para a CP</p>
 <h2 class="titulo">Para fechar o desenho, <em>precisamos de</em></h2>
-<div class="grid-2"><div class="card amb"><h3>Dados e base</h3><ul class="lista"><li>Planilha de clientes ativos da Jéssica</li><li>Base de leads em negociação e leads antigos</li><li>Nome e e-mail de quem vai usar o CRM</li><li>Lista de serviços, ou a tabela de preços, para montar os produtos</li><li>Bairros e zonas atendidos (há região fora da cobertura?)</li></ul></div><div class="card amb"><h3>Regras do processo</h3><ul class="lista"><li>Opções de nível de assistência e critério de baixa, média e alta complexidade</li><li>Como dividir os leads entre as duas vendedoras</li><li>A condição do 3º follow-up vale para todos? Quem aprova?</li><li>Há acompanhamento depois da contratação (satisfação, reajuste, troca de profissional)? Validar o Funil 3</li><li>Fontes: além do Google Ads, há Meta Ads? Um ou dois números de WhatsApp?</li></ul></div></div>
+<div class="grid-2"><div class="card amb"><h3>Dados e base</h3><ul class="lista"><li>Planilha de clientes ativos da Jéssica</li><li>Base de leads em negociação e leads antigos</li><li>Nome e e-mail de quem vai usar o CRM</li><li>Conferir se os 13 produtos cobrem todos os serviços</li><li>Bairros e zonas atendidos (há região fora da cobertura?)</li></ul></div><div class="card amb"><h3>Regras do processo</h3><ul class="lista"><li>Opções de nível de assistência e critério de baixa, média e alta complexidade</li><li>Como dividir os leads entre as duas vendedoras</li><li>A condição do 3º follow-up vale para todos? Quem aprova?</li><li>Há acompanhamento depois da contratação (satisfação, reajuste, troca de profissional)? Validar a Carteira</li><li>Fontes: além do Google Ads, há Meta Ads? Um ou dois números de WhatsApp?</li></ul></div></div>
 </div></section>
 
 </main>
