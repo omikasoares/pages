@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AUTZ · Techfrio · Roadmap da implementação</title>
+<link rel="icon" type="image/png" href="/assets/favicon-autz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#00272C; --surface:#00323A; --lime:#E9FF4A; --white:#fff; --gray:#9dbbc2;
+  --green:#4ade80; --amber:#fbbf24; --blue:#7fd4ff; --linha:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;}
+body{margin:0; background:radial-gradient(900px 520px at 88% -10%, rgba(233,255,74,.10), transparent 60%) no-repeat, var(--bg); color:var(--white); font-family:'Poppins',system-ui,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;}
+.pagina{max-width:1120px; margin:0 auto; padding:36px 32px 64px;}
+header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:44px;}
+header img{height:24px; display:block;}
+header span{font-size:13px; color:var(--gray);}
+h1{font-size:44px; font-weight:800; line-height:1.12; letter-spacing:-.01em; margin:0 0 12px; text-wrap:balance;}
+.intro{font-size:17px; color:var(--gray); max-width:64ch; margin:0 0 28px;}
+.filtros{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
+.filtros button{font:600 14px 'Poppins',system-ui,sans-serif; color:var(--white); background:var(--surface); border:1px solid var(--linha); border-radius:999px; padding:9px 16px; cursor:pointer; display:inline-flex; gap:8px; align-items:center;}
+.filtros button b{color:var(--gray); font-weight:600;}
+.filtros button[aria-pressed=true]{background:var(--lime); border-color:var(--lime); color:#001e23;}
+.filtros button[aria-pressed=true] b{color:#001e23;}
+.filtros button:focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+section{margin-bottom:40px;}
+h2{font-size:21px; font-weight:700; margin:0 0 12px;}
+table{width:100%; border-collapse:collapse; table-layout:fixed; background:var(--surface); border-radius:12px; overflow:hidden;}
+col.c1{width:49%} col.c2{width:15%} col.c3{width:16%} col.c4{width:20%}
+th{text-align:left; font-size:13px; font-weight:600; color:var(--gray); padding:12px 18px; border-bottom:1px solid var(--linha);}
+td{padding:14px 18px; border-bottom:1px solid var(--linha); vertical-align:top; font-size:15px;}
+tr:last-child td{border-bottom:0;}
+td strong{font-weight:600; display:block;}
+td small{display:block; font-size:13.5px; color:var(--gray); margin-top:3px;}
+.st{display:inline-block; font-size:13px; font-weight:600; padding:3px 11px; border-radius:999px; white-space:nowrap;}
+.feito{background:rgba(74,222,128,.15); color:var(--green);}
+.andamento{background:rgba(233,255,74,.13); color:var(--lime);}
+.aguardando{background:rgba(251,191,36,.15); color:var(--amber);}
+.fazer{background:rgba(127,212,255,.13); color:var(--blue);}
+.indef{color:var(--gray);}
+footer{font-size:13.5px; color:var(--gray); border-top:1px solid var(--linha); padding-top:18px;}
+@media (max-width:760px){
+  .pagina{padding:24px 18px 48px;}
+  header{margin-bottom:30px;}
+  h1{font-size:31px;} .intro{font-size:16px;}
+  table,tbody,tr,td{display:block; width:100%;}
+  thead,colgroup{display:none;}
+  tr{padding:14px 16px; border-bottom:1px solid var(--linha);} tr:last-child{border-bottom:0;}
+  td{border:0; padding:0;}
+  td:not(:first-child){display:flex; gap:10px; margin-top:8px; font-size:14.5px;}
+  td:not(:first-child)::before{content:attr(data-r); color:var(--gray); flex:0 0 64px;}
+}
+@media print{ .filtros{display:none;} body{background:var(--bg); print-color-adjust:exact; -webkit-print-color-adjust:exact;} }
+</style>
+</head>
+<body>
+<div class="pagina">
+<header><img src="/assets/autz-logo-white.png" alt="AUTZ"><span>Atualizado em <span id="data"></span></span></header>
+<main>
+<h1>Roadmap da Techfrio</h1>
+<p class="intro">CISS integrado ao RD CRM, com atendimento no RD Conversas em Boa Vista, Manaus e Macapá.</p>
+<div class="filtros" id="filtros" role="group" aria-label="Filtrar por status"></div>
+<div id="tabelas"></div>
+</main>
+<footer>Os itens com prazo a definir ganham data assim que a etapa anterior ou a liberação sair.</footer>
+</div>
+<script>
+/* PARA ATUALIZAR: mude a data e os itens abaixo.
+   Item: [o que fazer, detalhe, quem, status, prazo]   Status: feito | andamento | aguardando | fazer   Prazo vazio = "A definir" */
+var ATUALIZADO = '21/12/2026';
+var GRUPOS = [
+ ['Atendimento no RD Conversas', [
+  ['Ativar o número de Boa Vista', 'Os atendentes já estão usando.', 'Techfrio', 'feito', '19/12'],
+  ['Ativar os números de Manaus e Macapá', 'Depende da contratação dos dois números adicionais com a RD.', 'Techfrio e RD', 'aguardando', 'Antes da renovação da Octadesk'],
+  ['Enviar setores, atendentes e horários de cada loja', 'Com isso o cliente cai na loja e na pessoa certas.', 'Techfrio', 'aguardando', ''],
+  ['Montar o chatbot com a escolha da loja', 'Começa quando chegarem os setores e horários. A IA vem depois.', 'AUTZ', 'fazer', ''],
+  ['Importar contatos e carteiras da Octadesk', 'Feito depois de ativar os números.', 'AUTZ', 'fazer', ''],
+  ['Cancelar a Octadesk', 'Só depois dos três números funcionando no RD.', 'Techfrio', 'fazer', 'Antes da renovação dos créditos']
+ ]],
+ ['RD CRM', [
+  ['Criar funis, usuários e equipes das três praças', '', 'AUTZ', 'feito', '17/12'],
+  ['Criar os campos da negociação, do contato e do produto', '', 'AUTZ', 'feito', '17/12'],
+  ['Subir o catálogo com os 108 produtos aprovados', '', 'AUTZ', 'feito', '16/12'],
+  ['Conferir a composição dos kits de instalação', '', 'Techfrio', 'feito', '17/12'],
+  ['Criar as etapas "Gerar proposta" e "Gerar pedido"', 'Inclui os campos de entrega, retirada e pagamento.', 'AUTZ', 'fazer', ''],
+  ['Distribuir os leads por DDD', '95 para Boa Vista, 92 para Manaus e 96 para Macapá.', 'AUTZ', 'fazer', '']
+ ]],
+ ['Integração com o CISS', [
+  ['Liberar a consulta aos dados do CISS', 'Lojas, produtos, preços, estoque e orçamentos.', 'AUTZ e Techfrio', 'feito', '11/12'],
+  ['Atualizar o catálogo todo dia', 'Produto novo entra no CRM e produto inativado sai.', 'AUTZ', 'feito', '16/12'],
+  ['Desenhar a integração completa, etapa por etapa', '', 'AUTZ', 'feito', '18/12'],
+  ['Levar o orçamento do CISS para a negociação', 'Já funciona no funil de testes. Falta levar para o funil de vendas.', 'AUTZ', 'andamento', ''],
+  ['Gerar a proposta com preço e estoque da loja', '', 'AUTZ', 'fazer', ''],
+  ['Relacionar cada vendedor do CRM com o código no CISS', 'Define a loja e a comissão do pedido.', 'Techfrio e AUTZ', 'fazer', ''],
+  ['Criar o pedido no CISS a partir do CRM', 'Depende da liberação de gravação no Integrim.', 'CISS e AUTZ', 'aguardando', ''],
+  ['Trazer status do pedido, nota fiscal e venda de balcão', '', 'AUTZ', 'fazer', ''],
+  ['Cadastrar a AUTZ como fornecedora no Integrim', '', 'AUTZ', 'fazer', 'Até 23/01/2027']
+ ]],
+ ['Testes e treinamento', [
+  ['Testar a integração junto com a Techfrio', 'Começa pelo que já está no funil de testes.', 'AUTZ e Techfrio', 'fazer', 'Por volta de 24/12'],
+  ['Treinar o time comercial no RD Conversas e no CRM', '', 'AUTZ', 'fazer', 'Janeiro, dia a definir'],
+  ['Começar por Boa Vista e depois abrir Manaus e Macapá', '', 'AUTZ e Techfrio', 'fazer', '']
+ ]]
+];
+var ST = {feito:'Concluído', andamento:'Em andamento', aguardando:'Aguardando', fazer:'A fazer'};
+(function(){
+  function el(t, txt, c){ var e=document.createElement(t); if(txt) e.textContent=txt; if(c) e.className=c; return e; }
+  document.getElementById('data').textContent = ATUALIZADO;
+  var alvo=document.getElementById('tabelas'), barra=document.getElementById('filtros'), cont={}, total=0;
+  GRUPOS.forEach(function(g){
+    var s=el('section'); s.appendChild(el('h2', g[0]));
+    var t=el('table'), cg=el('colgroup'); ['c1','c2','c3','c4'].forEach(function(c){ cg.appendChild(el('col','',c)); }); t.appendChild(cg);
+    var h=el('thead'), hr=el('tr'); ['O que fazer','Quem','Status','Prazo'].forEach(function(x){ var th=el('th',x); th.scope='col'; hr.appendChild(th); }); h.appendChild(hr); t.appendChild(h);
+    var b=el('tbody');
+    g[1].forEach(function(i){
+      cont[i[3]]=(cont[i[3]]||0)+1; total++;
+      var r=el('tr'); r.dataset.st=i[3];
+      var a=el('td'); a.appendChild(el('strong',i[0])); if(i[1]) a.appendChild(el('small',i[1])); r.appendChild(a);
+      var q=el('td',i[2]); q.dataset.r='Quem'; r.appendChild(q);
+      var st=el('td'); st.dataset.r='Status'; st.appendChild(el('span',ST[i[3]],'st '+i[3])); r.appendChild(st);
+      var p=el('td',i[4]||'A definir', i[4]?'':'indef'); p.dataset.r='Prazo'; r.appendChild(p);
+      b.appendChild(r);
+    });
+    t.appendChild(b); s.appendChild(t); alvo.appendChild(s);
+  });
+  function filtrar(k){
+    alvo.querySelectorAll('tbody tr').forEach(function(r){ r.hidden = k!=='todos' && r.dataset.st!==k; r.style.display = r.hidden?'none':''; });
+    alvo.querySelectorAll('section').forEach(function(s){ s.hidden = !s.querySelector('tbody tr:not([hidden])'); });
+    barra.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.k===k); });
+  }
+  [['todos','Todos',total]].concat(Object.keys(ST).map(function(k){ return [k,ST[k],cont[k]||0]; })).forEach(function(f){
+    var x=el('button',f[1]+' '); x.type='button'; x.dataset.k=f[0]; x.appendChild(el('b',String(f[2]))); x.addEventListener('click',function(){ filtrar(f[0]); }); barra.appendChild(x);
+  });
+  filtrar('todos');
+})();
+</script>
+</body>
+</html>
